@@ -50,7 +50,7 @@
 }
 
 /* Sizes and interaction states from the design handoff. */
-.shell { width: min(calc(100% - 96px), 1200px); }
+.shell { width: min(calc(100% - 96px), 1360px); }
 #top { --navbar-height: 72px; }
 .header { position: relative; height: var(--navbar-height); }
 .nav { max-width: 1320px; }
