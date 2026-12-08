@@ -269,3 +269,14 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 639px) {
   .cta { min-height: calc(100vh - 80px); margin-block: 40px; }
 }
+
+@media (max-width: 1366px) {
+  #top { --navbar-height: 72px; }
+  .header { height: var(--navbar-height); padding-block: 8px; }
+  .nav { min-height: 56px; }
+}
+@media (max-width: 767px) {
+  #top { --navbar-height: 86px; }
+  .header { height: var(--navbar-height); padding-block: 15px; }
+  .mobile-menu { top: var(--navbar-height); }
+}
