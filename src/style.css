@@ -50,7 +50,7 @@
 }
 
 /* Sizes and interaction states from the design handoff. */
-.shell { width: min(calc(100% - 64px), 1600px); }
+.shell { width: min(calc(100% - 48px), 1700px); }
 #top { --navbar-height: 72px; }
 .header { position: relative; height: var(--navbar-height); }
 .nav { max-width: 1320px; }
@@ -228,9 +228,9 @@ a:focus-visible, button:focus-visible {
 
 /* Navbar breathing room and hero text adjustment from review. */
 @media (min-width: 1367px) {
-  #top { --navbar-height: 88px; }
-  .header { padding-block: 8px; }
-  .nav { min-height: 72px; }
+  #top { --navbar-height: 104px; }
+  .header { padding-block: 16px; padding-inline: 8px; }
+  .nav { width: calc(100% - 16px); max-width: 1720px; min-height: 72px; }
 }
 .hero h1 { font-size: clamp(39px, calc(6.4vw + 3px), 123px); }
 .hero-side p { font-size: 17px; line-height: 1.55; }
