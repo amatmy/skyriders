@@ -280,3 +280,4 @@ a:focus-visible, button:focus-visible {
   .header { height: var(--navbar-height); padding-block: 15px; }
   .mobile-menu { top: var(--navbar-height); }
 }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
