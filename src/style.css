@@ -50,7 +50,7 @@
 }
 
 /* Sizes and interaction states from the design handoff. */
-.shell { width: min(calc(100% - 48px), 1700px); }
+.shell { width: calc(100% - 48px); }
 #top { --navbar-height: 72px; }
 .header { position: relative; height: var(--navbar-height); }
 .nav { max-width: 1320px; }
@@ -230,7 +230,7 @@ a:focus-visible, button:focus-visible {
 @media (min-width: 1367px) {
   #top { --navbar-height: 104px; }
   .header { padding-block: 16px; padding-inline: 8px; }
-  .nav { width: calc(100% - 16px); max-width: 1720px; min-height: 72px; }
+  .nav { width: calc(100% - 16px); max-width: none; min-height: 72px; }
 }
 .hero h1 { font-size: clamp(39px, calc(6.4vw + 3px), 123px); }
 .hero-side p { font-size: 17px; line-height: 1.55; }
