@@ -56,7 +56,7 @@
 .nav { max-width: 1320px; }
 .nav-links { gap: clamp(24px, 2.4vw, 36px); white-space: nowrap; }
 .nav .logo { width: 64px; height: 64px; }
-.hero { height: auto; min-height: calc(100vh - var(--navbar-height) - 100px); margin-bottom: 100px; padding: 24px 32px 32px; }
+.hero { height: auto; min-height: calc(100vh - var(--navbar-height) - 36px); margin-bottom: 36px; padding: 24px 32px 32px; }
 .hero, .cta { border-radius: 24px; }
 .hero-content { padding-top: 64px; margin-bottom: 48px; }
 .hero h1 { font-size: 64px; line-height: 1; }
