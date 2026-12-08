@@ -225,3 +225,22 @@ a:focus-visible, button:focus-visible {
  .breadcrumb { font-size: 15px; line-height: 1.4; }
  .hero h1 { font-size: 41px; line-height: 1.1; }
 }
+
+/* Navbar breathing room and hero text adjustment from review. */
+@media (min-width: 1367px) {
+  #top { --navbar-height: 88px; }
+  .header { padding-block: 8px; }
+  .nav { min-height: 72px; }
+}
+.hero h1 { font-size: clamp(39px, calc(6.4vw + 3px), 123px); }
+.hero-side p { font-size: 17px; line-height: 1.55; }
+@media (max-width: 1023px) {
+  .hero h1 { font-size: 51px; }
+}
+@media (max-width: 767px) {
+  .hero h1 { font-size: 39px; }
+  .hero-side p { font-size: 15px; }
+}
+@media (max-width: 639px) {
+  .hero h1 { font-size: 39px; }
+}
