@@ -244,3 +244,16 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 639px) {
   .hero h1 { font-size: 39px; }
 }
+
+/* Give the major content sections more vertical breathing room. */
+.flights { padding-block: 104px; }
+.how { padding-block: 104px; }
+.faq { padding-top: 48px; padding-bottom: 104px; }
+@media (max-width: 1023px) {
+  .flights, .how { padding-block: 76px; }
+  .faq { padding-top: 40px; padding-bottom: 76px; }
+}
+@media (max-width: 639px) {
+  .flights, .how { padding-block: 56px; }
+  .faq { padding-top: 24px; padding-bottom: 56px; }
+}
