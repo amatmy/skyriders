@@ -51,12 +51,12 @@
 
 /* Sizes and interaction states from the design handoff. */
 .shell { width: min(calc(100% - 96px), 1200px); }
-#top { --navbar-height: 72px; }
+#top { --navbar-height: 72px; --hero-section-gap: 100px; }
 .header { position: relative; height: var(--navbar-height); }
 .nav { max-width: 1320px; }
 .nav-links { gap: clamp(24px, 2.4vw, 36px); white-space: nowrap; }
 .nav .logo { width: 64px; height: 64px; }
-.hero { height: auto; min-height: calc(100vh - var(--navbar-height)); padding: 24px 32px 32px; }
+.hero { height: auto; min-height: calc(100vh - var(--navbar-height) - var(--hero-section-gap)); padding: 24px 32px 32px; }
 .hero, .cta { border-radius: 24px; }
 .hero-content { padding-top: 64px; margin-bottom: 48px; }
 .hero h1 { font-size: 64px; line-height: 1; }
@@ -104,7 +104,7 @@ a:focus-visible, button:focus-visible {
 .cta h2 { font-size: 48px; line-height: 52px; font-weight: 800; }
 
 @media (max-width: 1366px) {
-  #top { --navbar-height: 56px; }
+  #top { --navbar-height: 56px; --hero-section-gap: 36px; }
   .nav .logo { width: 40px; height: 40px; }
   .mobile-nav { gap: 8px; }
   .mobile-nav .btn { min-height: 44px; font-size: 14px; }
