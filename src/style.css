@@ -257,3 +257,15 @@ a:focus-visible, button:focus-visible {
   .flights, .how { padding-block: 56px; }
   .faq { padding-top: 24px; padding-bottom: 56px; }
 }
+
+/* Align the wide desktop navigation and section spacing with the body grid. */
+@media (min-width: 1367px) {
+  .nav { width: calc(100% - 48px); max-width: none; }
+}
+.cta { min-height: calc(100vh - 144px); margin-block: 72px; }
+@media (max-width: 1023px) {
+  .cta { min-height: calc(100vh - 112px); margin-block: 56px; }
+}
+@media (max-width: 639px) {
+  .cta { min-height: calc(100vh - 80px); margin-block: 40px; }
+}
