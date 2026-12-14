@@ -1,0 +1,27 @@
+/* ==========================================================================
+   SkyRiders Theme Tokens & Shared Styles (theme.css)
+   ========================================================================== */
+
+:root {
+  --sr-cream: #fbf8f1;
+  --sr-navy: #0f2a4d;
+  --sr-navy-hover: #143a66;
+  --sr-midnight: #102538;
+  --sr-amber: #f6a623;
+  --sr-amber-hover: #ffac4c;
+  --sr-sand: #f0ece2;
+  --sr-sand-border: #ded8cc;
+  --sr-slate: #4a5e79;
+  --sr-muted-light: #a9b8c4;
+  --sr-whatsapp: #25d366;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--sr-cream);
+  color: var(--sr-navy);
+}
+
+h1, h2, h3, button, .font-outfit {
+  font-family: 'Outfit', sans-serif;
+}
