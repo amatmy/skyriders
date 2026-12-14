@@ -78,7 +78,10 @@
     <a href="location.html" class="px-3 py-2 rounded-xl hover:bg-[#f0ece2] font-medium text-sm">La Fortuna / Arenal</a>
     <a href="location.html" class="px-3 py-2 rounded-xl hover:bg-[#f0ece2] font-medium text-sm">Quepos / Manuel Antonio</a>
   </div>
-  <section id="tour-hero-section" class="w-full px-6 md:px-12 pt-28 pb-12 flex flex-col gap-6">
+  <!-- Spacer so navbar doesn't overlap first section at scroll-0 -->
+  <div id="nav-spacer" class="w-full shrink-0"></div>
+
+  <section id="tour-hero-section" class="w-full px-6 md:px-12 pt-0 pb-12 flex flex-col gap-6">
     <!-- Breadcrumb at the top -->
     <div class="w-full text-sm text-[#4a5e79]">
       Home / Locations / La Fortuna / <strong class="text-[#0f2a4d]">Arenal &amp; Cerro Chato</strong>
@@ -87,15 +90,15 @@
     <!-- Two Divs: Left and Right -->
     <div id="tour-split" class="relative w-full flex flex-col md:flex-row gap-8">
       <!-- Left Div: 100vh on mobile, Top (1:1) and Bottom -->
-      <div class="flex-1 h-screen md:h-auto flex flex-col justify-between md:justify-start gap-4">
+      <div class="flex-1 min-w-0 h-screen md:h-auto flex flex-col justify-between md:justify-start gap-4">
         <!-- Top: 1:1 Swiper container with dot/pill indicators -->
-        <div id="tour-main-swiper" class="swiper w-full aspect-square rounded-2xl overflow-hidden">
+        <div id="tour-main-swiper" class="swiper w-full shrink-0 aspect-square rounded-2xl overflow-hidden">
           <div class="swiper-wrapper">
             <div class="swiper-slide bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=1200&q=80');"></div>
             <div class="swiper-slide bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80');"></div>
             <div class="swiper-slide bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80');"></div>
           </div>
-          <div id="tour-slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
+          <div id="tour-slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex md:hidden items-center gap-2">
             <span class="h-2 w-6 rounded-full bg-white transition-all"></span>
             <span class="h-2 w-2 rounded-full bg-white/50 transition-all"></span>
             <span class="h-2 w-2 rounded-full bg-white/50 transition-all"></span>
@@ -111,16 +114,16 @@
           </div>
         </div>
 
-        <!-- Desktop Bottom: 1:1 container accommodating min 4:3 divs, wrapping full-width -->
-        <div class="hidden md:flex w-full aspect-square flex-wrap content-start gap-3">
-          <div class="flex-1 min-w-[45%] aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');"></div>
-          <div class="flex-1 min-w-[45%] aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80');"></div>
-          <div class="flex-1 min-w-[45%] aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80');"></div>
+        <!-- Desktop Bottom: Full-width stacked images -->
+        <div class="hidden md:flex w-full flex-col gap-4">
+          <div class="w-full aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="w-full aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="w-full aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80');"></div>
         </div>
       </div>
 
       <!-- Right Div (Fixed while scrolling, switches to absolute at bottom of section) -->
-      <div id="tour-info-wrapper" class="flex-1 relative">
+      <div id="tour-info-wrapper" class="flex-1 min-w-0 relative">
         <div id="tour-info-col" class="flex flex-col gap-8">
         <!-- Top Div: Left-aligned (Heading, Label, Heading) + 2 horizontal buttons -->
         <div class="flex flex-col items-start gap-6">
@@ -293,36 +296,44 @@
   </section>
 
   <!-- Third Section: You Might Also Like -->
-  <section class="w-full px-6 md:px-12 py-12 flex flex-col gap-8 bg-[#f6a623] text-[#0f2a4d]">
+  <section class="w-full px-6 md:px-12 py-12 flex flex-col gap-8">
     <div class="w-full flex justify-between items-center gap-4">
-      <h2 class="text-2xl md:text-4xl font-bold">You might also like</h2>
+      <h2 class="text-2xl md:text-4xl font-bold text-[#f6a623]">You might also like</h2>
       <a href="location.html#tours" class="border border-[#0f2a4d] text-[#0f2a4d] font-bold text-sm px-5 py-2.5 rounded-full">All Flights</a>
     </div>
 
     <div class="w-full flex gap-6 overflow-x-auto">
       <a href="tour.html" class="w-full md:w-[calc((100%-4.5rem)/4)] shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col">
-        <div class="w-full aspect-square bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="w-full aspect-square bg-cover bg-center p-3 flex items-start justify-start" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=600&q=80');">
+          <span class="px-3 py-1 rounded-2xl bg-white text-[#0f2a4d] text-xs font-bold">10 min</span>
+        </div>
         <div class="p-4 flex flex-col gap-1">
           <h3 class="font-bold text-base">La Fortuna Intro</h3>
           <span class="text-sm text-[#4a5e79]">from $55</span>
         </div>
       </a>
       <a href="tour.html" class="w-full md:w-[calc((100%-4.5rem)/4)] shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col">
-        <div class="w-full aspect-square bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="w-full aspect-square bg-cover bg-center p-3 flex items-start justify-start" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');">
+          <span class="px-3 py-1 rounded-2xl bg-white text-[#0f2a4d] text-xs font-bold">20 min</span>
+        </div>
         <div class="p-4 flex flex-col gap-1">
           <h3 class="font-bold text-base">La Fortuna &amp; Waterfall</h3>
           <span class="text-sm text-[#4a5e79]">from $129</span>
         </div>
       </a>
       <a href="tour.html" class="w-full md:w-[calc((100%-4.5rem)/4)] shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col">
-        <div class="w-full aspect-square bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="w-full aspect-square bg-cover bg-center p-3 flex items-start justify-start" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80');">
+          <span class="px-3 py-1 rounded-2xl bg-white text-[#0f2a4d] text-xs font-bold">45 min</span>
+        </div>
         <div class="p-4 flex flex-col gap-1">
           <h3 class="font-bold text-base">Arenal Volcano Explorer</h3>
           <span class="text-sm text-[#4a5e79]">from $249</span>
         </div>
       </a>
       <a href="tour.html" class="w-full md:w-[calc((100%-4.5rem)/4)] shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col">
-        <div class="w-full aspect-square bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80');"></div>
+        <div class="w-full aspect-square bg-cover bg-center p-3 flex items-start justify-start" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80');">
+          <span class="px-3 py-1 rounded-2xl bg-white text-[#0f2a4d] text-xs font-bold">60 min</span>
+        </div>
         <div class="p-4 flex flex-col gap-1">
           <h3 class="font-bold text-base">Arenal Volcano &amp; Lake</h3>
           <span class="text-sm text-[#4a5e79]">from $299</span>
@@ -459,6 +470,9 @@
     const dots = document.querySelectorAll('#tour-slider-dots > span');
     new Swiper('#tour-main-swiper', {
       slidesPerView: 1,
+      breakpoints: {
+        768: { allowTouchMove: false }
+      },
       on: {
         slideChange: (sw) => {
           dots.forEach((d, i) => {
@@ -507,6 +521,22 @@
         } });
       }
     }
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('locations-dropdown');
+      if (!dd || dd.classList.contains('hidden')) return;
+      if (!dd.contains(e.target) && !e.target.closest('button[onclick*="toggleLocationsDropdown"]')) {
+        toggleLocationsDropdown();
+      }
+    });
+    function syncNavSpacer() {
+      const nw = document.getElementById('nav-wrap');
+      const sp = document.getElementById('nav-spacer');
+      if (!nw || !sp) return;
+      sp.style.height = nw.offsetHeight + 'px';
+    }
+    window.addEventListener('load', syncNavSpacer);
+    window.addEventListener('resize', syncNavSpacer);
+    syncNavSpacer();
   </script>
 </body>
 </html>
