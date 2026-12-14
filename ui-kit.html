@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyRiders UI Kit</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #fbf8f1; color: #0f2a4d; font-family: "DM Sans", sans-serif; padding: 40px 24px; line-height: 1.5; }
+    .wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+    .hero { background: #0f2a4d; color: #fff; padding: 28px 32px; border-radius: 20px; }
+    .hero h1 { font-family: "Outfit", sans-serif; font-size: 28px; }
+    .hero p { color: #cbd5e1; margin-top: 4px; font-size: 14px; }
+    .section { background: #fff; border: 1px solid #e2e6ec; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+    .section-title { font-family: "Outfit", sans-serif; font-size: 18px; font-weight: 700; border-bottom: 1px solid #e2e6ec; padding-bottom: 10px; }
+
+    /* Colors */
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .swatch { border: 1px solid #e2e6ec; border-radius: 12px; overflow: hidden; font-size: 12px; }
+    .swatch-box { height: 56px; }
+    .swatch-meta { padding: 10px; }
+
+    /* Typography */
+    .type-row { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px dashed #e2e6ec; gap: 16px; }
+    .type-meta { font-family: monospace; font-size: 12px; color: #4a5e79; white-space: nowrap; }
+
+    /* Buttons */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-weight: 700; font-size: 15px; padding: 14px 24px; border-radius: 14px; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; }
+    .btn-amber { background: #f6a623; color: #0f2a4d; }
+    .btn-navy { background: #0f2a4d; color: #ffffff; }
+    .btn-whatsapp { background: #25d366; color: #ffffff; }
+    .btn-outline { background: transparent; color: #0f2a4d; border-color: #4a5e79; }
+
+    /* Cards */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .sr-card-light { background: #fffdf8; border: 1px solid #ded8cc; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .sr-card-dark { background: #102538; color: #ffffff; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .sr-card-sand { background: #f0ece2; border: 1px solid #ded8cc; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .sr-card-tour { background: #ffffff; border: 1px solid #e2e6ec; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .sr-card-tour-img { height: 140px; background: linear-gradient(135deg, #0f2a4d, #143a66); display: flex; align-items: flex-end; padding: 14px; color: #fff; font-size: 12px; font-weight: 700; }
+    .sr-card-tour-body { padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>SkyRiders UI Kit</h1>
+      <p>Fonts, Sizes, Colors, Buttons &amp; Cards</p>
+    </div>
+
+    <!-- Colors -->
+    <section class="section">
+      <div class="section-title">Colors</div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-box" style="background:#ffffff;border-bottom:1px solid #e2e6ec;"></div><div class="swatch-meta"><strong>Pure White</strong><br>#FFFFFF</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#0f2a4d;"></div><div class="swatch-meta"><strong>Deep Navy</strong><br>#0F2A4D</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#f6a623;"></div><div class="swatch-meta"><strong>SkyRiders Amber</strong><br>#F6A623</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#102538;"></div><div class="swatch-meta"><strong>Midnight Blue</strong><br>#102538</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#4a5e79;"></div><div class="swatch-meta"><strong>Slate Blue</strong><br>#4A5E79</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#ffac4c;"></div><div class="swatch-meta"><strong>Warm Amber</strong><br>#FFAC4C</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#fbf8f1;border-bottom:1px solid #e2e6ec;"></div><div class="swatch-meta"><strong>Warm Cream</strong><br>#FBF8F1</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#f0ece2;border-bottom:1px solid #e2e6ec;"></div><div class="swatch-meta"><strong>Sand</strong><br>#F0ECE2</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#ded8cc;"></div><div class="swatch-meta"><strong>Sand Border</strong><br>#DED8CC</div></div>
+        <div class="swatch"><div class="swatch-box" style="background:#e2e6ec;"></div><div class="swatch-meta"><strong>Cool Border</strong><br>#E2E6EC</div></div>
+      </div>
+    </section>
+
+    <!-- Fonts & Sizes -->
+    <section class="section">
+      <div class="section-title">Fonts &amp; Sizes (Outfit · DM Sans · Manrope)</div>
+      <div class="type-row"><div style="font-family:Outfit,sans-serif;font-size:64px;font-weight:700;line-height:1.05;">Display</div><div class="type-meta">Outfit Bold · 64px (Mobile 34px)</div></div>
+      <div class="type-row"><div style="font-family:Outfit,sans-serif;font-size:34px;font-weight:700;">Heading 1</div><div class="type-meta">Outfit Bold · 34px (Mobile 28px)</div></div>
+      <div class="type-row"><div style="font-family:Outfit,sans-serif;font-size:32px;font-weight:700;">Heading 2</div><div class="type-meta">Outfit Bold · 32px (Mobile 26px)</div></div>
+      <div class="type-row"><div style="font-family:Outfit,sans-serif;font-size:28px;font-weight:700;">Heading 3</div><div class="type-meta">Outfit Bold · 28px (Mobile 22px)</div></div>
+      <div class="type-row"><div style="font-family:Outfit,sans-serif;font-size:22px;font-weight:700;">Heading 4</div><div class="type-meta">Outfit Bold · 22px (Mobile 18px)</div></div>
+      <div class="type-row"><div style="font-family:Outfit,sans-serif;font-size:16px;font-weight:700;">Button / Label</div><div class="type-meta">Outfit Bold · 16px / 15px</div></div>
+      <div class="type-row"><div style="font-family:'DM Sans',sans-serif;font-size:20px;">Lead Paragraph</div><div class="type-meta">DM Sans Regular · 20px / 22px</div></div>
+      <div class="type-row"><div style="font-family:'DM Sans',sans-serif;font-size:16px;">Body Text</div><div class="type-meta">DM Sans Regular · 16px / 15px / 14px</div></div>
+      <div class="type-row" style="border-bottom:none;"><div style="font-family:'DM Sans',sans-serif;font-size:12px;">Caption / Helper</div><div class="type-meta">DM Sans Regular · 13px / 12px</div></div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="section">
+      <div class="section-title">Buttons</div>
+      <div class="btn-row">
+        <button class="btn btn-amber">Book a Flight</button>
+        <button class="btn btn-navy">Book Tour</button>
+        <button class="btn btn-whatsapp">WhatsApp Us</button>
+        <button class="btn btn-outline">All Flights</button>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="section">
+      <div class="section-title">Cards</div>
+      <div class="card-grid">
+        <div class="sr-card-light">
+          <h3 style="font-family:Outfit,sans-serif;font-size:20px;">Feature / Step Card</h3>
+          <p style="font-size:14px;color:#4a5e79;">Ivory surface (#FFFDF8) with Sand border (#DED8CC).</p>
+        </div>
+        <div class="sr-card-dark">
+          <h3 style="font-family:Outfit,sans-serif;font-size:20px;">Dark Surface Card</h3>
+          <p style="font-size:14px;color:#cbd5e1;">Midnight Blue (#102538) for WhatsApp &amp; dark callouts.</p>
+        </div>
+        <div class="sr-card-sand">
+          <h3 style="font-family:Outfit,sans-serif;font-size:20px;">Sand Card</h3>
+          <p style="font-size:14px;color:#425665;">Sand surface (#F0ECE2) for Fleet &amp; Checklist cards.</p>
+        </div>
+        <div class="sr-card-tour">
+          <div class="sr-card-tour-img">30 min</div>
+          <div class="sr-card-tour-body">
+            <h3 style="font-family:Outfit,sans-serif;font-size:18px;">Arenal &amp; Cerro Chato</h3>
+            <p style="font-size:13px;color:#4a5e79;">La Fortuna Airport (MRAN)</p>
+            <strong style="font-family:Outfit,sans-serif;font-size:16px;margin-top:4px;">from $189</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
