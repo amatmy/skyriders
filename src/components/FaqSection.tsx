@@ -16,6 +16,7 @@ export interface FaqChromeProps {
   faqCardText?: string
   faqCardBtnText?: string
   whatsappUrl?: string
+  [key: string]: any
 }
 
 export function FaqSection({
