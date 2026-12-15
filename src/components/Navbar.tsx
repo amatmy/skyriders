@@ -9,7 +9,24 @@ export interface NavLocation {
   slug: string
 }
 
-export function Navbar({ locations }: { locations: NavLocation[] }) {
+export interface SiteNavProps {
+  logoUrl?: string
+  brandName?: string
+  navHomeLabel?: string
+  navLocationsLabel?: string
+  navAboutLabel?: string
+  navFaqLabel?: string
+  navContactLabel?: string
+  mobileCancelLabel?: string
+}
+
+export function Navbar({
+  locations,
+  site = {},
+}: {
+  locations: NavLocation[]
+  site?: SiteNavProps
+}) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
 
@@ -43,9 +60,24 @@ export function Navbar({ locations }: { locations: NavLocation[] }) {
     }
     window.addEventListener('scroll', onScroll, { passive: true })
 
+    const onDocClick = (e: MouseEvent) => {
+      const dd = document.getElementById('locations-dropdown')
+      const btn = document.getElementById('nav-locations-btn')
+      if (
+        dd &&
+        !dd.classList.contains('hidden') &&
+        !dd.contains(e.target as Node) &&
+        (!btn || !btn.contains(e.target as Node))
+      ) {
+        setDropdownOpen(false)
+      }
+    }
+    document.addEventListener('click', onDocClick)
+
     return () => {
       window.removeEventListener('resize', syncNavSpacer)
       window.removeEventListener('scroll', onScroll)
+      document.removeEventListener('click', onDocClick)
     }
   }, [])
 
@@ -56,7 +88,7 @@ export function Navbar({ locations }: { locations: NavLocation[] }) {
     if (dropdownOpen) {
       dd.classList.remove('hidden')
       gsap.fromTo(dd, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' })
-    } else {
+    } else if (!dd.classList.contains('hidden')) {
       gsap.to(dd, {
         opacity: 0,
         y: -12,
@@ -67,6 +99,9 @@ export function Navbar({ locations }: { locations: NavLocation[] }) {
     }
   }, [dropdownOpen])
 
+  const logoSrc = site.logoUrl || '/sky-riders-native.svg'
+  const brand = site.brandName || 'SkyRiders'
+
   return (
     <>
       <div id="nav-wrap" className="fixed top-0 left-0 w-full z-50 p-3 md:p-0 transition-transform duration-300">
@@ -76,24 +111,25 @@ export function Navbar({ locations }: { locations: NavLocation[] }) {
         >
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center shrink-0">
-              <img src="/sky-riders-native.svg" alt="SkyRiders" className="h-10 w-auto" />
+              <img src={logoSrc} alt={brand} className="h-10 w-auto" />
             </Link>
             <div className="hidden md:flex items-center gap-7 text-[#0f2a4d] text-base font-medium">
               <Link href="/" className="hover:text-[#f6a623] transition">
-                Home
+                {site.navHomeLabel}
               </Link>
               <button
+                id="nav-locations-btn"
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
                 className="hover:text-[#f6a623] transition"
               >
-                Locations ▾
+                {site.navLocationsLabel} ▾
               </button>
               <a href="/#about" className="hover:text-[#f6a623] transition">
-                About Us
+                {site.navAboutLabel}
               </a>
               <a href="/#faq" className="hover:text-[#f6a623] transition">
-                FAQ
+                {site.navFaqLabel}
               </a>
             </div>
           </div>
@@ -113,7 +149,7 @@ export function Navbar({ locations }: { locations: NavLocation[] }) {
               href="/#contact"
               className="bg-[#0f2a4d] hover:bg-[#143a66] text-white font-bold text-sm px-4 md:px-5 py-2 md:py-2.5 rounded-full transition shrink-0"
             >
-              Contact Us
+              {site.navContactLabel}
             </a>
             <button
               type="button"
@@ -145,7 +181,7 @@ export function Navbar({ locations }: { locations: NavLocation[] }) {
               <div className="w-10 h-1 rounded-full bg-[#0f2a4d]/20 mx-auto"></div>
               <div className="flex flex-col divide-y divide-[#0f2a4d]/10 text-center">
                 <Link href="/" onClick={() => setMobileOpen(false)} className="py-3.5 font-semibold text-base">
-                  Home
+                  {site.navHomeLabel}
                 </Link>
                 {locations.map((loc) => (
                   <Link
@@ -158,10 +194,10 @@ export function Navbar({ locations }: { locations: NavLocation[] }) {
                   </Link>
                 ))}
                 <a href="/#about" onClick={() => setMobileOpen(false)} className="py-3.5 font-semibold text-base">
-                  About Us
+                  {site.navAboutLabel}
                 </a>
                 <a href="/#faq" onClick={() => setMobileOpen(false)} className="py-3.5 font-semibold text-base">
-                  FAQ
+                  {site.navFaqLabel}
                 </a>
               </div>
               <div className="flex justify-between items-center px-2 pt-1">
@@ -177,7 +213,7 @@ export function Navbar({ locations }: { locations: NavLocation[] }) {
                   onClick={() => setMobileOpen(false)}
                   className="bg-[#0f2a4d] text-white font-bold text-sm px-5 py-2.5 rounded-full"
                 >
-                  Contact Us
+                  {site.navContactLabel}
                 </a>
               </div>
             </div>
@@ -187,7 +223,7 @@ export function Navbar({ locations }: { locations: NavLocation[] }) {
               onClick={() => setMobileOpen(false)}
               className="w-full py-3.5 rounded-2xl bg-[#fbf8f1] text-[#0f2a4d] font-bold text-base"
             >
-              Cancel
+              {site.mobileCancelLabel}
             </button>
           </div>
         </div>
@@ -197,20 +233,16 @@ export function Navbar({ locations }: { locations: NavLocation[] }) {
         id="locations-dropdown"
         className="hidden fixed top-20 left-6 md:left-12 z-40 bg-[#fbf8f1] border border-[#ded8cc] text-[#0f2a4d] rounded-2xl p-4 flex flex-col gap-2 min-w-[240px]"
       >
-        {locations.length > 0 ? (
-          locations.map((loc) => (
-            <Link
-              key={loc.id}
-              href={`/locations/${loc.slug}`}
-              onClick={() => setDropdownOpen(false)}
-              className="px-3 py-2 rounded-xl hover:bg-[#f0ece2] font-medium text-sm"
-            >
-              {loc.title}
-            </Link>
-          ))
-        ) : (
-          <span className="px-3 py-2 text-sm opacity-60">No locations yet</span>
-        )}
+        {locations.map((loc) => (
+          <Link
+            key={loc.id}
+            href={`/locations/${loc.slug}`}
+            onClick={() => setDropdownOpen(false)}
+            className="px-3 py-2 rounded-xl hover:bg-[#f0ece2] font-medium text-sm"
+          >
+            {loc.title}
+          </Link>
+        ))}
       </div>
 
       <div id="nav-spacer" className="w-full shrink-0"></div>

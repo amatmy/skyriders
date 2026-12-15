@@ -36,6 +36,14 @@ function assertGlobalChrome(html, pageName) {
   assert.ok(html.includes('id="locations-dropdown"'), `[${pageName}] Missing #locations-dropdown`)
   assert.ok(html.includes('id="nav-spacer"'), `[${pageName}] Missing #nav-spacer`)
   assert.ok(html.includes('/theme.css'), `[${pageName}] Missing /theme.css stylesheet`)
+  assert.ok(
+    !html.includes('images.unsplash.com'),
+    `[${pageName}] Found hardcoded external Unsplash image URL instead of Payload Media`
+  )
+  assert.ok(
+    html.includes('/api/media/file/'),
+    `[${pageName}] Expected Payload Media upload URLs (/api/media/file/...)`
+  )
 }
 
 test('Home (/) HTML structure, section order, and CSS match home.html', async () => {
@@ -57,6 +65,10 @@ test('Home (/) HTML structure, section order, and CSS match home.html', async ()
   assertClasses(blocks[9], ['id="faq"', 'px-6', 'md:px-12'], 'home:s10-faq')
   assertClasses(blocks[10], ['px-6', 'md:px-12', 'py-12'], 'home:s11-final-cta')
   assertClasses(blocks[11], ['<footer', 'bg-[#102538]', 'text-white'], 'home:footer')
+  assert.ok(html.includes('id="loc-select-label"'), '[home] Missing #loc-select-label')
+  assert.ok(html.includes('id="loc-select-menu"'), '[home] Missing #loc-select-menu')
+  assert.ok(html.includes('id="dur-select-label"'), '[home] Missing #dur-select-label')
+  assert.ok(html.includes('id="dur-select-menu"'), '[home] Missing #dur-select-menu')
 })
 
 test('Every Location (/locations/[slug]) matches location.html structure, order, and CSS', async (t) => {
