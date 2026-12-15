@@ -9,8 +9,13 @@ async function fetchHtml(path) {
   return await res.text()
 }
 
+async function fetchJson(path) {
+  const res = await fetch(`${BASE}${path}`)
+  assert.equal(res.status, 200, `${path} should return HTTP 200`)
+  return await res.json()
+}
+
 function extractSections(html) {
-  // Matches every opening <section ...> and <footer ...> tag in exact DOM order
   return [...html.matchAll(/<(section|footer)\b[^>]*>/gi)].map((m) => m[0])
 }
 
@@ -38,7 +43,6 @@ test('Home (/) HTML structure, section order, and CSS match home.html', async ()
   assertGlobalChrome(html, 'home')
 
   const blocks = extractSections(html)
-  // 11 <section> + 1 <footer> = 12 top-level blocks in exact order
   assert.equal(blocks.length, 12, `Expected 12 blocks (11 sections + footer), got ${blocks.length}`)
 
   assertClasses(blocks[0], ['id="first-section"', 'h-screen', 'bg-cover', 'bg-center'], 'home:s1-hero')
@@ -55,36 +59,58 @@ test('Home (/) HTML structure, section order, and CSS match home.html', async ()
   assertClasses(blocks[11], ['<footer', 'bg-[#102538]', 'text-white'], 'home:footer')
 })
 
-test('Location (/locations/[slug]) HTML structure, section order, and CSS match location.html', async () => {
-  const html = await fetchHtml('/locations/la-fortuna-arenal')
-  assertGlobalChrome(html, 'location')
+test('Every Location (/locations/[slug]) matches location.html structure, order, and CSS', async (t) => {
+  const data = await fetchJson('/api/locations?limit=100')
+  const locations = data.docs || []
+  assert.ok(locations.length > 0, 'Expected at least 1 location in Payload CMS')
 
-  const blocks = extractSections(html)
-  // 5 <section> + 1 <footer> = 6 top-level blocks in exact order
-  assert.equal(blocks.length, 6, `Expected 6 blocks (5 sections + footer), got ${blocks.length}`)
+  for (const loc of locations) {
+    await t.test(`/locations/${loc.slug}`, async () => {
+      const html = await fetchHtml(`/locations/${loc.slug}`)
+      assertGlobalChrome(html, `location:${loc.slug}`)
 
-  assertClasses(blocks[0], ['id="first-section"', 'h-screen', 'flex'], 'location:s1-hero')
-  assertClasses(blocks[1], ['id="tours"', 'px-6', 'md:px-12', 'py-12'], 'location:s2-tours')
-  assertClasses(blocks[2], ['px-6', 'md:px-12', 'py-12'], 'location:s3-what-happens')
-  assertClasses(blocks[3], ['id="faq"', 'px-6', 'md:px-12'], 'location:s4-faq')
-  assertClasses(blocks[4], ['h-screen', 'px-6', 'md:px-12', 'py-12', 'flex'], 'location:s5-final-cta')
-  assertClasses(blocks[5], ['<footer', 'bg-[#102538]', 'text-white'], 'location:footer')
-  assert.ok(html.includes('rounded-3xl'), '[location] Missing rounded-3xl hero/CTA card')
+      const blocks = extractSections(html)
+      assert.equal(
+        blocks.length,
+        6,
+        `[${loc.slug}] Expected 6 blocks (5 sections + footer), got ${blocks.length}`
+      )
+
+      assertClasses(blocks[0], ['id="first-section"', 'h-screen', 'flex'], `${loc.slug}:s1-hero`)
+      assertClasses(blocks[1], ['id="tours"', 'px-6', 'md:px-12', 'py-12'], `${loc.slug}:s2-tours`)
+      assertClasses(blocks[2], ['px-6', 'md:px-12', 'py-12'], `${loc.slug}:s3-what-happens`)
+      assertClasses(blocks[3], ['id="faq"', 'px-6', 'md:px-12'], `${loc.slug}:s4-faq`)
+      assertClasses(blocks[4], ['h-screen', 'px-6', 'md:px-12', 'py-12', 'flex'], `${loc.slug}:s5-final-cta`)
+      assertClasses(blocks[5], ['<footer', 'bg-[#102538]', 'text-white'], `${loc.slug}:footer`)
+      assert.ok(html.includes('rounded-3xl'), `[${loc.slug}] Missing rounded-3xl hero/CTA card`)
+    })
+  }
 })
 
-test('Tour (/tours/[slug]) HTML structure, section order, and CSS match tour.html', async () => {
-  const html = await fetchHtml('/tours/arenal-volcano-express')
-  assertGlobalChrome(html, 'tour')
+test('Every Tour (/tours/[slug]) matches tour.html structure, order, and CSS', async (t) => {
+  const data = await fetchJson('/api/tours?limit=100')
+  const tours = data.docs || []
+  assert.ok(tours.length > 0, 'Expected at least 1 tour in Payload CMS')
 
-  const blocks = extractSections(html)
-  // 4 <section> (hero, request-form, faq, you-might-also-like) + 1 <footer> = 5 blocks
-  assert.equal(blocks.length, 5, `Expected 5 blocks (4 sections + footer), got ${blocks.length}`)
+  for (const tour of tours) {
+    await t.test(`/tours/${tour.slug}`, async () => {
+      const html = await fetchHtml(`/tours/${tour.slug}`)
+      assertGlobalChrome(html, `tour:${tour.slug}`)
 
-  assertClasses(blocks[0], ['id="tour-hero-section"', 'px-6', 'md:px-12'], 'tour:s1-hero')
-  assertClasses(blocks[1], ['id="request-form"', 'md:flex-row', 'gap-8'], 'tour:s2-request-form')
-  assertClasses(blocks[2], ['id="faq"', 'px-6', 'md:px-12'], 'tour:s3-faq')
-  assertClasses(blocks[3], ['px-6', 'md:px-12', 'py-12'], 'tour:s4-related')
-  assertClasses(blocks[4], ['<footer', 'bg-[#102538]', 'text-white'], 'tour:footer')
-  assert.ok(html.includes('id="tour-split"'), '[tour] Missing #tour-split')
-  assert.ok(html.includes('id="tour-info-col"'), '[tour] Missing #tour-info-col')
+      const blocks = extractSections(html)
+      assert.equal(
+        blocks.length,
+        5,
+        `[${tour.slug}] Expected 5 blocks (4 sections + footer), got ${blocks.length}`
+      )
+
+      assertClasses(blocks[0], ['id="tour-hero-section"', 'px-6', 'md:px-12'], `${tour.slug}:s1-hero`)
+      assertClasses(blocks[1], ['id="request-form"', 'md:flex-row', 'gap-8'], `${tour.slug}:s2-request-form`)
+      assertClasses(blocks[2], ['id="faq"', 'px-6', 'md:px-12'], `${tour.slug}:s3-faq`)
+      assertClasses(blocks[3], ['px-6', 'md:px-12', 'py-12'], `${tour.slug}:s4-related`)
+      assertClasses(blocks[4], ['<footer', 'bg-[#102538]', 'text-white'], `${tour.slug}:footer`)
+      assert.ok(html.includes('id="tour-split"'), `[${tour.slug}] Missing #tour-split`)
+      assert.ok(html.includes('id="tour-info-col"'), `[${tour.slug}] Missing #tour-info-col`)
+    })
+  }
 })
