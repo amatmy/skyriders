@@ -1,0 +1,74 @@
+{
+  "company_info": {
+    "name": "Sky Riders Flight Tours S.R.L.",
+    "founded_year": 2001,
+    "base": "Aeropuerto La Fortuna – El Tanque (MRAN / FON)",
+    "location": "La Fortuna, San Carlos, Costa Rica",
+    "aircraft": "Quicksilver MXL-II Sport",
+    "representative": "Cap. Rodolfo Sergio Chinchilla Aguilar"
+  },
+  "website_copywriting_data": {
+    "tours": [
+      {
+        "id": "tour_10_min",
+        "duration": "10 min",
+        "name_es": "10 MIN — EL TANQUE INTRO",
+        "name_en": "10 MIN — EL TANQUE INTRO",
+        "tagline_es": "El Tanque · Campos agrícolas · Río Fortuna · Vistas hacia La Fortuna y Arenal",
+        "tagline_en": "El Tanque · Farmland · Fortuna River · Views toward La Fortuna & Arenal",
+        "description_es": "Una primera experiencia en ultraligero sobre los paisajes rurales de El Tanque. Disfrute campos agrícolas, ríos y vistas panorámicas hacia La Fortuna y el Volcán Arenal antes de regresar a MRAN.",
+        "description_en": "Your first ultralight experience over the rural landscapes of El Tanque. Enjoy farmland, rivers and panoramic views toward La Fortuna and Arenal Volcano before returning to MRAN.",
+        "commercial_focus_es": "Paisaje rural de San Carlos, Río Fortuna, El Tanque y primera vista panorámica hacia La Fortuna y el Volcán Arenal.",
+        "target_distance_km": "11–12"
+      },
+      {
+        "id": "tour_20_min",
+        "duration": "20 min",
+        "name_es": "20 MIN — LA FORTUNA & CATARATA",
+        "name_en": "20 MIN — LA FORTUNA & WATERFALL",
+        "tagline_es": "La Fortuna · Río Fortuna · Catarata La Fortuna · Cerro Chato",
+        "tagline_en": "La Fortuna · Fortuna River · La Fortuna Waterfall · Cerro Chato",
+        "description_es": "Vuele hacia La Fortuna y descubra desde el aire el pueblo, el bosque tropical y la Catarata La Fortuna. Un recorrido panorámico con Cerro Chato y el Arenal como impresionante telón de fondo.",
+        "description_en": "Fly toward La Fortuna and discover the town, tropical forest and La Fortuna Waterfall from the air, with Cerro Chato and Arenal Volcano creating a spectacular backdrop.",
+        "commercial_focus_es": "Pueblo de La Fortuna, selva, Río Fortuna, Catarata La Fortuna, Cerro Chato al fondo y paisaje rural en el regreso.",
+        "target_distance_km": "22–24"
+      },
+      {
+        "id": "tour_30_min",
+        "duration": "30 min",
+        "name_es": "30 MIN — ARENAL & CERRO CHATO SCENIC",
+        "name_en": "30 MIN — ARENAL & CERRO CHATO SCENIC",
+        "tagline_es": "La Fortuna · Catarata · Cerro Chato · Laderas del Arenal",
+        "tagline_en": "La Fortuna · Waterfall · Cerro Chato · Arenal foothills",
+        "description_es": "Una experiencia que combina pueblo, catarata, selva y relieve volcánico. Acérquese al entorno de Cerro Chato y disfrute vistas cada vez más espectaculares del Volcán Arenal.",
+        "description_en": "A scenic experience combining town, waterfall, rainforest and volcanic terrain. Approach the Cerro Chato area and enjoy increasingly impressive views of Arenal Volcano.",
+        "commercial_focus_es": "La Fortuna, Catarata La Fortuna, Cerro Chato, bosque tropical, relieve volcánico y vistas crecientes del Arenal.",
+        "target_distance_km": "33–36"
+      },
+      {
+        "id": "tour_45_min",
+        "duration": "45 min",
+        "name_es": "45 MIN — ARENAL VOLCANO EXPLORER",
+        "name_en": "45 MIN — ARENAL VOLCANO EXPLORER",
+        "tagline_es": "Cerro Chato · Faldas del Arenal · Coladas históricas · Aguas termales",
+        "tagline_en": "Cerro Chato · Arenal foothills · Historic lava fields · Hot-springs area",
+        "description_es": "Explore el entorno del Volcán Arenal desde el aire. Recorra sus laderas exteriores, paisajes de coladas históricas y sectores termales antes de regresar por las llanuras de La Fortuna.",
+        "description_en": "Explore the Arenal Volcano region from the air. Follow the outer foothills, historic lava landscapes and thermal areas before returning across the La Fortuna countryside.",
+        "commercial_focus_es": "Una exploración más profunda del entorno volcánico: pueblo, catarata, Cerro Chato, laderas exteriores del Arenal, coladas y sectores termales.",
+        "target_distance_km": "50–54"
+      },
+      {
+        "id": "tour_60_min",
+        "duration": "60 min",
+        "name_es": "60 MIN — ARENAL VOLCANO & LAKE ADVENTURE",
+        "name_en": "60 MIN — ARENAL VOLCANO & LAKE ADVENTURE",
+        "tagline_es": "Volcán Arenal · Coladas históricas · Lago Arenal · La Fortuna",
+        "tagline_en": "Arenal Volcano · Historic lava fields · Lake Arenal · La Fortuna",
+        "description_es": "Nuestra experiencia premium. Descubra el Volcán Arenal, sus laderas y coladas históricas, y continúe hasta el sector oriental del Lago Arenal en un circuito panorámico completo de una hora.",
+        "description_en": "Our premium experience. Discover Arenal Volcano, its foothills and historic lava landscapes, then continue to the eastern sector of Lake Arenal on a complete one-hour scenic circuit.",
+        "commercial_focus_es": "Volcán Arenal, coladas históricas, Lago Arenal, bosque, montaña, La Fortuna y llanuras de San Carlos en una sola experiencia.",
+        "target_distance_km": "68–72"
+      }
+    ]
+  }
+}

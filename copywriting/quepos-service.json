@@ -1,0 +1,127 @@
+{
+  "company_info": {
+    "operator_name": "Sky Riders Flight Tours S.R.L.",
+    "founded_year": 2001,
+    "base_airport": "Aerodamas – Quepos / Manuel Antonio (MRAD)",
+    "location": "Quepos, Puntarenas, Costa Rica",
+    "aircraft_model": "Quicksilver MXL-II Sport",
+    "technical_representative": "Cap. Rodolfo Sergio Chinchilla Aguilar"
+  },
+  "general_flight_parameters_and_policies": {
+    "reference_speed": "50 mph (approx. 80 km/h)",
+    "target_distance_percentage": "85–90% of theoretical maximum distance",
+    "fuel_capacity": "10 gal US (approx. 37.85 L)",
+    "planning_consumption": "21 L/h",
+    "minimum_reserves": "30 min (approx. 10.5 L)",
+    "max_commercial_tour_duration": "60 min"
+  },
+  "tours": [
+    {
+      "duration": "10 min",
+      "distances": {
+        "theoretical_max_50mph": "13.4 km",
+        "target_circuit_distance": "11–12 km"
+      },
+      "tour_name_spanish": "10 MIN — EXPERIENCIA MANGLARES DE DAMAS",
+      "tour_name_english": "10 MIN — DAMAS MANGROVE EXPERIENCE",
+      "description_spanish": "Sobrevuela los extraordinarios manglares de Isla Damas, sus canales naturales, esteros y la costa del Pacífico. Desde el aire, descubre el singular punto de encuentro entre el océano, los ríos y los humedales tropicales antes de regresar sobre los alrededores rurales de Damas. Una experiencia corta pero inolvidable para iniciarse en el vuelo en ultraligero y conocer uno de los ecosistemas más representativos del Pacífico Central de Costa Rica.",
+      "description_english": "Fly above the extraordinary Damas Island mangroves, natural channels, estuaries and Pacific coastline. From the air, discover the unique meeting point between ocean, rivers and tropical wetlands before returning over the rural surroundings of Damas. A short but unforgettable introduction to ultralight flying and one of the most distinctive ecosystems of Costa Rica’s Central Pacific.",
+      "commercial_focus_spanish": "Manglares, esteros, costa del Pacífico y primera experiencia aérea sobre el paisaje natural de Damas.",
+      "commercial_focus_english": "Mangroves, estuaries, Pacific coastline, and first aerial experience over the natural landscape of Damas.",
+      "route_reference": "MRAD → manglares / esteros de Isla Damas → borde costero próximo → regreso a MRAD",
+      "operational_description": "Vuelo introductorio local, diseñado para mantenerse próximo a la base. El circuito muestra el mosaico de manglar, esteros, canales, zonas rurales y costa cercana de Isla Damas, evitando extenderse innecesariamente hacia Quepos. El regreso se realiza mediante un arco corto diferente al tramo de salida."
+    },
+    {
+      "duration": "20 min",
+      "distances": {
+        "theoretical_max_50mph": "26.8 km",
+        "target_circuit_distance": "22–24 km"
+      },
+      "tour_name_spanish": "20 MIN — COSTA DE QUEPOS & MARINA SCENIC",
+      "tour_name_english": "20 MIN — QUEPOS COAST & MARINA SCENIC",
+      "description_spanish": "Despega desde Aerodamas y sigue la línea costera sobre Isla Damas, Playa Cocal, Quepos y Marina Pez Vela. En el regreso, vuela hacia el interior sobre ríos, comunidades rurales y zonas agrícolas, incluyendo las características plantaciones de palma de la región. Una excelente introducción aérea a Quepos, combinando manglares, costa, ciudad, marina y paisaje rural en un solo vuelo.",
+      "description_english": "Depart from Aerodamas and follow the coastline over Damas Island, Playa Cocal, Quepos and Marina Pez Vela. On the return, fly inland above rivers, rural communities and agricultural areas, including the region’s characteristic palm plantations. A scenic introduction to Quepos that combines mangroves, coastline, town, marina and countryside in one exciting flight.",
+      "commercial_focus_spanish": "Quepos, Marina Pez Vela, costa, manglares y contraste entre el litoral urbano y el paisaje natural de Damas.",
+      "commercial_focus_english": "Quepos, Marina Pez Vela, coast, mangroves, and contrast between the urban coastline and the natural landscape of Damas.",
+      "route_reference": "MRAD → Playa Cocal / costa → Quepos → Marina Pez Vela → regreso interior por zonas rurales, manglares y esteros → MRAD",
+      "operational_description": "El vuelo se extiende desde Damas hacia Quepos siguiendo el litoral. Permite apreciar Playa Cocal, el frente costero de Quepos y Marina Pez Vela. El retorno se realiza por un corredor interior diferente, sobre sectores rurales y manglares, evitando repetir exactamente la trayectoria costera de salida."
+    },
+    {
+      "duration": "30 min",
+      "distances": {
+        "theoretical_max_50mph": "40.2 km",
+        "target_circuit_distance": "33–36 km"
+      },
+      "tour_name_spanish": "30 MIN — VUELO ESCÉNICO MANUEL ANTONIO",
+      "tour_name_english": "30 MIN — MANUEL ANTONIO SCENIC FLIGHT",
+      "description_spanish": "Disfruta desde el aire de los principales atractivos de Quepos. Sobrevuela Isla Damas, Quepos, Marina Pez Vela y la espectacular costa de Manuel Antonio, incluyendo sus playas, bosque tropical, islas frente a la costa y Punta Catedral. El regreso se realiza por el interior, sobre ríos, comunidades rurales y paisajes agrícolas, ofreciendo una perspectiva completamente diferente del hermoso Pacífico Central de Costa Rica.",
+      "description_english": "Experience the highlights of Quepos from above. Fly over Damas Island, Quepos, Marina Pez Vela and the spectacular Manuel Antonio coastline, including its beaches, tropical rainforest, offshore islands and Punta Catedral. Return inland above rivers, rural communities and agricultural landscapes for a completely different view of Costa Rica’s beautiful Central Pacific region.",
+      "commercial_focus_spanish": "Quepos, Marina Pez Vela, Manuel Antonio, Punta Catedral, selva costera y vistas amplias del Pacífico Central.",
+      "commercial_focus_english": "Quepos, Marina Pez Vela, Manuel Antonio, Punta Catedral, coastal rainforest, and wide views of the Central Pacific.",
+      "route_reference": "MRAD → Damas → Quepos → Marina Pez Vela → Manuel Antonio → Punta Catedral → regreso panorámico por corredor interior / costero → MRAD",
+      "operational_description": "Este recorrido incorpora los principales puntos visuales de Quepos y Manuel Antonio. Después de pasar por Quepos y la marina, continúa hacia el litoral de Manuel Antonio y el sector de Punta Catedral. El regreso se plantea por una trayectoria diferente y más interior cuando las condiciones lo permiten."
+    },
+    {
+      "duration": "45 min",
+      "distances": {
+        "theoretical_max_50mph": "60.3 km",
+        "target_circuit_distance": "50–54 km"
+      },
+      "variants": [
+        {
+          "variant_name": "Savegre Coast Explorer / Explorador Costa Sur",
+          "tour_name_spanish": "45 MIN — EXPLORADOR COSTA SUR",
+          "tour_name_english": "45 MIN — SOUTH COAST EXPLORER",
+          "description_spanish": "Sigue la costa del Pacífico desde Aerodamas pasando por Quepos, Marina Pez Vela, Manuel Antonio y Punta Catedral, continuando hacia Playa El Rey y las impresionantes desembocaduras de los ríos Naranjo y Savegre. Regresa por el interior sobre comunidades rurales, ríos, plantaciones de palma, arrozales y zonas agrícolas. Una espectacular combinación de bosque tropical, playas remotas, ríos y paisaje rural.",
+          "description_english": "Follow the Pacific coastline from Aerodamas past Quepos, Marina Pez Vela, Manuel Antonio and Punta Catedral, continuing toward Playa El Rey and the impressive river mouths of the Naranjo and Savegre areas. Return inland over rural communities, rivers, palm plantations, rice fields and farmland. A spectacular combination of rainforest, remote beaches, rivers and countryside.",
+          "commercial_focus_spanish": "Manuel Antonio, playas, desembocaduras, selva tropical, Río Naranjo y corredor Savegre.",
+          "commercial_focus_english": "Manuel Antonio, beaches, river mouths, tropical rainforest, Naranjo River, and Savegre corridor.",
+          "route_reference": "MRAD → Quepos → Marina Pez Vela → Manuel Antonio → Playa El Rey → Río Naranjo → sector Savegre → regreso interior / rural → MRAD",
+          "operational_description": "Amplía el circuito de Manuel Antonio hacia el sur siguiendo la costa y los principales accidentes naturales. El regreso se diseña por una trayectoria interior diferente, conservando margen para retorno directo a Aerodamas."
+        },
+        {
+          "variant_name": "Parrita & Bejuco Explorer / Explorador Costa Norte",
+          "tour_name_spanish": "45 MIN — EXPLORADOR COSTA NORTE",
+          "tour_name_english": "45 MIN — NORTH COAST EXPLORER",
+          "description_spanish": "Descubre desde el aire la costa norte de Quepos y Parrita. Sobrevuela Isla Damas, Palo Seco, el Río Parrita, Playa Palma y Playa Bejuco, disfrutando de extensos tramos de costa del Pacífico, esteros y vegetación tropical. El regreso se realiza sobre las llanuras agrícolas de Parrita, con vistas de ríos, poblados, plantaciones de palma, arrozales y el paisaje rural costarricense.",
+          "description_english": "Discover the northern coast of Quepos and Parrita from the air. Fly above Damas Island, Palo Seco, the Parrita River, Playa Palma and Playa Bejuco, enjoying long stretches of Pacific coastline, estuaries and tropical vegetation. Return across Parrita’s agricultural plains, with views of rivers, villages, palm plantations, rice fields and rural Costa Rican countryside.",
+          "commercial_focus_spanish": "Isla Damas, Palo Seco, Río Pirrís, Parrita, playas del Pacífico Central y paisaje rural costero.",
+          "commercial_focus_english": "Damas Island, Palo Seco, Pirrís River, Parrita, Central Pacific beaches, and rural coastal landscape.",
+          "route_reference": "MRAD → Isla Damas / Palo Seco → Parrita / Río Pirrís → Palma / Bandera → Bejuco → regreso interior / rural → MRAD",
+          "operational_description": "Alternativa costera hacia el norte. La salida sigue manglares, playas y desembocaduras hasta Parrita y Bejuco. El retorno utiliza un corredor interior distinto cuando sea operacionalmente conveniente."
+        }
+      ]
+    },
+    {
+      "duration": "60 min",
+      "distances": {
+        "theoretical_max_50mph": "80.5 km",
+        "target_circuit_distance": "68–72 km"
+      },
+      "variants": [
+        {
+          "variant_name": "Matapalo Coast Adventure / Aventura Pacífico Sur",
+          "tour_name_spanish": "60 MIN — AVENTURA PACÍFICO SUR",
+          "tour_name_english": "60 MIN — SOUTH PACIFIC ADVENTURE",
+          "description_spanish": "Explora la costa sur desde Aerodamas hasta Manuel Antonio, Río Naranjo, Savegre y Playa Matapalo. Observa desde una perspectiva aérea única el bosque tropical, playas remotas, desembocaduras de ríos y el Océano Pacífico. El regreso se realiza por el interior sobre Portalón y las tierras bajas del Savegre, revelando ríos, fincas, plantaciones de palma, arrozales y paisajes montañosos.",
+          "description_english": "Explore the southern coast from Aerodamas to Manuel Antonio, Río Naranjo, Savegre and Playa Matapalo. See tropical rainforest, remote beaches, river mouths and the Pacific from a unique aerial perspective. The return takes you inland over Portalón and the Savegre lowlands, revealing rivers, farms, palm plantations, rice fields and mountain scenery.",
+          "commercial_focus_spanish": "Recorrido costero completo hacia el sur con Quepos, Manuel Antonio, ríos, playas, selva y Matapalo.",
+          "commercial_focus_english": "Full southern coastal flight covering Quepos, Manuel Antonio, rivers, beaches, rainforest, and Matapalo.",
+          "route_reference": "MRAD → Quepos → Marina Pez Vela → Manuel Antonio → Playa El Rey → Río Naranjo → Savegre → Playa Matapalo → regreso interior / rural → MRAD",
+          "operational_description": "Extiende la ruta sur hasta el sector de Playa Matapalo. El tramo de ida prioriza el litoral y los principales puntos naturales, mientras que el retorno se planifica por un corredor diferente para ampliar la experiencia visual y reducir repetición."
+        },
+        {
+          "variant_name": "Esterillos Coast Adventure / Aventura Costa Esterillos",
+          "tour_name_spanish": "60 MIN — AVENTURA COSTA NORTE",
+          "tour_name_english": "60 MIN — NORTH COAST ADVENTURE",
+          "description_spanish": "Sigue la línea costera hacia el noroeste sobre Isla Damas, Palo Seco, Parrita, Bejuco y las playas de Esterillos Este, Centro y Oeste. Disfruta de amplias vistas de playas, manglares, desembocaduras de ríos y el Océano Pacífico antes de regresar por el interior. Debajo de ti descubrirás los ríos, comunidades, plantaciones de palma, arrozales y extensos paisajes agrícolas de Parrita.",
+          "description_english": "Follow the coastline northwest over Damas Island, Palo Seco, Parrita, Bejuco and the beaches of Esterillos Este, Centro and Oeste. Enjoy sweeping views of beaches, mangroves, river mouths and the Pacific Ocean before returning through the interior. Below you, discover Parrita’s rivers, communities, palm plantations, rice fields and extensive agricultural landscape.",
+          "commercial_focus_spanish": "Manglares de Damas, Parrita, Bejuco y la secuencia de playas de Esterillos en un circuito panorámico de una hora.",
+          "commercial_focus_english": "Damas mangroves, Parrita, Bejuco, and the sequence of Esterillos beaches in a one-hour scenic circuit.",
+          "route_reference": "MRAD → Palo Seco → Parrita → Bejuco → Esterillos Este → Esterillos Centro → Esterillos Oeste → regreso interior / rural → MRAD",
+          "operational_description": "Producto premium hacia el norte. El circuito sigue el litoral desde Damas y Parrita hasta el corredor de Esterillos. El retorno se efectúa por una trayectoria interior diferente, manteniendo control conservador de tiempo y combustible."
+        }
+      ]
+    }
+  ]
+}
