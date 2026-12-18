@@ -1,5 +1,5 @@
 import React from 'react'
-import Script from 'next/script'
+import { LivePreviewHighlighter } from '../../components/LivePreviewHighlighter'
 
 export const metadata = {
   title: 'SkyRiders — Scenic Flights Costa Rica',
@@ -25,6 +25,7 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
         <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
       </head>
       <body className="bg-[#fbf8f1] text-[#0f2a4d] m-0 p-0 overflow-x-hidden">
+        <LivePreviewHighlighter />
         {children}
       </body>
     </html>

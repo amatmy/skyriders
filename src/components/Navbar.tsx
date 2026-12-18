@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
+import gsap from 'gsap'
 
 export interface NavLocation {
   id: string | number
@@ -23,12 +25,20 @@ export interface SiteNavProps {
 export function Navbar({
   locations,
   site = {},
+  lang = 'en',
 }: {
   locations: NavLocation[]
   site?: SiteNavProps
+  lang?: 'en' | 'es'
 }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
+  const router = useRouter()
+  const pathname = usePathname()
+
+  const switchLang = (nextLang: 'en' | 'es') => {
+    router.push(`${pathname}?lang=${nextLang}`)
+  }
 
   useEffect(() => {
     const syncNavSpacer = () => {
@@ -74,7 +84,15 @@ export function Navbar({
     }
     document.addEventListener('click', onDocClick)
 
-    return () => {
+    useEffect(() => {
+    if (!mobileOpen) return
+    const menu = document.getElementById('mobile-menu')
+    const card = document.getElementById('mobile-menu-card')
+    if (menu) gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' })
+    if (card) gsap.fromTo(card, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' })
+  }, [mobileOpen])
+
+  return () => {
       window.removeEventListener('resize', syncNavSpacer)
       window.removeEventListener('scroll', onScroll)
       document.removeEventListener('click', onDocClick)
@@ -102,12 +120,54 @@ export function Navbar({
   const logoSrc = site.logoUrl || '/sky-riders-native.svg'
   const brand = site.brandName || 'SkyRiders'
 
+  const isHome = pathname === '/'
+  const [showSticky, setShowSticky] = useState(false)
+
+  useEffect(() => {
+    if (!isHome) return
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      const placed = document.getElementById('nav-wrap')
+      const threshold = placed?.offsetHeight || 80
+      if (y <= threshold) {
+        setShowSticky(false)
+      } else if (y < lastY) {
+        setShowSticky(true)
+      } else {
+        setShowSticky(false)
+      }
+      lastY = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    useEffect(() => {
+    if (!mobileOpen) return
+    const menu = document.getElementById('mobile-menu')
+    const card = document.getElementById('mobile-menu-card')
+    if (menu) gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' })
+    if (card) gsap.fromTo(card, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' })
+  }, [mobileOpen])
+
+  return () => window.removeEventListener('scroll', onScroll)
+  }, [isHome])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const menu = document.getElementById('mobile-menu')
+    const card = document.getElementById('mobile-menu-card')
+    if (menu) gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' })
+    if (card) gsap.fromTo(card, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' })
+  }, [mobileOpen])
+
   return (
     <>
-      <div id="nav-wrap" className="fixed top-0 left-0 w-full z-50 p-3 md:p-0 transition-transform duration-300">
+      <div
+        id="nav-wrap"
+        className={`${isHome ? 'absolute top-0 left-0 w-full z-40' : 'fixed top-0 left-0 w-full z-50'} transition-transform duration-300`}
+      >
         <nav
           id="main-nav"
-          className="w-full h-auto px-4 md:px-12 py-5 md:py-4 flex justify-between items-center bg-[#fbf8f1] rounded-2xl md:rounded-none transition-colors duration-300"
+          className={`w-full h-auto px-4 md:px-12 py-5 md:py-4 flex justify-between items-center ${isHome ? 'bg-transparent' : 'bg-[#fbf8f1]'} transition-colors duration-300`}
         >
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center shrink-0">
@@ -136,11 +196,19 @@ export function Navbar({
 
           <div className="flex items-center gap-5">
             <div className="hidden md:flex items-center gap-2 text-[#0f2a4d] text-sm font-medium">
-              <button type="button" className="font-bold text-[#f6a623]">
+              <button
+                type="button"
+                onClick={() => switchLang('en')}
+                className={lang === 'en' ? 'font-bold text-[#f6a623]' : 'hover:text-[#f6a623] transition'}
+              >
                 EN
               </button>
               <span className="opacity-60">|</span>
-              <button type="button" className="hover:text-[#f6a623] transition">
+              <button
+                type="button"
+                onClick={() => switchLang('es')}
+                className={lang === 'es' ? 'font-bold text-[#f6a623]' : 'hover:text-[#f6a623] transition'}
+              >
                 ES
               </button>
             </div>
@@ -202,11 +270,21 @@ export function Navbar({
               </div>
               <div className="flex justify-between items-center px-2 pt-1">
                 <div className="flex items-center gap-2 text-sm font-semibold">
-                  <button type="button" className="font-bold text-[#f6a623]">
+                  <button
+                    type="button"
+                    onClick={() => { switchLang('en'); setMobileOpen(false) }}
+                    className={lang === 'en' ? 'font-bold text-[#f6a623]' : ''}
+                  >
                     EN
                   </button>
                   <span className="opacity-30">|</span>
-                  <button type="button">ES</button>
+                  <button
+                    type="button"
+                    onClick={() => { switchLang('es'); setMobileOpen(false) }}
+                    className={lang === 'es' ? 'font-bold text-[#f6a623]' : ''}
+                  >
+                    ES
+                  </button>
                 </div>
                 <a
                   href="/#contact"
@@ -245,7 +323,34 @@ export function Navbar({
         ))}
       </div>
 
-      <div id="nav-spacer" className="w-full shrink-0"></div>
+      {!isHome && <div id="nav-spacer" className="w-full shrink-0"></div>}
+      {isHome && (
+        <div
+          id="nav-wrap-sticky"
+          className="fixed top-0 left-0 w-full z-50 transition-transform duration-300"
+          style={{ transform: showSticky ? 'translateY(0)' : 'translateY(-100%)' }}
+        >
+          <nav className="w-full h-auto px-4 md:px-12 py-5 md:py-4 flex justify-between items-center bg-[#fbf8f1] transition-colors duration-300">
+            <div className="flex items-center gap-8">
+              <Link href="/" className="flex items-center shrink-0">
+                <img src={logoSrc} alt={brand} className="h-10 w-auto" />
+              </Link>
+              <div className="hidden md:flex items-center gap-7 text-[#0f2a4d] text-base font-medium">
+                <Link href="/" className="hover:text-[#f6a623] transition">{site.navHomeLabel}</Link>
+                <button type="button" onClick={() => setDropdownOpen((v) => !v)} className="hover:text-[#f6a623] transition">{site.navLocationsLabel} ▾</button>
+                <Link href="/#about" className="hover:text-[#f6a623] transition">{site.navAboutLabel}</Link>
+                <Link href="/#faq" className="hover:text-[#f6a623] transition">{site.navFaqLabel}</Link>
+              </div>
+            </div>
+            <div className="flex items-center gap-5">
+              <Link href="/#contact" className="bg-[#0f2a4d] hover:bg-[#143a66] text-white font-semibold text-sm px-5 py-2.5 rounded-full transition">{site.navContactLabel}</Link>
+              <button type="button" onClick={() => setMobileOpen(true)} className="md:hidden text-[#0f2a4d] p-2" aria-label="Menu">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              </button>
+            </div>
+          </nav>
+        </div>
+      )}
     </>
   )
 }

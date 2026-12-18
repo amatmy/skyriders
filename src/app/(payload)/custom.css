@@ -1,0 +1,254 @@
+/* SkyRiders Brand Theme for Payload Admin */
+:root {
+  --theme-bg: #fbf8f1;
+  --theme-input-bg: #ffffff;
+  --theme-text: #0f2a4d;
+  --theme-elevation-0: #fbf8f1;
+  --theme-elevation-50: #f5f1e6;
+  --theme-elevation-100: #f0ece2;
+  --theme-elevation-150: #e7e1d4;
+  --theme-elevation-200: #ded8cc;
+  --theme-elevation-800: #0f2a4d;
+  --theme-elevation-900: #102538;
+  --theme-border-color: #ded8cc;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Primary Buttons -> SkyRiders Amber Pill */
+.btn--style-primary {
+  background-color: #f6a623 !important;
+  color: #0f2a4d !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  border: none !important;
+}
+
+.btn--style-primary:hover {
+  background-color: #ffac4c !important;
+}
+
+/* Secondary / Pill Buttons */
+.btn--style-secondary {
+  border-radius: 9999px !important;
+  border-color: #0f2a4d !important;
+  color: #0f2a4d !important;
+}
+
+/* Dashboard Cards */
+.card {
+  background-color: #ffffff !important;
+  border: 1px solid #ded8cc !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 10px rgba(15, 42, 77, 0.04) !important;
+}
+
+/* Sidebar */
+.nav {
+  background-color: #102538 !important;
+  color: #fbf8f1 !important;
+}
+
+.nav a,
+.nav button,
+.nav__label {
+  color: #fbf8f1 !important;
+}
+
+.nav a:hover,
+.nav .active {
+  color: #f6a623 !important;
+}
+
+/* Inputs & Textareas */
+input[type='text'],
+input[type='number'],
+input[type='email'],
+textarea,
+.rs__control {
+  border-radius: 12px !important;
+  border-color: #ded8cc !important;
+}
+
+/* Sidebar Group Headers & Distinct Nav Items */
+.nav-group {
+  margin-bottom: 1.25rem !important;
+}
+
+.nav-group__toggle {
+  color: #f6a623 !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  padding-bottom: 0.4rem !important;
+  margin-bottom: 0.35rem !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.nav__link {
+  border-radius: 10px !important;
+  padding: 0.5rem 0.75rem !important;
+  margin-bottom: 0.2rem !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.nav__link:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.nav__link.active,
+.nav__link[aria-current='page'] {
+  background-color: #f6a623 !important;
+  color: #0f2a4d !important;
+  font-weight: 700 !important;
+}
+
+/* Bidirectional Live Preview Hover Highlight */
+.cms-admin-highlight {
+  outline: 2px solid #f6a623 !important;
+  outline-offset: 4px !important;
+  background-color: rgba(246, 166, 35, 0.08) !important;
+  border-radius: 12px !important;
+  transition: outline 0.15s ease, background-color 0.15s ease !important;
+}
+
+/* Distinguish Live Preview Pane from Payload Background */
+.live-preview-window {
+  border-left: 1px solid rgba(15, 42, 77, 0.1) !important;
+}
+
+.document-fields__main .render-fields,
+.tabs-field {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.tabs-field__tabs-wrap {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-top: 0 !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+}
+
+.cms-section-picker {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 30;
+}
+
+.cms-section-picker__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border: none;
+  background: transparent;
+  color: var(--theme-text, inherit);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cms-section-picker__chevron {
+  display: inline-flex;
+  opacity: 0.7;
+  transition: transform 0.15s ease;
+}
+
+.cms-section-picker.is-open .cms-section-picker__chevron {
+  transform: rotate(180deg);
+}
+
+.cms-section-picker__menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--theme-elevation-50, var(--theme-bg, #141414));
+  border: 1px solid var(--theme-elevation-150, rgba(255, 255, 255, 0.14));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.cms-section-picker.is-open .cms-section-picker__menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.cms-section-picker__option {
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  color: var(--theme-text, inherit);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cms-section-picker__option:hover {
+  background-color: var(--theme-elevation-100, rgba(255, 255, 255, 0.08));
+}
+
+.cms-section-picker__option.is-active {
+  font-weight: 700;
+  background-color: var(--theme-elevation-150, rgba(255, 255, 255, 0.12));
+}
+
+.tabs-field__tabs-wrap .tabs-field__tabs {
+  flex: 1 !important;
+  min-width: 0 !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  margin: 0 !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+}
+
+.tabs-field__tabs-wrap .tabs-field__tabs::-webkit-scrollbar {
+  display: none !important;
+}
+
+.tabs-field__tabs-wrap .tabs-field__tab-button {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+
+.cms-tabs-scroll-btn {
+  flex-shrink: 0;
+  width: var(--gutter-h);
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--theme-text, inherit);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.cms-tabs-scroll-btn--prev {
+  border-right: 1px solid var(--theme-elevation-150, rgba(255, 255, 255, 0.14));
+}
+
+.cms-tabs-scroll-btn--next {
+  border-left: 1px solid var(--theme-elevation-150, rgba(255, 255, 255, 0.14));
+}
+
+.cms-tabs-scroll-btn:hover {
+  opacity: 1;
+  background: var(--theme-elevation-100, rgba(255, 255, 255, 0.08));
+}

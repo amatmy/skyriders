@@ -29,31 +29,7 @@ export function FaqSection({
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   const toggleFaq = (idx: number) => {
-    const next = openIndex === idx ? null : idx
-    const gsap = (window as any).gsap
-    const items = document.querySelectorAll('#faq-list .faq-item')
-    if (gsap && items.length > 0) {
-      gsap.to(items, {
-        opacity: 0,
-        duration: 0.18,
-        onComplete: () => {
-          setOpenIndex(next)
-          setTimeout(() => {
-            items.forEach((el, i) => {
-              const dist = next !== null ? Math.abs(i - next) : i
-              const delay = next !== null ? (i === next ? 0 : 0.12 + dist * 0.08) : dist * 0.06
-              gsap.to(el, {
-                opacity: 1,
-                duration: 0.25,
-                delay,
-              })
-            })
-          }, 20)
-        },
-      })
-    } else {
-      setOpenIndex(next)
-    }
+    setOpenIndex(openIndex === idx ? null : idx)
   }
 
   return (
