@@ -8,20 +8,20 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="styles.css?v=10" />
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="theme.css" />
 </head>
 <body class="bg-[#fbf8f1] text-[#0f2a4d] m-0 p-0 overflow-x-hidden">
 
   <!-- Navbar: Same fixed top navbar, hides on scroll down, reappears on scroll up -->
-  <div id="nav-wrap" class="fixed top-0 left-0 w-full z-50 p-3 md:p-0 transition-transform duration-300">
-    <nav id="main-nav" class="w-full h-auto px-4 md:px-12 py-5 md:py-4 flex justify-between items-center bg-[#fbf8f1] rounded-2xl md:rounded-none transition-colors duration-300">
+  <div id="nav-wrap" class="sr-nav-wrap--placed">
+    <nav id="main-nav" class="sr-nav sr-nav--transparent">
     <div class="flex items-center gap-8">
       <a href="home.html" class="flex items-center shrink-0">
         <img src="sky-riders-native.svg" alt="SkyRiders" class="h-10 w-auto" />
       </a>
-      <div class="hidden md:flex items-center gap-7 text-[#0f2a4d] text-base font-medium">
+      <div class="hidden md:flex items-center gap-7 text-white text-base font-medium">
         <a href="home.html" class="hover:text-[#f6a623] transition">Home</a>
         <button type="button" onclick="toggleLocationsDropdown()" class="hover:text-[#f6a623] transition">Locations ▾</button>
         <a href="home.html#about" class="hover:text-[#f6a623] transition">About Us</a>
@@ -30,18 +30,18 @@
     </div>
 
     <div class="flex items-center gap-5">
-      <div class="hidden md:flex items-center gap-2 text-[#0f2a4d] text-sm font-medium">
+      <div class="hidden md:flex items-center gap-2 text-white text-sm font-medium">
         <button type="button" class="font-bold text-[#f6a623]">EN</button>
         <span class="opacity-60">|</span>
         <button type="button" class="hover:text-[#f6a623] transition">ES</button>
       </div>
-      <a id="nav-contact-btn" href="#contact" class="bg-[#0f2a4d] hover:bg-[#143a66] text-white font-bold text-sm px-4 md:px-5 py-2 md:py-2.5 rounded-full transition shrink-0">
+      <a id="nav-contact-btn" href="#contact" class="bg-white hover:bg-white/90 text-[#0f2a4d] font-bold text-sm px-4 md:px-5 py-2 md:py-2.5 rounded-full transition shrink-0">
         Contact Us
       </a>
       <button type="button" aria-label="Menu" onclick="openMobileMenu()" class="md:hidden flex flex-col gap-1.5 p-1">
-        <span class="w-6 h-0.5 bg-[#0f2a4d] block"></span>
-        <span class="w-6 h-0.5 bg-[#0f2a4d] block"></span>
-        <span class="w-6 h-0.5 bg-[#0f2a4d] block"></span>
+        <span class="w-6 h-0.5 bg-white block"></span>
+        <span class="w-6 h-0.5 bg-white block"></span>
+        <span class="w-6 h-0.5 bg-white block"></span>
       </button>
     </div>
     </nav>
@@ -75,15 +75,57 @@
     <a href="location.html" class="px-3 py-2 rounded-xl hover:bg-[#f0ece2] font-medium text-sm">Quepos / Manuel Antonio</a>
   </div>
   <!-- Spacer so navbar doesn't overlap first section at scroll-0 -->
-  <div id="nav-spacer" class="w-full shrink-0"></div>
 
-  <section id="first-section" class="w-full h-screen px-4 md:px-12 pt-0 pb-8 md:pb-12 flex">
+  <!-- Sticky Solid Navbar (appears after scrolling past placed navbar) -->
+  <div id="nav-wrap-sticky" class="sr-nav-wrap" style="transform: translateY(-100%);">
+    <nav class="sr-nav">
+      <div class="flex items-center gap-8">
+        <a href="home.html" class="flex items-center shrink-0">
+          <img src="sky-riders-native.svg" alt="SkyRiders" class="h-10 w-auto" />
+        </a>
+        <div class="hidden md:flex items-center gap-7 text-[#0f2a4d] text-base font-medium">
+          <a href="home.html" class="hover:text-[#f6a623] transition">Home</a>
+          <button type="button" onclick="toggleLocationsDropdown()" class="hover:text-[#f6a623] transition">Locations ▾</button>
+          <a href="home.html#about" class="hover:text-[#f6a623] transition">About Us</a>
+          <a href="home.html#faq" class="hover:text-[#f6a623] transition">FAQ</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#contact" class="bg-[#0f2a4d] hover:bg-[#143a66] text-white font-semibold text-sm px-5 py-2.5 rounded-full transition">Contact Us</a>
+        <button type="button" onclick="openMobileMenu()" class="md:hidden text-[#0f2a4d] p-2" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+  <script>
+    (function() {
+      const placed = document.getElementById('nav-wrap');
+      const sticky = document.getElementById('nav-wrap-sticky');
+      if (!placed || !sticky) return;
+      let lastY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const threshold = placed.offsetHeight || 80;
+        if (y <= threshold) {
+          sticky.style.transform = 'translateY(-100%)';
+        } else if (y < lastY) {
+          sticky.style.transform = 'translateY(0)';
+        } else {
+          sticky.style.transform = 'translateY(-100%)';
+        }
+        lastY = y;
+      }, { passive: true });
+    })();
+  </script>
+
+  <section id="first-section" class="w-full h-screen px-0 md:px-12 pt-0 pb-0 md:pb-12 flex">
     <div
-      class="w-full h-full px-8 md:px-12 py-10 rounded-3xl bg-cover bg-center text-white flex flex-col justify-between"
+      class="w-full h-full px-8 md:px-12 pt-24 md:pt-28 pb-10 rounded-none bg-cover bg-center text-white flex flex-col justify-end md:justify-between"
       style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=1920&q=80');"
     >
-      <!-- Top Div: Breadcrumbs left aligned -->
-      <div class="w-full flex justify-start">
+      <!-- Top Div: Breadcrumbs left aligned (hidden on mobile) -->
+      <div class="w-full hidden md:flex justify-start">
         <span class="text-sm font-medium">Home / Locations / La Fortuna &amp; Arenal</span>
       </div>
 
@@ -134,9 +176,9 @@
   </section>
 
   <!-- Second Section: Tours Carousel -->
-  <section id="tours" class="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8">
+  <section id="tours" class="w-full h-auto py-12 flex flex-col gap-8">
     <!-- First Div: Left Heading | Right Text + Button -->
-    <div class="w-full flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+    <div class="w-full px-6 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
       <h2 class="text-3xl md:text-5xl font-bold text-[#f6a623]">Available Flights</h2>
       <div class="flex flex-col items-start md:items-end gap-3">
         <p class="text-sm">Choose your flight duration over La Fortuna &amp; Arenal.</p>
@@ -144,10 +186,10 @@
       </div>
     </div>
 
-    <!-- Second Div: Swiper Carousel -->
-    <div id="loc-tours-swiper" class="swiper w-full">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide aspect-[9/16] md:aspect-[3/4] bg-white rounded-2xl overflow-hidden flex flex-col">
+    <!-- Second Div: GSAP Carousel -->
+    <div id="loc-tours-wrap" class="w-full px-6 md:px-12 overflow-hidden">
+      <div id="loc-tours-track" class="flex gap-6 will-change-transform">
+        <div class="w-full md:w-[calc((100%-3rem)/3)] shrink-0 aspect-[9/16] md:aspect-[3/4] bg-white rounded-2xl overflow-hidden flex flex-col">
           <div class="w-full flex-1 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=900&q=80');"></div>
           <div class="px-6 py-5 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-2">
@@ -169,7 +211,7 @@
           </div>
         </div>
 
-        <div class="swiper-slide aspect-[9/16] md:aspect-[3/4] bg-white rounded-2xl overflow-hidden flex flex-col">
+        <div class="w-full md:w-[calc((100%-3rem)/3)] shrink-0 aspect-[9/16] md:aspect-[3/4] bg-white rounded-2xl overflow-hidden flex flex-col">
           <div class="w-full flex-1 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80');"></div>
           <div class="px-6 py-5 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-2">
@@ -191,7 +233,7 @@
           </div>
         </div>
 
-        <div class="swiper-slide aspect-[9/16] md:aspect-[3/4] bg-white rounded-2xl overflow-hidden flex flex-col">
+        <div class="w-full md:w-[calc((100%-3rem)/3)] shrink-0 aspect-[9/16] md:aspect-[3/4] bg-white rounded-2xl overflow-hidden flex flex-col">
           <div class="w-full flex-1 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80');"></div>
           <div class="px-6 py-5 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-2">
@@ -216,7 +258,7 @@
     </div>
 
     <!-- Carousel Controls -->
-    <div class="w-full flex justify-end items-center gap-3">
+    <div class="w-full px-6 md:px-12 flex justify-end items-center gap-3">
       <button id="loc-prev" type="button" aria-label="Previous" class="w-10 h-10 rounded-full border border-[#0f2a4d] text-[#0f2a4d] flex items-center justify-center transition">←</button>
       <button id="loc-next" type="button" aria-label="Next" class="w-10 h-10 rounded-full border border-[#f6a623] bg-[#f6a623] text-[#0f2a4d] flex items-center justify-center transition">→</button>
     </div>
@@ -415,52 +457,49 @@
       const isClosed = body.classList.contains('hidden');
       const openIdx = items.indexOf(item);
 
-      gsap.killTweensOf(items);
-      gsap.to(items, {
-        opacity: 0,
-        duration: 0.25,
-        ease: 'power2.in',
-        onComplete: () => {
-          items.forEach((el) => {
-            el.classList.remove('bg-[#f0ece2]', 'rounded-2xl', 'border-b-0');
-            el.querySelector('p').classList.add('hidden');
-            const ic = el.querySelector('.faq-icon');
-            ic.textContent = '+';
-            ic.classList.remove('bg-[#f6a623]', 'border-[#f6a623]', 'text-[#0f2a4d]');
-            ic.classList.add('border-[#ded8cc]');
-          });
-          if (isClosed) {
-            item.classList.add('bg-[#f0ece2]', 'rounded-2xl');
-            if (item.previousElementSibling) item.previousElementSibling.classList.add('border-b-0');
-            body.classList.remove('hidden');
-            icon.textContent = '−';
-            icon.classList.add('bg-[#f6a623]', 'border-[#f6a623]', 'text-[#0f2a4d]');
-            icon.classList.remove('border-[#ded8cc]');
-          }
-          items.forEach((el, i) => {
-            const dist = isClosed ? Math.abs(i - openIdx) : i;
-            const delay = isClosed ? (i === openIdx ? 0 : 0.12 + dist * 0.08) : dist * 0.06;
-            gsap.to(el, { opacity: 1, duration: 0.25, delay, ease: 'power2.out' });
-          });
-        }
+      items.forEach((el) => {
+        el.classList.remove('bg-[#f0ece2]', 'rounded-2xl', 'border-b-0');
+        el.querySelector('p').classList.add('hidden');
+        const ic = el.querySelector('.faq-icon');
+        ic.textContent = '+';
+        ic.classList.remove('bg-[#f6a623]', 'border-[#f6a623]', 'text-[#0f2a4d]');
+        ic.classList.add('border-[#ded8cc]');
       });
+      if (isClosed) {
+        item.classList.add('bg-[#f0ece2]', 'rounded-2xl');
+        if (item.previousElementSibling) item.previousElementSibling.classList.add('border-b-0');
+        body.classList.remove('hidden');
+        icon.textContent = '−';
+        icon.classList.add('bg-[#f6a623]', 'border-[#f6a623]', 'text-[#0f2a4d]');
+        icon.classList.remove('border-[#ded8cc]');
+      }
     }
 
     const locPrev = document.getElementById('loc-prev');
-    const locNext = document.getElementById('loc-next');
-    const updateLocBtns = (sw) => {
+    (function initLocToursGsapCarousel() {
+      const wrap = document.getElementById('loc-tours-wrap');
+      const track = document.getElementById('loc-tours-track');
+      const prev = document.getElementById('loc-prev');
+      const next = document.getElementById('loc-next');
+      if (!wrap || !track || !prev || !next) return;
+      const slides = Array.from(track.children);
+      let idx = 0;
+      const perView = () => (window.innerWidth >= 768 ? 3 : 1);
+      const maxIdx = () => Math.max(0, slides.length - perView());
       const inactive = 'bg-transparent border-[#0f2a4d] text-[#0f2a4d]';
       const active = 'bg-[#f6a623] border-[#f6a623] text-[#0f2a4d]';
-      if (locPrev) locPrev.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${sw.isBeginning ? inactive : active}`;
-      if (locNext) locNext.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${sw.isEnd ? inactive : active}`;
-    };
-    new Swiper('#loc-tours-swiper', {
-      slidesPerView: 1,
-      spaceBetween: 24,
-      breakpoints: { 768: { slidesPerView: 3 } },
-      navigation: { prevEl: '#loc-prev', nextEl: '#loc-next' },
-      on: { init: updateLocBtns, slideChange: updateLocBtns, resize: updateLocBtns }
-    });
+      const update = (animate = true) => {
+        idx = Math.max(0, Math.min(idx, maxIdx()));
+        const offset = slides[idx] ? slides[idx].offsetLeft : 0;
+        gsap.to(track, { x: -offset, duration: animate ? 0.45 : 0, ease: 'power3.out', overwrite: true });
+        prev.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${idx === 0 ? inactive : active}`;
+        next.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${idx >= maxIdx() ? inactive : active}`;
+      };
+      prev.addEventListener('click', () => { idx -= 1; update(true); });
+      next.addEventListener('click', () => { idx += 1; update(true); });
+      window.addEventListener('resize', () => update(false));
+      update(false);
+    })();
     function openMobileMenu() {
       const menu = document.getElementById('mobile-menu');
       const card = document.getElementById('mobile-menu-card');
@@ -518,9 +557,6 @@
       layer.className = 'absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none';
       layer.style.backgroundImage = bg;
       el.prepend(layer);
-      gsap.timeline({ scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } })
-        .fromTo(layer, { scale: 1.0, yPercent: -2 }, { scale: 1.08, yPercent: 0, duration: 1, ease: 'power1.out' })
-        .to(layer, { scale: 1.0, yPercent: 2, duration: 1, ease: 'power1.in' });
     });
     function syncNavSpacer() {
       const nw = document.getElementById('nav-wrap');
@@ -529,7 +565,7 @@
       if (!nw || !sp || !fs) return;
       const h = nw.offsetHeight;
       sp.style.height = h + 'px';
-      fs.style.height = `calc(100vh - ${h}px)`;
+      fs.style.height = window.innerWidth < 768 ? '100vh' : `calc(100vh - ${h}px)`;
     }
     window.addEventListener('load', syncNavSpacer);
     window.addEventListener('resize', syncNavSpacer);

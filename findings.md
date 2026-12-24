@@ -1,0 +1,5 @@
+# Findings — SkyRiders WordPress Gutenberg Translation (`wordpress-gutenberg`)
+
+1. **Zero `wp:html` Lock-In:** Every section in `skyriders-wp-theme/templates/` and `skyriders-wp-theme/patterns/` uses native Gutenberg blocks (`wp:cover`, `wp:group`, `wp:heading`, `wp:paragraph`, `wp:buttons`, `wp:image`, `wp:gallery`, `wp:details`, `wp:query`), so all text, headings, images, and flex layouts are editable directly in the WordPress Block Editor.
+2. **Swiper.js & GSAP Compatibility:** Swiper.js (`sr-swiper`) and GSAP (`ScrollTrigger` on `.sr-cta-fade`) are enqueued on the frontend via `enqueue_block_assets` (`! is_admin()`), keeping the Gutenberg editor fast and conflict-free while preserving animations on the live site.
+3. **CPT & Tour Association:** `sr_location` and `sr_tour` are registered with `show_in_rest => true` and a **Tour Details & Location** meta box (`_sr_location_id`, `_sr_price`, `_sr_duration`, `_sr_airport`), while `edit.php` (Blog Posts) is removed from the Admin menu and Admin bar.

@@ -7,15 +7,15 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="styles.css?v=10" />
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="theme.css" />
 </head>
 <body class="bg-[#fbf8f1] text-[#0f2a4d] m-0 p-0 overflow-x-hidden">
 
   <!-- Navbar: 3 divs — Logo left, Options centered to viewport, Language + Contact right -->
-  <div id="nav-wrap" class="fixed top-0 left-0 w-full z-50 p-3 md:p-0 transition-transform duration-300">
-    <nav id="main-nav" class="w-full h-auto px-4 md:px-12 py-5 md:py-4 flex justify-between items-center bg-[#fbf8f1] rounded-2xl md:rounded-none transition-colors duration-300">
+  <div id="nav-wrap" class="sr-nav-wrap">
+    <nav id="main-nav" class="sr-nav">
     <!-- Left Div: Logo -->
     <a href="home.html" class="flex items-center shrink-0">
       <img src="sky-riders-native.svg" alt="SkyRiders" class="h-10 w-auto" />
@@ -89,11 +89,11 @@
       <!-- Left Div: 100vh on mobile, Top (1:1) and Bottom -->
       <div class="flex-1 min-w-0 h-screen md:h-auto flex flex-col justify-between md:justify-start gap-4">
         <!-- Top: 1:1 Swiper container with dot/pill indicators -->
-        <div id="tour-main-swiper" class="swiper w-full shrink-0 aspect-square rounded-2xl overflow-hidden">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=1200&q=80');"></div>
-            <div class="swiper-slide bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80');"></div>
-            <div class="swiper-slide bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80');"></div>
+        <div id="tour-main-swiper" class="swiper md:hidden w-full shrink-0 aspect-square rounded-2xl overflow-hidden">
+          <div class="swiper-wrapper md:!flex-col md:gap-4">
+            <div class="swiper-slide rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="swiper-slide rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="swiper-slide rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80');"></div>
           </div>
           <div id="tour-slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex md:hidden items-center gap-2">
             <span class="h-2 w-6 rounded-full bg-white transition-all"></span>
@@ -102,14 +102,6 @@
           </div>
         </div>
 
-        <!-- Mobile Bottom: Row of 2 3:2 images, second is "View more" with blurred bg -->
-        <div class="w-full flex md:hidden gap-3">
-          <div class="flex-1 aspect-[3/2] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');"></div>
-          <div class="relative flex-1 aspect-[3/2] rounded-xl overflow-hidden flex items-center justify-center">
-            <div class="absolute inset-0 bg-cover bg-center blur-sm scale-110" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80');"></div>
-            <span class="relative z-10 text-white font-bold text-sm">View more</span>
-          </div>
-        </div>
 
         <!-- Desktop Bottom: Full-width stacked images -->
         <div class="hidden md:flex w-full flex-col gap-4">
@@ -293,13 +285,14 @@
   </section>
 
   <!-- Third Section: You Might Also Like -->
-  <section class="w-full px-6 md:px-12 py-12 flex flex-col gap-8">
-    <div class="w-full flex justify-between items-center gap-4">
+  <section class="sr-section sr-section--flush">
+    <div class="w-full px-6 md:px-12 flex justify-between items-center gap-4">
       <h2 class="text-2xl md:text-4xl font-bold text-[#f6a623]">You might also like</h2>
       <a href="location.html#tours" class="border border-[#0f2a4d] text-[#0f2a4d] font-bold text-sm px-5 py-2.5 rounded-full">All Flights</a>
     </div>
 
-    <div class="w-full flex gap-6 overflow-x-auto">
+    <div id="related-wrap" class="w-full px-6 md:px-12 overflow-hidden">
+      <div id="related-track" class="flex gap-6 will-change-transform">
       <a href="tour.html" class="w-full md:w-[calc((100%-4.5rem)/4)] shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col">
         <div class="w-full aspect-square bg-cover bg-center p-3 flex items-start justify-start" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=600&q=80');">
           <span class="px-3 py-1 rounded-2xl bg-white text-[#0f2a4d] text-xs font-bold">10 min</span>
@@ -336,6 +329,12 @@
           <span class="text-sm text-[#4a5e79]">from $299</span>
         </div>
       </a>
+      </div>
+    </div>
+
+    <div class="w-full px-6 md:px-12 flex justify-end items-center gap-3">
+      <button id="related-prev" type="button" aria-label="Previous" class="w-10 h-10 rounded-full border border-[#0f2a4d] text-[#0f2a4d] flex items-center justify-center transition">←</button>
+      <button id="related-next" type="button" aria-label="Next" class="w-10 h-10 rounded-full border border-[#f6a623] bg-[#f6a623] text-[#0f2a4d] flex items-center justify-center transition">→</button>
     </div>
   </section>
 
@@ -464,11 +463,36 @@
     window.addEventListener('scroll', updateTourSticky);
     window.addEventListener('resize', updateTourSticky);
 
+    (function initRelatedGsapCarousel() {
+      const wrap = document.getElementById('related-wrap');
+      const track = document.getElementById('related-track');
+      const prev = document.getElementById('related-prev');
+      const next = document.getElementById('related-next');
+      if (!wrap || !track || !prev || !next) return;
+      const slides = Array.from(track.children);
+      let idx = 0;
+      const perView = () => (window.innerWidth >= 768 ? 4 : 1);
+      const maxIdx = () => Math.max(0, slides.length - perView());
+      const inactive = 'bg-transparent border-[#0f2a4d] text-[#0f2a4d]';
+      const active = 'bg-[#f6a623] border-[#f6a623] text-[#0f2a4d]';
+      const update = (animate = true) => {
+        idx = Math.max(0, Math.min(idx, maxIdx()));
+        const offset = slides[idx] ? slides[idx].offsetLeft : 0;
+        gsap.to(track, { x: -offset, duration: animate ? 0.45 : 0, ease: 'power3.out', overwrite: true });
+        prev.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${idx === 0 ? inactive : active}`;
+        next.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${idx >= maxIdx() ? inactive : active}`;
+      };
+      prev.addEventListener('click', () => { idx -= 1; update(true); });
+      next.addEventListener('click', () => { idx += 1; update(true); });
+      window.addEventListener('resize', () => update(false));
+      update(false);
+    })();
     const dots = document.querySelectorAll('#tour-slider-dots > span');
     new Swiper('#tour-main-swiper', {
       slidesPerView: 1,
+      spaceBetween: 16,
       breakpoints: {
-        768: { allowTouchMove: false }
+        768: { enabled: false }
       },
       on: {
         slideChange: (sw) => {
