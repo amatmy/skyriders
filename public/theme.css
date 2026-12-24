@@ -177,3 +177,32 @@ body {
   height: 100% !important;
   aspect-ratio: auto !important;
 }
+
+/* v1.1.0 Mobile overflow & anti-zoom fixes */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+section {
+  overflow-x: hidden !important;
+}
+
+#tour-main-swiper {
+  overflow: hidden !important;
+}
+
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+#team-swiper,
+#loc-tours-swiper,
+#related-swiper {
+  overflow: hidden !important;
+}

@@ -64,12 +64,12 @@ export function LocationClient({
         lang={locale}
       />
 
-      <section id="first-section" data-section="Hero" className="w-full h-screen px-0 md:px-12 pt-0 pb-8 md:pb-12 flex">
+      <section id="first-section" data-section="Hero" className="w-full h-screen px-0 md:px-12 pt-0 pb-0 md:pb-12 flex">
         <div
-          className="w-full h-full px-8 md:px-12 py-10 rounded-3xl bg-cover bg-center text-white flex flex-col justify-between bg-[#102538]"
+          className="w-full h-full px-8 md:px-12 pt-24 md:pt-28 pb-10 rounded-none bg-cover bg-center text-white flex flex-col justify-end md:justify-between bg-[#102538]"
           style={heroBg ? { backgroundImage: `url('${heroBg}')` } : undefined}
         >
-          <div className="w-full flex justify-start">
+          <div className="w-full hidden md:flex justify-start">
             <span className="text-sm font-medium">
               <Link href="/" className="hover:underline">{site.navHomeLabel}</Link> / {location.breadcrumbPrefix} / {location.title}
             </span>
@@ -160,7 +160,7 @@ export function LocationClient({
                 ></div>
                 <div className="px-6 py-5 flex flex-col justify-between gap-6">
                   <div className="flex flex-col gap-2">
-                    <span className="text-xs font-bold uppercase text-[#f6a623]">
+                    <span className="text-xs font-bold text-[#f6a623]">
                       {tour.duration} · ${tour.price}
                     </span>
                     <h3 className="text-xl font-bold text-[#0f2a4d]">{tour.title}</h3>

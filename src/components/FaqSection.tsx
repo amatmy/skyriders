@@ -39,7 +39,7 @@ export function FaqSection({
       <div className="w-full flex flex-col md:flex-row gap-8">
         <div className="w-full md:w-[35%] shrink-0 flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            <span className="text-sm font-bold uppercase text-[#f6a623]">{chrome.faqEyebrow}</span>
+            <span className="text-sm font-bold text-[#f6a623]">{chrome.faqEyebrow}</span>
             <h2 className="text-3xl md:text-4xl font-bold">{chrome.faqHeading}</h2>
             <p className="text-sm">{chrome.faqSubtitle}</p>
           </div>

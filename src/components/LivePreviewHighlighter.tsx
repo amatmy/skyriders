@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 
 export function LivePreviewHighlighter() {
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (typeof window === 'undefined' || window.parent === window) return
 
     const style = document.createElement('style')
     style.textContent = `

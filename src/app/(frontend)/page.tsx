@@ -1,9 +1,26 @@
 import React from 'react'
+import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { HomeClient } from '../../components/HomeClient'
 
 export const dynamic = 'force-dynamic'
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>
+}): Promise<Metadata> {
+  const { lang } = await searchParams
+  const locale = lang === 'es' ? 'es' : 'en'
+  const payload = await getPayload({ config })
+  const home: any = await payload.findGlobal({ slug: 'home', depth: 1, locale })
+  return {
+    title: home?.seoTitle || 'SkyRiders — Scenic Flights Costa Rica',
+    description: home?.seoDescription || undefined,
+    keywords: home?.seoKeywords || undefined,
+  }
+}
 
 export default async function HomePage({
   searchParams,

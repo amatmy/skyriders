@@ -132,6 +132,15 @@ export default buildConfig({
                 { name: 'ctaWhatsappBtnText', label: 'WhatsApp Button Text', type: 'text', defaultValue: 'WhatsApp Us', localized: true  },
               ],
             },
+            {
+              label: '6. SEO',
+              fields: [
+                { name: 'seoTitle', label: 'Meta Title', type: 'text', localized: true },
+                { name: 'seoDescription', label: 'Meta Description', type: 'textarea', localized: true },
+                { name: 'seoKeywords', label: 'Meta Keywords', type: 'text', localized: true },
+                { name: 'seoOgImage', label: 'Social Share Image (OG)', type: 'upload', relationTo: 'media' },
+              ],
+            },
           ],
         },
       ],
@@ -248,6 +257,15 @@ export default buildConfig({
                 faqField,
                 { name: 'relatedHeading', label: 'Related Tours Heading', type: 'text', defaultValue: 'You Might Also Like' , localized: true  }
               ],
+            },
+            {
+              label: '8. SEO',
+              fields: [
+                { name: 'seoTitle', label: 'Meta Title', type: 'text', localized: true },
+                { name: 'seoDescription', label: 'Meta Description', type: 'textarea', localized: true },
+                { name: 'seoKeywords', label: 'Meta Keywords', type: 'text', localized: true },
+                { name: 'seoOgImage', label: 'Social Share Image (OG)', type: 'upload', relationTo: 'media' },
+              ],
             }
           ],
         },
@@ -358,6 +376,7 @@ export default buildConfig({
                 {
           name: 'experienceSubtitle',
           type: 'textarea',
+          localized: true,
           defaultValue: "Open-cockpit ultralight flights over Costa Rica's most iconic landscapes.",
         },
                 {
@@ -442,6 +461,7 @@ export default buildConfig({
                 {
           name: 'teamSubtitle',
           type: 'textarea',
+          localized: true,
           defaultValue: 'Licensed pilots and dedicated ground crew committed to your safety and experience.',
         },
                 {
@@ -481,7 +501,7 @@ export default buildConfig({
             {
               label: '10. Page Q&As',
               fields: [
-                
+                faqField,
               ],
             },
             {
@@ -493,10 +513,20 @@ export default buildConfig({
                 {
           name: 'ctaSubtitle',
           type: 'textarea',
+          localized: true,
           defaultValue: 'Your next Costa Rican adventure starts in the sky.',
         },
                 { name: 'ctaPrimaryBtnText', label: 'Primary Button Text', type: 'text', defaultValue: 'Book a Flight' , localized: true  },
                 { name: 'ctaWhatsappBtnText', label: 'WhatsApp Button Text', type: 'text', defaultValue: 'WhatsApp Us' , localized: true  }
+              ],
+            },
+            {
+              label: '12. SEO',
+              fields: [
+                { name: 'seoTitle', label: 'Meta Title', type: 'text', localized: true },
+                { name: 'seoDescription', label: 'Meta Description', type: 'textarea', localized: true },
+                { name: 'seoKeywords', label: 'Meta Keywords', type: 'text', localized: true },
+                { name: 'seoOgImage', label: 'Social Share Image (OG)', type: 'upload', relationTo: 'media' },
               ],
             }
           ],

@@ -80,7 +80,7 @@ textarea,
   font-size: 0.7rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  text-transform: none !important;
   padding-bottom: 0.4rem !important;
   margin-bottom: 0.35rem !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;

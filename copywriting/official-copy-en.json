@@ -1,0 +1,210 @@
+{
+  "language": "en",
+  "documents": [
+    {
+      "file_name": "SKY_RIDERS_Textos_Oficiales_Quepos_Manuel_Antonio.pdf",
+      "citation_id": "",
+      "document_metadata": {
+        "title": "SKY RIDERS COSTA RICA / FLIGHT TOURS - QUEPOS - MANUEL ANTONIO",
+        "version": "Editorial Proposal for Daniel | ENGLISH VERSION",
+        "base": "Aerodamas (MRAD), Quepos, Costa Rica",
+        "status": "Coming Soon"
+      },
+      "sections": {
+        "1_hero_location": {
+          "breadcrumb": "Home / Locations / Quepos & Manuel Antonio",
+          "title": "Quepos & Manuel Antonio Flight Tours",
+          "slogan": "Feel the wind on your face. See Costa Rica from above.",
+          "description": "Discover where the rainforest meets the Pacific. Experience the freedom of open-cockpit flying as you admire tropical beaches, lush mangroves, coastal rainforest and the spectacular landscapes of Costa Rica’s Central Pacific coast.",
+          "status": "Coming Soon - Aerodamas (MRAD)",
+          "quick_facts": [
+            "5 Flight Durations · 10 to 60 minutes, plus customized flights",
+            "Open-Cockpit Flying · One passenger, one pilot",
+            "Aerodamas (MRAD) · Quepos, Costa Rica"
+          ]
+        },
+        "2_find_your_adventure": {
+          "title": "Find Your Pacific Coast Adventure",
+          "description": "From a first aerial glimpse of the Isla Damas mangroves to an unforgettable journey along the Pacific coastline, choose the flight experience that inspires you."
+        },
+        "3_scenic_flight_tours": [
+          {
+            "name": "Damas Mangrove Intro",
+            "duration": "10 minutes",
+            "reference_price": "US$89 + tax*",
+            "highlights": ["Isla Damas", "Mangroves", "Estuaries", "Pacific coast"]
+          },
+          {
+            "name": "Quepos & Marina Scenic",
+            "duration": "20 minutes",
+            "reference_price": "US$139 + tax*",
+            "highlights": ["Playa Cocal", "Quepos", "Marina Pez Vela", "Mangroves"]
+          },
+          {
+            "name": "Manuel Antonio Scenic",
+            "duration": "30 minutes",
+            "reference_price": "US$189 + tax*",
+            "highlights": ["Quepos", "Marina Pez Vela", "Manuel Antonio", "Punta Catedral"]
+          },
+          {
+            "name": "45-Minute Pacific Coast Explorer",
+            "duration": "45 minutes",
+            "reference_price": "US$249 + tax*",
+            "variants": [
+              {"name": "South - Savegre Coast Explorer"},
+              {"name": "North - Parrita & Bejuco Explorer"}
+            ]
+          },
+          {
+            "name": "60-Minute Ultimate Pacific Coast Adventure",
+            "duration": "60 minutes",
+            "reference_price": "US$299 + tax*",
+            "variants": [
+              {"name": "South - Matapalo Coast Adventure"},
+              {"name": "North - Esterillos Coast Adventure"}
+            ]
+          },
+          {
+            "name": "Customize Your Flight",
+            "duration": "Personalized (Max 60 min)",
+            "reference_price": "Request a quote"
+          }
+        ],
+        "4_what_happens_on_the_day": [
+          {"step": "01", "title": "Book Your Flight"},
+          {"step": "02", "title": "Meet Us at Aerodamas"},
+          {"step": "03", "title": "Experience the Freedom of Flight"}
+        ],
+        "5_faqs": [
+          {"question": "How long are the flights?", "answer": "10 to 60 minutes, with customized options."},
+          {"question": "Where will the flights depart from?", "answer": "Aerodamas (MRAD), near Quepos, Costa Rica."},
+          {"question": "What will I actually see?", "answer": "Isla Damas, mangroves, Quepos, Marina Pez Vela, Manuel Antonio coastline, beaches, coastal rainforest, and river mouths."},
+          {"question": "Can I choose the north or south route?", "answer": "You can request your preference; final route is selected by the pilot based on weather."},
+          {"question": "Do I need previous flying experience?", "answer": "No previous experience required."},
+          {"question": "What happens if the weather changes?", "answer": "Safety is priority; flights will be rescheduled or adjusted."}
+        ],
+        "6_contact_cta": {
+          "headline": "The Pacific Coast Awaits You.",
+          "slogan": "Feel the wind. Experience the freedom. Fly with SKY RIDERS.",
+          "whatsapp": "+506 7186-5626"
+        },
+        "7_footer": {
+          "company": "SKY RIDERS Flight Tours SRL",
+          "website": "skyriderscr.com",
+          "location": "Aerodamas (MRAD), Quepos, Puntarenas, Costa Rica (Coming Soon)"
+        }
+      }
+    },
+    {
+      "file_name": "SKY_RIDERS_Textos_Oficiales_Sitio_Web.pdf",
+      "citation_id": "",
+      "document_metadata": {
+        "title": "SKY RIDERS COSTA RICA / FLIGHT TOURS - Official Website Copy",
+        "date": "December 21, 2026",
+        "author_note": "Editorial Proposal for Daniel"
+      },
+      "sections": {
+        "1_home": {
+          "primary_slogan": "Feel the wind on your face. See Costa Rica from above.",
+          "secondary_slogan": "An unforgettable view from an open cockpit.",
+          "description": "Discover Costa Rica like never before with SKY RIDERS Flight Tours. Experience the freedom of flying in an open-cockpit ultralight while enjoying breathtaking views of volcanoes, tropical rainforests, rivers and lakes.",
+          "pricing_lead": "Scenic flights from US$89 + tax.",
+          "buttons": ["Book Your Flight", "WhatsApp Us"]
+        },
+        "2_find_your_flight": {
+          "heading": "Your Adventure Starts Here.",
+          "steps": ["Select Your Location", "Select Your Flight Duration", "Check Availability"]
+        },
+        "3_destinations": [
+          {"name": "La Fortuna - Arenal", "status": "Active"},
+          {"name": "Quepos - Manuel Antonio", "status": "Coming Soon"}
+        ],
+        "4_scenic_flight_tours": [
+          {"name": "The First Flight", "duration": "10 minutes", "price": "US$89 + tax"},
+          {"name": "La Fortuna Scenic Flight", "duration": "20 minutes", "price": "US$139 + tax"},
+          {"name": "Arenal Volcano Explorer", "duration": "30 minutes", "price": "US$189 + tax"},
+          {"name": "Arenal & Cerro Chato Adventure", "duration": "45 minutes", "price": "US$249 + tax"},
+          {"name": "Arenal Volcano & Lake Experience", "duration": "60 minutes", "price": "US$299 + tax"},
+          {"name": "Customize Your Flight", "duration": "Custom", "price": "Request a quote"}
+        ],
+        "5_the_sky_riders_experience": [
+          "Open-Cockpit Flying",
+          "A Personal Experience",
+          "Breathtaking Landscapes",
+          "Safety Comes First"
+        ],
+        "6_our_story": {
+          "corporate_tagline": "Flying Is in Our Nature.",
+          "founder": "Rodolfo Chinchilla",
+          "base": "La Fortuna"
+        },
+        "7_team": [
+          {"name": "Rodolfo Chinchilla", "position": "General Manager & Flight Operations Manager", "category": "Flight Crew"},
+          {"name": "César Chinchilla Ramírez", "position": "Head of Training", "category": "Flight Crew"},
+          {"name": "Maynor López", "position": "La Fortuna Pilot & Base Manager", "category": "Flight Crew"},
+          {"name": "Pietro Blotta Phillips", "position": "Quepos Pilot & Base Manager", "category": "Flight Crew"},
+          {"name": "Justin Jafet Porras Chavarría", "position": "Aircraft Mechanic", "category": "Ground Crew"}
+        ],
+        "8_fleet": [
+          {
+            "model": "Quicksilver MXL II Sport",
+            "engine": "Rotax 582",
+            "type": "Land-based scenic flights"
+          },
+          {
+            "model": "Quicksilver Sport 2S Amphibian",
+            "engine": "Rotax 912 ULS (100 HP)",
+            "experience": "Coming Soon - Splash & Go Experience (Lake Arenal)"
+          }
+        ],
+        "official_verbal_identity": {
+          "primary_slogan": "Feel the wind on your face. See Costa Rica from above.",
+          "secondary_slogan": "An unforgettable view from an open cockpit.",
+          "corporate_phrase": "Flying Is in Our Nature.",
+          "advertising_phrase": "Feel the wind. Experience the freedom. Fly with SKY RIDERS."
+        }
+      }
+    },
+    {
+      "file_name": "SKY_RIDERS_Textos_Oficiales_La_Fortuna_Arenal(1).pdf",
+      "citation_id": "",
+      "document_metadata": {
+        "title": "SKY RIDERS COSTA RICA / FLIGHT TOURS - LA FORTUNA - ARENAL",
+        "version": "Editorial Proposal for Daniel | ENGLISH VERSION",
+        "location": "La Fortuna Airport (MRAN), El Tanque, San Carlos"
+      },
+      "sections": {
+        "1_hero_location": {
+          "breadcrumb": "Home / Locations / La Fortuna & Arenal",
+          "title": "La Fortuna & Arenal Flight Tours",
+          "slogan": "Feel the wind on your face. See Costa Rica from above.",
+          "pricing_lead": "Scenic flights from US$89 + tax.",
+          "quick_facts": [
+            "6 Flight Options · 10 to 60 minutes or customized",
+            "Open-Cockpit Flying · One passenger, one pilot",
+            "La Fortuna Airport (MRAN) · El Tanque, San Carlos"
+          ]
+        },
+        "3_scenic_flight_tours": [
+          {"name": "The First Flight", "duration": "10 minutes", "price": "US$89 + tax", "highlights": ["Rivers", "Farmland", "Countryside"]},
+          {"name": "La Fortuna Scenic Flight", "duration": "20 minutes", "price": "US$139 + tax", "highlights": ["Rivers", "Tropical vegetation", "Countryside"]},
+          {"name": "Arenal Volcano Explorer", "duration": "30 minutes", "price": "US$189 + tax", "highlights": ["Arenal Volcano", "La Fortuna", "Tropical landscapes"]},
+          {"name": "Arenal & Cerro Chato Adventure", "duration": "45 minutes", "price": "US$249 + tax", "highlights": ["Cerro Chato", "Rainforest", "Volcanic landscapes"]},
+          {"name": "Arenal Volcano & Lake Experience", "duration": "60 minutes", "price": "US$299 + tax", "highlights": ["Lake Arenal", "Arenal Volcano", "Panoramic landscapes"]},
+          {"name": "Customize Your Flight", "duration": "Personalized", "price": "Request a quote"},
+          {"name": "Future Experience - Splash & Go", "duration": "Future", "status": "Coming Soon"}
+        ],
+        "4_what_happens_on_the_day": [
+          {"step": "01", "title": "Book Your Flight"},
+          {"step": "02", "title": "Meet Us at La Fortuna Airport"},
+          {"step": "03", "title": "Experience the Freedom of Flight"}
+        ],
+        "7_footer": {
+          "website": "skyriderscr.com",
+          "whatsapp": "+506 7186-5626",
+          "location": "La Fortuna Airport (MRAN), El Tanque, Costa Rica"
+        }
+      }
+    }
+  ]
+}

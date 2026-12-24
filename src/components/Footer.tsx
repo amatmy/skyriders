@@ -30,38 +30,47 @@ export function Footer({
   site = {},
 }: {
   locations?: { id: string | number; title: string; slug: string }[]
-  tours?: { id: string | number; title: string; slug: string }[]
+  tours?: {
+    id: string | number
+    title: string
+    slug: string
+    duration?: string
+    location?: string | number | { id?: string | number; slug?: string }
+  }[]
   site?: SiteFooterProps
 }) {
   const logoSrc = site.logoUrl || '/sky-riders-native.svg'
+
+  const getTourLocId = (t: (typeof tours)[number]) => {
+    if (!t.location) return null
+    return typeof t.location === 'object' ? t.location.id : t.location
+  }
+
   return (
-    <footer id="contact" className="w-full h-auto px-6 md:px-12 py-12 bg-[#102538] text-white flex flex-col gap-8">
-      <div className="w-full flex flex-col md:flex-row justify-between gap-10">
-        <div className="flex flex-col gap-3 max-w-xs">
+    <footer
+      id="contact"
+      data-version="v2"
+      className="w-full h-auto px-6 md:px-12 py-12 bg-[#102538] text-white flex flex-col gap-10"
+    >
+      {/* Tier 1: Brand + Locations + Company + Contact */}
+      <div data-footer-tier="top" className="w-full flex flex-col md:flex-row justify-between gap-10">
+        <div className="flex flex-col gap-3 max-w-sm shrink-0">
           <img src={logoSrc} alt={site.brandName || 'SkyRiders'} className="h-20 w-auto self-start" />
           <h3 className="text-lg font-bold text-white">{site.footerHeading}</h3>
           <p className="text-sm text-[#a9b8c4]">{site.footerDescription}</p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-10 md:gap-14 text-sm">
-          <div className="flex flex-col gap-2">
-            <strong className="font-bold text-white">{site.footerToursHeading}</strong>
-            {tours.map((t) => (
-              <Link key={t.id} href={`/tours/${t.slug}`} className="text-[#a9b8c4] hover:text-white">
-                {t.title}
-              </Link>
-            ))}
-          </div>
-          <div className="flex flex-col gap-2">
-            <strong className="font-bold text-white">{site.footerLocationsHeading}</strong>
+        <div className="flex flex-col sm:flex-row gap-12 md:gap-16 text-sm">
+          <div className="flex flex-col gap-2.5">
+            <strong className="font-bold text-white mb-1">{site.footerLocationsHeading}</strong>
             {locations.map((l) => (
               <Link key={l.id} href={`/locations/${l.slug}`} className="text-[#a9b8c4] hover:text-white">
                 {l.title}
               </Link>
             ))}
           </div>
-          <div className="flex flex-col gap-2">
-            <strong className="font-bold text-white">{site.footerCompanyHeading}</strong>
+          <div className="flex flex-col gap-2.5">
+            <strong className="font-bold text-white mb-1">{site.footerCompanyHeading}</strong>
             <Link href="/" className="text-[#a9b8c4] hover:text-white">
               {site.navHomeLabel}
             </Link>
@@ -75,9 +84,9 @@ export function Footer({
               {site.navFaqLabel}
             </a>
           </div>
-          <div className="flex flex-col gap-2">
-            <strong className="font-bold text-white">{site.footerContactHeading}</strong>
-            <a href={site.whatsappUrl || '#contact'} className="flex items-center gap-2 text-[#a9b8c4]">
+          <div className="flex flex-col gap-2.5">
+            <strong className="font-bold text-white mb-1">{site.footerContactHeading}</strong>
+            <a href={site.whatsappUrl || '#contact'} className="flex items-center gap-2 text-[#a9b8c4] hover:text-white">
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -87,7 +96,7 @@ export function Footer({
               </svg>
               <span>{site.contactPhone}</span>
             </a>
-            <a href={`mailto:${site.contactEmail || ''}`} className="flex items-center gap-2 text-[#a9b8c4]">
+            <a href={`mailto:${site.contactEmail || ''}`} className="flex items-center gap-2 text-[#a9b8c4] hover:text-white">
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -106,6 +115,33 @@ export function Footer({
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="w-full h-px bg-[#4a5e79]/60"></div>
+
+      {/* Tier 2: Full-width Tours Directory grouped by Location */}
+      <div data-footer-tier="tours" className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 text-sm">
+        {locations.map((loc) => {
+          const locTours = tours.filter((t) => String(getTourLocId(t)) === String(loc.id))
+          if (locTours.length === 0) return null
+          return (
+            <div key={loc.id} className="flex flex-col gap-3">
+              <strong className="font-bold text-white text-base">{loc.title}</strong>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                {locTours.map((t) => (
+                  <Link
+                    key={t.id}
+                    href={`/tours/${t.slug}`}
+                    className="text-[#a9b8c4] hover:text-white flex items-center justify-between gap-3"
+                  >
+                    <span>{t.title}</span>
+                    {t.duration && <span className="text-xs text-[#6f869c] whitespace-nowrap">{t.duration}</span>}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )
+        })}
       </div>
 
       <div className="w-full h-px bg-[#4a5e79]"></div>

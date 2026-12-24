@@ -1,0 +1,275 @@
+{
+  "language": "es",
+  "documents": [
+    {
+      "file_name": "SKY_RIDERS_Textos_Oficiales_Quepos_Manuel_Antonio_ES.pdf",
+      "citation_id": "",
+      "document_metadata": {
+        "title": "SKY RIDERS COSTA RICA / FLIGHT TOURS - Textos oficiales del sitio web: QUEPOS - MANUEL ANTONIO",
+        "version": "Propuesta editorial para Daniel | VERSIÓN EN ESPAÑOL",
+        "base": "Aerodamas (MRAD)",
+        "status": "Próximamente - Recorridos propuestos pendientes de validación operativa"
+      },
+      "sections": {
+        "1_portada_ubicacion": {
+          "navegacion": "Inicio / Destinos / Quepos y Manuel Antonio",
+          "titulo": "Vuelos panorámicos en Quepos y Manuel Antonio",
+          "eslogan": "Siente el viento en tu rostro. Descubre Costa Rica desde las alturas.",
+          "descripcion": "Descubre el lugar donde el bosque tropical se encuentra con el Pacífico. Vive la libertad de volar en cabina abierta mientras admiras playas tropicales, exuberantes manglares, bosques costeros y espectaculares paisajes del Pacífico Central de Costa Rica.",
+          "estado_base": "Próximamente - Aerodamas (MRAD)",
+          "caracteristicas_clave": [
+            "5 duraciones de vuelo · De 10 a 60 minutos, más vuelos personalizados",
+            "Cabina abierta · Un pasajero y un piloto",
+            "Aerodamas (MRAD) · Quepos, Costa Rica"
+          ]
+        },
+        "2_encuentra_tu_aventura": {
+          "titulo": "Encuentra tu aventura en el Pacífico",
+          "descripcion": "Desde una primera vista aérea de los manglares de Isla Damas hasta un recorrido inolvidable por la costa del Pacífico, elige la experiencia que más te inspira. Descubre el extraordinario contraste entre bosque tropical, ríos, playas y océano."
+        },
+        "3_vuelos_panoramicos": [
+          {
+            "nombre": "Descubre los manglares de Damas",
+            "duracion": "10 minutos",
+            "precio_referencia": "US$89 + impuestos*",
+            "descripcion": "Tu primera experiencia de vuelo en cabina abierta. Descubre los canales, manglares, esteros y la costa del Pacífico cercana a Isla Damas.",
+            "atractivos": ["Isla Damas", "Manglares", "Esteros", "Costa del Pacífico"]
+          },
+          {
+            "nombre": "Quepos y Marina Pez Vela",
+            "duracion": "20 minutos",
+            "precio_referencia": "US$139 + impuestos*",
+            "descripcion": "Admira la costa del Pacífico desde una nueva perspectiva, con vistas de Playa Cocal, Quepos, Marina Pez Vela y los paisajes naturales de Damas.",
+            "atractivos": ["Playa Cocal", "Quepos", "Marina Pez Vela", "Manglares"]
+          },
+          {
+            "nombre": "Manuel Antonio panorámico",
+            "duracion": "30 minutos",
+            "precio_referencia": "US$189 + impuestos*",
+            "descripcion": "Descubre la belleza de Quepos y Manuel Antonio en un vuelo inolvidable. Disfruta vistas de Marina Pez Vela, colinas cubiertas de bosque tropical, playas y los paisajes de Punta Catedral.",
+            "atractivos": ["Quepos", "Marina Pez Vela", "Manuel Antonio", "Punta Catedral"]
+          },
+          {
+            "nombre": "Explora el Pacífico - 45 minutos",
+            "duracion": "45 minutos",
+            "precio_referencia": "US$249 + impuestos*",
+            "variantes": [
+              {
+                "nombre": "Sur - Explora la costa de Savegre",
+                "descripcion": "Descubre los paisajes costeros de Manuel Antonio, Playa El Rey, Río Naranjo y Savegre, con hermosas playas, bosque tropical y desembocaduras de ríos."
+              },
+              {
+                "nombre": "Norte - Explora Parrita y Bejuco",
+                "descripcion": "Experimenta los manglares de Isla Damas, las playas de Palo Seco, Parrita y Bejuco, y los paisajes rurales de la costa del Pacífico."
+              }
+            ]
+          },
+          {
+            "nombre": "La gran aventura del Pacífico - 60 minutos",
+            "duracion": "60 minutos",
+            "precio_referencia": "US$299 + impuestos*",
+            "variantes": [
+              {
+                "nombre": "Sur - Aventura por la costa de Matapalo",
+                "descripcion": "Descubre la costa de Quepos, Manuel Antonio, Savegre y los paisajes tropicales de Playa Matapalo."
+              },
+              {
+                "nombre": "Norte - Aventura por la costa de Esterillos",
+                "descripcion": "Admira los paisajes costeros de Damas, Parrita y Bejuco hacia las hermosas playas de la región de Esterillos."
+              }
+            ]
+          },
+          {
+            "nombre": "Personaliza tu vuelo",
+            "duracion": "Duración personalizada (máx. 60 min)",
+            "precio_referencia": "Solicita una cotización",
+            "descripcion": "¿Tienes un paisaje o destino especial en mente? Indícanos lo que deseas ver. Te ayudaremos a explorar posibles recorridos dentro de las limitaciones aprobadas."
+          }
+        ],
+        "4_que_sucede_el_dia_de_tu_vuelo": [
+          {"paso": "01", "titulo": "Reserva tu vuelo", "descripcion": "Elige tu experiencia e indícanos la fecha y hora de tu preferencia. Nuestro equipo confirmará disponibilidad..."},
+          {"paso": "02", "titulo": "Encuéntranos en Aerodamas (MRAD), cerca de Quepos", "descripcion": "Llega a Aerodamas (MRAD)... Conoce a tu piloto, completa la preparación previa al vuelo y recibe las instrucciones..."},
+          {"paso": "03", "titulo": "Vive la libertad de volar", "descripcion": "Toma asiento junto a tu piloto, siente el viento en tu rostro y disfruta los increíbles paisajes..."}
+        ],
+        "5_preguntas_antes_de_volar": [
+          {"pregunta": "¿Cuánto duran los vuelos?", "respuesta": "Las experiencias previstas van de 10 a 60 minutos, con opciones personalizadas dentro de los límites aprobados."},
+          {"pregunta": "¿De dónde saldrán los vuelos?", "respuesta": "Los vuelos previstos de Quepos saldrán de Aerodamas (MRAD), cerca de Quepos, Costa Rica."},
+          {"pregunta": "¿Qué podré ver durante el vuelo?", "respuesta": "Isla Damas, manglares, Quepos, Marina Pez Vela, la costa de Manuel Antonio, playas, bosque tropical costero y desembocaduras de ríos."},
+          {"pregunta": "¿Puedo escoger la ruta norte o sur?", "respuesta": "Puedes indicarnos tu alternativa preferida. La ruta definitiva depende del clima y la evaluación del piloto."},
+          {"pregunta": "¿Necesito experiencia previa?", "respuesta": "No. Te sentarás junto a tu piloto en un ultraligero biplaza de cabina abierta."},
+          {"pregunta": "¿Qué sucede si cambia el clima?", "respuesta": "La seguridad es nuestra prioridad. Si las condiciones no son adecuadas, conversaremos sobre alternativas o reprogramaciones."},
+          {"pregunta": "¿Puedo tomar fotografías y videos?", "respuesta": "Sí, según las indicaciones de tu piloto. Consulta las opciones de grabación GoPro y 360°."},
+          {"pregunta": "¿Cómo puedo reservar un vuelo?", "respuesta": "Nuestra base Quepos abrirá próximamente. Envíanos las fechas de tu viaje para recibir noticias de lanzamiento."}
+        ],
+        "6_contacto_e_invitacion_final": {
+          "titulo": "La costa del Pacífico te espera",
+          "slogan": "Siente el viento. Vive la libertad. Vuela con SKY RIDERS.",
+          "whatsapp": "+506 7186-5626"
+        },
+        "7_pie_de_pagina": {
+          "empresa": "SKY RIDERS Flight Tours SRL",
+          "sitio_web": "skyriderscr.com",
+          "whatsapp": "+506 7186-5626",
+          "ubicacion": "Aerodamas (MRAD), Quepos, Puntarenas, Costa Rica (Próximamente)",
+          "copyright": "© 2026 SKY RIDERS Flight Tours SRL. Todos los derechos reservados."
+        },
+        "indicaciones_internas_daniel": [
+          "Utilizar cinco duraciones y la opción personalizada en seis tarjetas.",
+          "Las tarifas US$89 / US$139 / US$189 / US$249 / US$299 son referencias de La Fortuna propuestas para Quepos.",
+          "Mantener 'Próximamente' y 'Consulta fechas de inicio' hasta confirmar autorización.",
+          "Usar imágenes propias de la flota terrestre Quicksilver MXL II Sport."
+        ]
+      }
+    },
+    {
+      "file_name": "SKY_RIDERS_Textos_Oficiales_Sitio_Web_ES.pdf",
+      "citation_id": "",
+      "document_metadata": {
+        "title": "SKY RIDERS COSTA RICA / FLIGHT TOURS - Textos oficiales del sitio web: PÁGINA PRINCIPAL",
+        "version": "Propuesta editorial para Daniel | VERSIÓN EN ESPAÑOL"
+      },
+      "sections": {
+        "1_inicio_portada": {
+          "eslogan_principal": "Siente el viento en tu rostro. Descubre Costa Rica desde las alturas.",
+          "eslogan_secundario": "Una vista inolvidable desde una cabina abierta.",
+          "descripcion": "Descubre Costa Rica como nunca antes con SKY RIDERS Flight Tours. Vive la libertad de volar en un ultraligero de cabina abierta...",
+          "precio_desde": "US$89 + impuestos"
+        },
+        "2_encuentra_tu_vuelo": {
+          "titulo": "Tu aventura comienza aquí.",
+          "pasos": ["Selecciona tu destino", "Selecciona la duración", "Consulta disponibilidad"]
+        },
+        "3_nuestros_destinos": [
+          {
+            "destino": "La Fortuna - Arenal",
+            "descripcion": "Descubre los espectaculares paisajes del norte de Costa Rica, desde ríos serpenteantes y campos tropicales hasta el majestuoso volcán Arenal y el lago Arenal."
+          },
+          {
+            "destino": "Quepos - Manuel Antonio",
+            "descripcion": "Descubre la extraordinaria belleza de la costa del Pacífico de Costa Rica...",
+            "estado": "Próximamente"
+          }
+        ],
+        "4_vuelos_panoramicos_la_fortuna": [
+          {"nombre": "Mi primer vuelo", "duracion": "10 minutos", "precio": "US$89 + impuestos"},
+          {"nombre": "Vuelo panorámico de La Fortuna", "duracion": "20 minutos", "precio": "US$139 + impuestos"},
+          {"nombre": "Explora el volcán Arenal", "duracion": "30 minutos", "precio": "US$189 + impuestos"},
+          {"nombre": "Aventura Arenal y Cerro Chato", "duracion": "45 minutos", "precio": "US$249 + impuestos"},
+          {"nombre": "Experiencia volcán y lago Arenal", "duracion": "60 minutos", "precio": "US$299 + impuestos"},
+          {"nombre": "Personaliza tu vuelo", "duracion": "Personalizada", "precio": "Solicita una cotización"}
+        ],
+        "5_la_experiencia_sky_riders": [
+          {"titulo": "Vuelo en cabina abierta", "detalle": "Siente el viento y disfruta vistas panorámicas sin ventanas."},
+          {"titulo": "Una experiencia personal", "detalle": "Un pasajero, un piloto y una aventura inolvidable."},
+          {"titulo": "Paisajes impresionantes", "detalle": "Descubre volcanes, ríos, bosques tropicales y lagos desde las alturas."},
+          {"titulo": "La seguridad es lo primero", "detalle": "Cada vuelo se planifica considerando cuidadosamente el clima, la condición de la aeronave y la seguridad."}
+        ],
+        "6_nuestra_historia": {
+          "frase": "Volar está en nuestra naturaleza.",
+          "fundador": "Rodolfo Chinchilla (piloto de línea aérea costarricense)",
+          "base_principal": "La Fortuna"
+        },
+        "7_equipo": [
+          {"nombre": "Rodolfo Chinchilla", "cargo": "Gerente general y gerente de Operaciones de Vuelo", "grupo": "Flight Crew"},
+          {"nombre": "César Chinchilla Ramírez", "cargo": "Jefe de Entrenamiento", "grupo": "Flight Crew"},
+          {"nombre": "Maynor López", "cargo": "Piloto y encargado de base La Fortuna", "grupo": "Flight Crew"},
+          {"nombre": "Pietro Blotta Phillips", "cargo": "Piloto y encargado de base Quepos", "grupo": "Flight Crew"},
+          {"nombre": "Justin Jafet Porras Chavarría", "cargo": "Mecánico de aeronaves", "grupo": "Ground Crew"}
+        ],
+        "8_nuestra_flota": [
+          {
+            "modelo": "Quicksilver MXL II Sport",
+            "motor": "Rotax 582",
+            "tipo": "Cabina abierta, terrestre, 2 asientos (lado a lado)"
+          },
+          {
+            "modelo": "Quicksilver Sport 2S anfibio",
+            "motor": "Rotax 912 ULS (100 HP)",
+            "tipo": "Flotadores anfibios",
+            "experiencia": "Splash & Go en Lago Arenal (Próximamente)"
+          }
+        ],
+        "identidad_verbal_oficial": {
+          "eslogan_principal": "Siente el viento en tu rostro. Descubre Costa Rica desde las alturas.",
+          "eslogan_secundario": "Una vista inolvidable desde una cabina abierta.",
+          "frase_corporativa": "Volar está en nuestra naturaleza.",
+          "frase_publicitaria": "Siente el viento. Vive la libertad. Vuela con SKY RIDERS."
+        }
+      }
+    },
+    {
+      "file_name": "SKY_RIDERS_Textos_Oficiales_La_Fortuna_Arenal_ES.pdf",
+      "citation_id": "",
+      "document_metadata": {
+        "title": "SKY RIDERS COSTA RICA / FLIGHT TOURS - LA FORTUNA - ARENAL",
+        "version": "Propuesta editorial para Daniel | VERSIÓN EN ESPAÑOL",
+        "ubicacion_base": "Aeropuerto La Fortuna (MRAN), El Tanque, San Carlos"
+      },
+      "sections": {
+        "1_portada_ubicacion": {
+          "navegacion": "Inicio / Destinos / La Fortuna y Arenal",
+          "titulo": "Vuelos panorámicos en La Fortuna y Arenal",
+          "eslogan": "Siente el viento en tu rostro. Descubre Costa Rica desde las alturas.",
+          "precio_desde": "US$89 + impuestos",
+          "datos_rapidos": [
+            "6 opciones de vuelo · De 10 a 60 minutos o personalizado",
+            "Cabina abierta · Un pasajero y un piloto",
+            "Aeropuerto La Fortuna (MRAN) · El Tanque, San Carlos"
+          ]
+        },
+        "3_vuelos_panoramicos_la_fortuna": [
+          {"nombre": "Mi primer vuelo", "duracion": "10 min", "precio": "US$89 + impuestos", "atractivos": ["Ríos", "Campos", "Paisaje rural"]},
+          {"nombre": "Vuelo panorámico de La Fortuna", "duracion": "20 min", "precio": "US$139 + impuestos", "atractivos": ["Ríos", "Vegetación tropical", "Paisaje rural"]},
+          {"nombre": "Explora el volcán Arenal", "duracion": "30 min", "precio": "US$189 + impuestos", "atractivos": ["Volcán Arenal", "La Fortuna", "Paisaje tropical"]},
+          {"nombre": "Aventura Arenal y Cerro Chato", "duracion": "45 min", "precio": "US$249 + impuestos", "atractivos": ["Cerro Chato", "Bosque tropical", "Paisaje volcánico"]},
+          {"nombre": "Experiencia volcán y lago Arenal", "duracion": "60 min", "precio": "US$299 + impuestos", "atractivos": ["Lago Arenal", "Volcán Arenal", "Paisajes panorámicos"]},
+          {"nombre": "Personaliza tu vuelo", "duracion": "Personalizada", "precio": "Solicita una cotización", "atractivos": ["Recorrido personalizado", "Disponibilidad"]},
+          {"nombre": "Próximamente - Experiencia Splash & Go", "duracion": "Futura", "descripcion": "Experiencia de vuelo anfibio en el Lago Arenal"}
+        ],
+        "4_que_sucede_el_dia_de_tu_vuelo": [
+          {"paso": "01", "titulo": "Reserva tu vuelo"},
+          {"paso": "02", "titulo": "Encuéntranos en el Aeropuerto La Fortuna (MRAN), en El Tanque"},
+          {"paso": "03", "titulo": "Vive la libertad de volar"}
+        ]
+      }
+    },
+    {
+      "file_name": "SKY_RIDERS_Textos_Oficiales_Arenal_Cerro_Chato_ES.pdf",
+      "citation_id": "",
+      "document_metadata": {
+        "title": "SKY RIDERS COSTA RICA / FLIGHT TOURS - AVENTURA ARENAL Y CERRO CHATO",
+        "version": "Ficha individual de tour | VERSIÓN EN ESPAÑOL",
+        "duracion_oficial": "45 minutos",
+        "precio_oficial": "US$249 + impuestos"
+      },
+      "sections": {
+        "1_portada_tour": {
+          "nombre_tour": "Aventura Arenal y Cerro Chato",
+          "duracion": "Vuelo panorámico de 45 minutos",
+          "precio": "US$249 + impuestos por persona",
+          "salida": "Aeropuerto La Fortuna (MRAN), El Tanque, La Fortuna, Costa Rica"
+        },
+        "3_el_recorrido": {
+          "itinerario": "Aeropuerto La Fortuna (MRAN) → Paisaje rural y ríos → La Fortuna → Cerro Chato y faldas de Arenal → Aeropuerto La Fortuna (MRAN)"
+        },
+        "4_detalles_del_vuelo": {
+          "duracion": "45 minutos",
+          "aeronave": "Quicksilver MXL II Sport",
+          "salida_regreso": "Aeropuerto La Fortuna (MRAN)",
+          "experiencia": "Vuelo panorámico en ultraligero de cabina abierta",
+          "configuracion": "Cabina Abierta, asientos lado a lado",
+          "capacidad": "1 pasajero + piloto",
+          "precio_por_persona": "US$249 + impuestos aplicables"
+        },
+        "7_que_llevar": [
+          "Zapatos cerrados",
+          "Chaqueta ligera o cortavientos",
+          "Anteojos de sol con correa",
+          "Protector solar",
+          "Documento de identidad o pasaporte",
+          "Teléfono o cámara con correa segura"
+        ]
+      }
+    }
+  ]
+}

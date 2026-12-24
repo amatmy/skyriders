@@ -84,20 +84,20 @@ export function Navbar({
     }
     document.addEventListener('click', onDocClick)
 
-    useEffect(() => {
+    return () => {
+      window.removeEventListener('resize', syncNavSpacer)
+      window.removeEventListener('scroll', onScroll)
+      document.removeEventListener('click', onDocClick)
+    }
+  }, [])
+
+  useEffect(() => {
     if (!mobileOpen) return
     const menu = document.getElementById('mobile-menu')
     const card = document.getElementById('mobile-menu-card')
     if (menu) gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' })
     if (card) gsap.fromTo(card, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' })
   }, [mobileOpen])
-
-  return () => {
-      window.removeEventListener('resize', syncNavSpacer)
-      window.removeEventListener('scroll', onScroll)
-      document.removeEventListener('click', onDocClick)
-    }
-  }, [])
 
   useEffect(() => {
     const dd = document.getElementById('locations-dropdown')
@@ -120,7 +120,7 @@ export function Navbar({
   const logoSrc = site.logoUrl || '/sky-riders-native.svg'
   const brand = site.brandName || 'SkyRiders'
 
-  const isHome = pathname === '/'
+  const isHome = pathname === '/' || pathname?.startsWith('/locations/')
   const [showSticky, setShowSticky] = useState(false)
 
   useEffect(() => {
@@ -140,15 +140,7 @@ export function Navbar({
       lastY = y
     }
     window.addEventListener('scroll', onScroll, { passive: true })
-    useEffect(() => {
-    if (!mobileOpen) return
-    const menu = document.getElementById('mobile-menu')
-    const card = document.getElementById('mobile-menu-card')
-    if (menu) gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' })
-    if (card) gsap.fromTo(card, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' })
-  }, [mobileOpen])
-
-  return () => window.removeEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
   }, [isHome])
 
   useEffect(() => {
@@ -225,9 +217,9 @@ export function Navbar({
               onClick={() => setMobileOpen(true)}
               className="md:hidden flex flex-col gap-1.5 p-1"
             >
-              <span className="w-6 h-0.5 bg-[#0f2a4d] block"></span>
-              <span className="w-6 h-0.5 bg-[#0f2a4d] block"></span>
-              <span className="w-6 h-0.5 bg-[#0f2a4d] block"></span>
+              <span className={`w-6 h-0.5 ${isHome ? 'bg-white' : 'bg-[#0f2a4d]'} block`}></span>
+              <span className={`w-6 h-0.5 ${isHome ? 'bg-white' : 'bg-[#0f2a4d]'} block`}></span>
+              <span className={`w-6 h-0.5 ${isHome ? 'bg-white' : 'bg-[#0f2a4d]'} block`}></span>
             </button>
           </div>
         </nav>

@@ -131,7 +131,7 @@ export function HomeClient({
       <section id="locations" data-section="Locations" className="w-full h-screen py-12 flex flex-col gap-8">
         <div className="w-full h-auto px-6 md:px-12 flex items-center gap-6">
           <div className="flex flex-col shrink-0">
-            <span data-cms-field="locationsEyebrow" className="text-sm font-bold uppercase">{home.locationsEyebrow}</span>
+            <span data-cms-field="locationsEyebrow" className="text-sm font-bold">{home.locationsEyebrow}</span>
             <h2 data-cms-field="locationsHeading" className="text-2xl md:text-4xl font-bold">{home.locationsHeading}</h2>
           </div>
           <div className="flex-1 h-px bg-[#0f2a4d]"></div>
@@ -149,10 +149,10 @@ export function HomeClient({
                   style={imgUrl ? { backgroundImage: `url('${imgUrl}')` } : undefined}
                 >
                   <div className="w-full flex justify-end relative z-10">
-                    <span data-cms-field="locationCardTopBadge" className="text-xs font-bold uppercase">{home.locationCardTopBadge}</span>
+                    <span data-cms-field="locationCardTopBadge" className="text-xs font-bold">{home.locationCardTopBadge}</span>
                   </div>
                   <div className="w-full flex flex-col items-start gap-1 relative z-10">
-                    <span className="text-xs uppercase">{loc.durationRange}</span>
+                    <span className="text-xs">{loc.durationRange}</span>
                     <h3 className="text-2xl font-bold">{loc.title}</h3>
                     <span data-cms-field="locationCardCtaText" className="text-sm font-bold">{home.locationCardCtaText}</span>
                   </div>
@@ -177,7 +177,7 @@ export function HomeClient({
         style={expBg ? { backgroundImage: `url('${expBg}')` } : undefined}
       >
         <div className="w-full px-6 md:px-12 flex flex-col gap-3 text-white">
-          <span data-cms-field="experienceEyebrow" className="text-sm font-bold uppercase">{home.experienceEyebrow}</span>
+          <span data-cms-field="experienceEyebrow" className="text-sm font-bold">{home.experienceEyebrow}</span>
           <h2 data-cms-field="experienceHeading" className="text-3xl md:text-5xl font-bold text-[#f6a623]">{home.experienceHeading}</h2>
           <p data-cms-field="experienceSubtitle" className="text-base">{home.experienceSubtitle}</p>
         </div>
@@ -227,7 +227,7 @@ export function HomeClient({
       {/* Fifth Section: Reviews */}
       <section id="reviews" className="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8 bg-[#102538] text-white">
         <div className="w-full flex flex-col gap-3">
-          <span data-cms-field="reviewsEyebrow" className="text-sm font-bold uppercase text-white">{home.reviewsEyebrow}</span>
+          <span data-cms-field="reviewsEyebrow" className="text-sm font-bold text-white">{home.reviewsEyebrow}</span>
           <div className="w-full flex flex-col md:flex-row md:items-center gap-4">
             <h2 data-cms-field="reviewsHeading" className="flex-1 text-2xl md:text-4xl font-bold text-[#f6a623]">
               {home.reviewsHeading}
@@ -285,9 +285,9 @@ export function HomeClient({
       </section>
 
       {/* Sixth Section: Gallery */}
-      <section className="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8">
+      <section data-section="Gallery" className="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8">
         <div className="w-full flex flex-col items-center text-center gap-2">
-          <span data-cms-field="galleryEyebrow" className="text-sm font-bold uppercase">{home.galleryEyebrow}</span>
+          <span data-cms-field="galleryEyebrow" className="text-sm font-bold">{home.galleryEyebrow}</span>
           <h2 data-cms-field="galleryHeading" className="text-2xl md:text-4xl font-bold text-[#f6a623]">{home.galleryHeading}</h2>
           <p data-cms-field="gallerySubtitle" className="text-base">{home.gallerySubtitle}</p>
         </div>
@@ -298,7 +298,7 @@ export function HomeClient({
             return (
               <div
                 key={g.id || idx}
-                className="w-[46%] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center bg-[#f0ece2]"
+                className="w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center bg-[#f0ece2]"
                 style={url ? { backgroundImage: `url('${url}')` } : undefined}
               ></div>
             )
@@ -307,10 +307,10 @@ export function HomeClient({
       </section>
 
       {/* Seventh Section: Our Story */}
-      <section id="about" className="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8">
+      <section id="about" data-section="Our Story" className="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8">
         <div className="w-full h-px bg-[#0f2a4d]"></div>
         <div className="w-full flex flex-col gap-2">
-          <span data-cms-field="storyEyebrow" className="text-sm font-bold uppercase">{home.storyEyebrow}</span>
+          <span data-cms-field="storyEyebrow" className="text-sm font-bold">{home.storyEyebrow}</span>
           <h2 data-cms-field="storyHeading" className="text-3xl md:text-5xl font-bold text-[#f6a623]">{home.storyHeading}</h2>
         </div>
         <div className="w-full flex flex-col md:flex-row gap-8">
@@ -328,7 +328,7 @@ export function HomeClient({
       <section data-section="Meet The Team" className="w-full h-auto py-12 flex flex-col gap-8 bg-[#102538] text-white">
         <div className="w-full px-6 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
           <div className="flex-1 flex flex-col gap-2">
-            <span data-cms-field="teamEyebrow" className="text-sm font-bold uppercase text-[#f6a623]">{home.teamEyebrow}</span>
+            <span data-cms-field="teamEyebrow" className="text-sm font-bold text-[#f6a623]">{home.teamEyebrow}</span>
             <h2 data-cms-field="teamHeading" className="text-3xl md:text-5xl font-bold">{home.teamHeading}</h2>
           </div>
           <div className="w-auto shrink-0 max-w-sm">
@@ -368,12 +368,12 @@ export function HomeClient({
       </section>
 
       {/* Ninth Section: Our Fleet */}
-      <section id="fleet-section" className="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-12">
+      <section id="fleet-section" data-section="Our Fleet" className="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-12">
         {firstFleet && (
           <div className="w-full flex flex-col md:flex-row items-stretch gap-8">
             <div className="flex-1 flex flex-col justify-center gap-8">
               <div className="flex flex-col gap-2">
-                <span data-cms-field="fleetEyebrow" className="text-sm font-bold uppercase text-[#f6a623]">{home.fleetEyebrow}</span>
+                <span data-cms-field="fleetEyebrow" className="text-sm font-bold text-[#f6a623]">{home.fleetEyebrow}</span>
                 <h2 data-cms-field="fleetHeading" className="text-3xl md:text-5xl font-bold">{home.fleetHeading}</h2>
                 <p data-cms-field="fleetSubtitle" className="text-base">{home.fleetSubtitle}</p>
               </div>
