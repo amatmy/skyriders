@@ -373,3 +373,15 @@ h1, h2, h3, h4, h5, h6 {
   padding-top: 2rem;
   padding-bottom: 2rem;
 }
+
+/* iOS 26+ Safari Liquid Glass toolbar sampling stabilizer */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  z-index: 999999;
+  pointer-events: none;
+}
