@@ -8,34 +8,36 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=106" />
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet">
 </head>
-<body class="bg-[#fbf8f1] text-[#0f2a4d] m-0 p-0 overflow-x-hidden">
+<body class="bg-white text-[#0f2a4d] m-0 p-0 overflow-x-hidden">
 
   <!-- Placed Transparent Navbar at Top -->
   <div id="nav-wrap" class="sr-nav-wrap--placed">
     <nav id="main-nav" class="sr-nav sr-nav--transparent">
     <!-- Left Div: Logo + Options -->
-    <div class="flex items-center gap-8">
+    <div class="flex items-center gap-14">
       <a href="#" class="flex items-center shrink-0">
-        <img src="sky-riders-native.svg" alt="SkyRiders" class="h-10 w-auto" />
+        <img src="sky-riders-white.png" alt="SkyRiders" class="h-20 w-auto" />
       </a>
-      <div class="hidden md:flex items-center gap-7 text-white text-base font-medium">
-        <a href="#" class="hover:text-[#f6a623] transition">Home</a>
-        <button type="button" onclick="toggleLocationsDropdown()" class="hover:text-[#f6a623] transition">Locations ▾</button>
-        <a href="#about" class="hover:text-[#f6a623] transition">About Us</a>
-        <a href="#faq" class="hover:text-[#f6a623] transition">FAQ</a>
+      <div class="hidden md:flex items-center gap-10 text-white text-base font-medium">
+        <a href="#" class="border-b-2 border-[#f6a623] pb-0.5 transition">Home</a>
+        <button type="button" onclick="toggleLocationsDropdown(this)" class="hover:border-b-2 hover:border-[#f6a623] pb-0.5 transition">Locations ▾</button>
+        <a href="#about" class="hover:border-b-2 hover:border-[#f6a623] pb-0.5 transition">About Us</a>
+        <a href="#faq" class="hover:border-b-2 hover:border-[#f6a623] pb-0.5 transition">FAQ</a>
       </div>
     </div>
 
     <!-- Right Div: Language Selector + Contact Us Button -->
     <div class="flex items-center gap-5">
       <div class="hidden md:flex items-center gap-2 text-white text-sm font-medium">
-        <button type="button" class="font-bold text-[#f6a623]">EN</button>
+        <button type="button" class="font-bold border-b-2 border-[#f6a623] pb-0.5">EN</button>
         <span class="opacity-60">|</span>
-        <button type="button" class="hover:text-[#f6a623] transition">ES</button>
+        <button type="button" class="hover:border-b-2 hover:border-[#f6a623] pb-0.5 transition">ES</button>
       </div>
       <a id="nav-contact-btn" href="#contact" class="bg-white hover:bg-white/90 text-[#0f2a4d] font-bold text-sm px-4 md:px-5 py-2 md:py-2.5 rounded-full transition shrink-0">
         Contact Us
@@ -60,7 +62,7 @@
         </div>
         <div class="flex justify-between items-center px-2 pt-1">
           <div class="flex items-center gap-2 text-sm font-semibold">
-            <button type="button" class="font-bold text-[#f6a623]">EN</button>
+            <button type="button" class="font-bold border-b-2 border-[#f6a623] pb-0.5">EN</button>
             <span class="opacity-30">|</span>
             <button type="button">ES</button>
           </div>
@@ -80,16 +82,16 @@
 
   <!-- Sticky Solid Navbar (appears after scrolling past placed navbar) -->
   <div id="nav-wrap-sticky" class="sr-nav-wrap" style="transform: translateY(-100%);">
-    <nav class="sr-nav">
+    <nav class="sr-nav bg-white">
       <div class="flex items-center gap-8">
         <a href="#" class="flex items-center shrink-0">
           <img src="sky-riders-native.svg" alt="SkyRiders" class="h-10 w-auto" />
         </a>
-        <div class="hidden md:flex items-center gap-7 text-[#0f2a4d] text-base font-medium">
-          <a href="#" class="hover:text-[#f6a623] transition">Home</a>
-          <button type="button" onclick="toggleLocationsDropdown()" class="hover:text-[#f6a623] transition">Locations ▾</button>
-          <a href="#about" class="hover:text-[#f6a623] transition">About Us</a>
-          <a href="#faq" class="hover:text-[#f6a623] transition">FAQ</a>
+        <div class="hidden md:flex items-center gap-10 text-[#0f2a4d] text-base font-medium">
+          <a href="#" class="border-b-2 border-[#f6a623] pb-0.5 transition">Home</a>
+          <button type="button" onclick="toggleLocationsDropdown(this)" class="hover:border-b-2 hover:border-[#f6a623] pb-0.5 transition">Locations ▾</button>
+          <a href="#about" class="hover:border-b-2 hover:border-[#f6a623] pb-0.5 transition">About Us</a>
+          <a href="#faq" class="hover:border-b-2 hover:border-[#f6a623] pb-0.5 transition">FAQ</a>
         </div>
       </div>
       <div class="flex items-center gap-5">
@@ -122,16 +124,21 @@
   </script>
 
   <section id="first-section"
-    class="w-full h-screen flex flex-col justify-end gap-8 px-6 md:px-12 pb-10 bg-cover bg-center"
-    style="background-image: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1920&q=80');"
+    class="relative overflow-hidden w-full h-screen flex flex-col justify-end gap-8 pb-10 bg-[#102538]"
   >
+    <video id="hero-vid-desktop" autoplay muted loop playsinline class="hidden md:block absolute inset-0 w-full h-full object-cover z-0"></video>
+    <video id="hero-vid-mobile" autoplay muted loop playsinline class="block md:hidden absolute inset-0 w-full h-full object-cover z-0"></video>
+    <div class="absolute inset-0 bg-black/25 z-0 pointer-events-none"></div>
     <!-- First Div (Top): Heading stacked on top of 2 horizontal buttons -->
-    <div class="w-full flex flex-col gap-6">
-      <h1 class="text-white text-4xl md:text-6xl font-bold leading-tight max-w-3xl">
+    <div class="relative z-10 w-full max-w-[1680px] mx-auto px-6 md:px-12 flex flex-col gap-6">
+      <h1 class="text-white text-5xl md:text-7xl font-bold leading-tight max-w-4xl">
         Fly Above Costa Rica.
       </h1>
+      <p class="text-white/90 text-sm md:text-base font-normal max-w-2xl leading-relaxed">
+        Experience Costa Rica from an open-cockpit ultralight with unobstructed 360-degree views of Arenal Volcano, lush rainforests, winding rivers, and the Pacific coast. Private side-by-side flights with veteran pilots, tailored from 10 to 60 minutes.
+      </p>
       <div class="flex flex-wrap items-center gap-4">
-        <a href="#book" class="bg-[#f6a623] hover:bg-[#ffac4c] text-[#0f2a4d] font-bold text-base px-7 py-4 rounded-full transition">
+        <a href="#book" class="bg-[#f6a623] hover:bg-[#ffac4c] text-white font-bold text-base px-7 py-4 rounded-full transition">
           Book a Flight
         </a>
         <a href="#whatsapp" class="bg-white/25 backdrop-blur-md text-white font-bold text-base px-7 py-4 rounded-full transition flex items-center gap-2">
@@ -142,7 +149,7 @@
     </div>
 
     <!-- Second Div (Bottom): Two divs lined horizontally -->
-    <div class="w-full flex flex-col md:flex-row items-stretch gap-3">
+    <div class="relative z-10 w-full max-w-[1680px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-stretch gap-3">
       <!-- First Div (Full width without shrinking second div): Two dropdowns with left icons -->
       <div class="flex-1 min-w-0 flex flex-col md:flex-row items-stretch gap-3">
         <!-- Dropdown 1: Location (Custom, pops up above from left to right) -->
@@ -191,12 +198,12 @@
   </section>
 
   <!-- Second Section: Choose Your Location -->
-  <section id="locations" class="sr-section sr-section--flush sr-section--screen">
+  <section id="locations" class="sr-section sr-section--flush">
     <!-- First Div: Left (Scenic Flights / Choose Your Location) + Right (Full-width line) -->
     <div class="sr-section__inner h-auto flex items-center gap-6">
       <div class="flex flex-col shrink-0">
         <span class="text-sm font-bold uppercase">Scenic Flights</span>
-        <h2 class="text-2xl md:text-4xl font-bold">Choose Your Location</h2>
+        <h2 class="text-2xl md:text-4xl font-bold text-[#f6a623]">Choose Your Location</h2>
       </div>
       <div class="flex-1 h-px bg-[#0f2a4d]"></div>
     </div>
@@ -206,29 +213,18 @@
       <div class="swiper-wrapper">
         <!-- Card 1 -->
         <div class="swiper-slide aspect-[9/16] md:aspect-[3/2] px-6 py-6 flex flex-col justify-between bg-cover bg-center text-white rounded-2xl" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=900&q=80');">
-          <div class="w-full flex justify-end"><span class="text-xs font-bold uppercase">BOOK A FLIGHT</span></div>
-          <div class="w-full flex flex-col items-start gap-1">
+          <div class="w-full flex flex-col items-start gap-1 mt-auto">
             <span class="text-xs uppercase">TEXT</span>
             <h3 class="text-2xl font-bold">HEADING</h3>
-            <span class="text-sm font-bold">VIEW</span>
+            <span class="inline-flex items-center bg-[#f6a623] hover:bg-[#e59514] text-white font-bold text-sm px-5 py-2 rounded-full transition mt-2">VIEW</span>
           </div>
         </div>
         <!-- Card 2 -->
         <div class="swiper-slide aspect-[9/16] md:aspect-[3/2] px-6 py-6 flex flex-col justify-between bg-cover bg-center text-white rounded-2xl" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80');">
-          <div class="w-full flex justify-end"><span class="text-xs font-bold uppercase">BOOK A FLIGHT</span></div>
-          <div class="w-full flex flex-col items-start gap-1">
+          <div class="w-full flex flex-col items-start gap-1 mt-auto">
             <span class="text-xs uppercase">TEXT</span>
             <h3 class="text-2xl font-bold">HEADING</h3>
-            <span class="text-sm font-bold">VIEW</span>
-          </div>
-        </div>
-        <!-- Card 3 -->
-        <div class="swiper-slide aspect-[9/16] md:aspect-[3/2] px-6 py-6 flex flex-col justify-between bg-cover bg-center text-white rounded-2xl" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80');">
-          <div class="w-full flex justify-end"><span class="text-xs font-bold uppercase">BOOK A FLIGHT</span></div>
-          <div class="w-full flex flex-col items-start gap-1">
-            <span class="text-xs uppercase">TEXT</span>
-            <h3 class="text-2xl font-bold">HEADING</h3>
-            <span class="text-sm font-bold">VIEW</span>
+            <span class="inline-flex items-center bg-[#f6a623] hover:bg-[#e59514] text-white font-bold text-sm px-5 py-2 rounded-full transition mt-2">VIEW</span>
           </div>
         </div>
       </div>
@@ -240,50 +236,59 @@
       <button id="loc-home-next" type="button" aria-label="Next" class="w-10 h-10 rounded-full border border-[#f6a623] bg-[#f6a623] text-[#0f2a4d] flex items-center justify-center transition">→</button>
     </div>
 
-    <!-- Third Div: Full-width line -->
-    <div class="w-full px-6 md:px-12"><div class="w-full h-px bg-[#0f2a4d]"></div></div>
+    <!-- Third Div: Line ending with "Fly Above Costa Rica" -->
+    <div class="w-full px-6 md:px-12 flex items-center gap-4">
+      <div class="flex-1 h-px bg-[#0f2a4d]"></div>
+      <span class="text-sm md:text-base font-bold uppercase tracking-wider text-[#0f2a4d] whitespace-nowrap shrink-0">Fly Above Costa Rica</span>
+    </div>
   </section>
 
   <!-- Third Section: Container with background image -->
-  <section
-    class="w-full py-12 flex flex-col gap-8 bg-cover bg-center"
-    style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80');"
-  >
-    <!-- First Div: Label, Heading, Body stacked vertically -->
-    <div class="w-full px-6 md:px-12 flex flex-col gap-3 text-white">
-      <span class="text-sm font-bold uppercase">THE SKY RIDERS EXPERIENCE</span>
-      <h2 class="text-3xl md:text-5xl font-bold text-[#f6a623]">More Than a Flight.</h2>
-      <p class="text-base">Open-cockpit ultralight flights over Costa Rica's most iconic landscapes.</p>
+  <section id="third-section" class="w-full p-4 md:p-6 min-[1681px]:p-0">
+    <div
+      class="w-full py-12 flex flex-col gap-8 bg-cover bg-center rounded-2xl"
+      style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80');"
+    >
+    <!-- First Div: Left (flex-1 text) + Right (auto button) -->
+    <div class="w-full px-6 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 text-white">
+      <div class="flex-1 flex flex-col gap-3">
+        <span class="text-sm font-bold uppercase">THE SKY RIDERS EXPERIENCE</span>
+        <h2 class="text-3xl md:text-5xl font-bold text-[#f6a623]">More Than a Flight.</h2>
+        <p class="text-base">Open-cockpit ultralight flights over Costa Rica's most iconic landscapes.</p>
+      </div>
+      <div class="w-auto shrink-0">
+        <a href="#locations" class="inline-flex items-center bg-[#f6a623] hover:bg-[#e59514] text-white font-bold text-sm px-6 py-3 rounded-full transition">Book a Flight</a>
+      </div>
     </div>
 
     <!-- Second Div: Swiper Carousel of 16:9 cards -->
     <div id="mtf-swiper" class="swiper sr-swiper">
       <div class="swiper-wrapper">
-        <div class="swiper-slide aspect-video px-6 py-6 flex flex-col justify-between bg-white text-[#0f2a4d] rounded-2xl">
-          <div class="flex-1 min-h-0 w-full flex flex-col items-start gap-2">
-            <h3 class="text-xl font-bold">Open-Cockpit Freedom</h3>
-            <p class="text-sm">No windows between you and the open sky.</p>
+        <div class="swiper-slide aspect-video px-6 py-6 flex flex-col justify-evenly bg-white text-[#0f2a4d] rounded-2xl">
+          <div class="w-full flex flex-col items-start gap-2">
+            <h3 class="text-2xl font-bold">Open-Cockpit Freedom</h3>
+            <p class="text-base">No windows between you and the open sky.</p>
           </div>
           <div class="w-full h-auto shrink-0 flex justify-end">
-            <svg class="w-6 h-6 text-[#f6a623]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span class="material-symbols-outlined text-[#f6a623]" style="font-size: 2.25rem;" aria-hidden="true">air</span>
           </div>
         </div>
-        <div class="swiper-slide aspect-video px-6 py-6 flex flex-col justify-between bg-white text-[#0f2a4d] rounded-2xl">
-          <div class="flex-1 min-h-0 w-full flex flex-col items-start gap-2">
-            <h3 class="text-xl font-bold">Certified Pilots</h3>
-            <p class="text-sm">Over 20 years of safe, DGAC-authorized flights.</p>
+        <div class="swiper-slide aspect-video px-6 py-6 flex flex-col justify-evenly bg-white text-[#0f2a4d] rounded-2xl">
+          <div class="w-full flex flex-col items-start gap-2">
+            <h3 class="text-2xl font-bold">Certified Pilots</h3>
+            <p class="text-base">Over 20 years of safe, DGAC-authorized flights.</p>
           </div>
           <div class="w-full h-auto shrink-0 flex justify-end">
-            <svg class="w-6 h-6 text-[#f6a623]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span class="material-symbols-outlined text-[#f6a623]" style="font-size: 2.25rem;" aria-hidden="true">verified_user</span>
           </div>
         </div>
-        <div class="swiper-slide aspect-video px-6 py-6 flex flex-col justify-between bg-white text-[#0f2a4d] rounded-2xl">
-          <div class="flex-1 min-h-0 w-full flex flex-col items-start gap-2">
-            <h3 class="text-xl font-bold">Unmatched Views</h3>
-            <p class="text-sm">Volcanoes, waterfalls, and coastline from above.</p>
+        <div class="swiper-slide aspect-video px-6 py-6 flex flex-col justify-evenly bg-white text-[#0f2a4d] rounded-2xl">
+          <div class="w-full flex flex-col items-start gap-2">
+            <h3 class="text-2xl font-bold">Unmatched Views</h3>
+            <p class="text-base">Volcanoes, waterfalls, and coastline from above.</p>
           </div>
           <div class="w-full h-auto shrink-0 flex justify-end">
-            <svg class="w-6 h-6 text-[#f6a623]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span class="material-symbols-outlined text-[#f6a623]" style="font-size: 2.25rem;" aria-hidden="true">timer</span>
           </div>
         </div>
       </div>
@@ -294,52 +299,71 @@
       <button id="mtf-prev" type="button" aria-label="Previous" class="w-10 h-10 rounded-full border border-white text-white flex items-center justify-center transition">←</button>
       <button id="mtf-next" type="button" aria-label="Next" class="w-10 h-10 rounded-full border border-[#f6a623] bg-[#f6a623] text-[#0f2a4d] flex items-center justify-center transition">→</button>
     </div>
+    </div>
   </section>
 
   <!-- Fourth Section: Stats (Padded XY, Full Width, Auto Height) -->
-  <section class="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8">
+  <section class="w-full h-auto px-6 md:px-12 py-12 flex flex-col items-center text-center gap-8">
     <!-- First Div: Heading -->
     <div class="w-full">
       <h2 class="text-2xl md:text-4xl font-bold">Sky Riders in Numbers</h2>
     </div>
 
     <!-- Second Div: 4 Stat Divs (Flexbox) -->
-    <div class="w-full flex flex-col md:flex-row justify-between gap-6">
-      <div class="flex-1 flex flex-col gap-1">
-        <div class="text-4xl md:text-6xl font-bold">20+</div>
-        <div class="text-sm">Years in Aviation</div>
+    <div class="w-full flex flex-col md:flex-row justify-center gap-6">
+      <div class="flex-1 flex flex-col items-center">
+        <h3 class="flex flex-col items-center gap-1">
+          <span class="text-4xl md:text-6xl font-bold">20+</span>
+          <span class="text-sm !font-normal">Years in Aviation</span>
+        </h3>
       </div>
-      <div class="flex-1 flex flex-col gap-1">
-        <div class="text-4xl md:text-6xl font-bold">DGAC</div>
-        <div class="text-sm">Authorized Operator</div>
+      <div class="flex-1 flex flex-col items-center">
+        <h3 class="flex flex-col items-center gap-1">
+          <span class="text-4xl md:text-6xl font-bold">DGAC</span>
+          <span class="text-sm !font-normal">Authorized Operator</span>
+        </h3>
       </div>
-      <div class="flex-1 flex flex-col gap-1">
-        <div class="text-4xl md:text-6xl font-bold">Certified</div>
-        <div class="text-sm">Licensed Pilots</div>
+      <div class="flex-1 flex flex-col items-center">
+        <h3 class="flex flex-col items-center gap-1">
+          <span class="text-4xl md:text-6xl font-bold">Certified</span>
+          <span class="text-sm !font-normal">Licensed Pilots</span>
+        </h3>
       </div>
-      <div class="flex-1 flex flex-col gap-1">
-        <div class="text-4xl md:text-6xl font-bold">Insured</div>
-        <div class="text-sm">Every Aircraft</div>
+      <div class="flex-1 flex flex-col items-center">
+        <h3 class="flex flex-col items-center gap-1">
+          <span class="text-4xl md:text-6xl font-bold">Insured</span>
+          <span class="text-sm !font-normal">Every Aircraft</span>
+        </h3>
       </div>
     </div>
   </section>
 
   <!-- Fifth Section: Reviews -->
-  <section class="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8 bg-[#102538] text-white">
+  <section class="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8 bg-[#1e3963] text-white">
     <!-- First Div: Label on top + Heading (flex-1) & Button (w-auto) -->
     <div class="w-full flex flex-col gap-3">
       <span class="text-sm font-bold uppercase text-white">REAL PEOPLE. REAL EXPERIENCES.</span>
-      <div class="w-full flex flex-col md:flex-row md:items-center gap-4">
+      <div class="w-full flex flex-col md:flex-row md:items-center justify-between gap-4">
         <h2 class="flex-1 text-2xl md:text-4xl font-bold text-[#f6a623]">Don’t Just Take Our Word for It.</h2>
+        <a href="#reviews" class="w-auto shrink-0 text-center bg-white text-[#0f2a4d] font-bold text-sm px-6 py-3 rounded-full hover:bg-[#f0ece2] transition">
+          Google Reviews
+        </a>
       </div>
     </div>
 
     <!-- Second Div: 3 Unique 5:4 Cards -->
     <div class="w-full flex flex-col md:flex-row gap-6">
       <!-- Card 1 -->
-      <div class="flex-1 aspect-[5/4] px-6 py-6 flex flex-col justify-between bg-[#0f2a4d] text-white rounded-2xl">
+      <div class="flex-1 aspect-[5/4] px-6 py-6 flex flex-col justify-center gap-5 bg-[#0f1f36] text-white rounded-2xl">
+        <div class="flex items-center gap-1 text-[#f6a623]" aria-label="5 out of 5 stars">
+          <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+        </div>
         <div>
-          <p class="text-base">“Unforgettable flight over Arenal Volcano! Smooth, safe, and breathtaking views.”</p>
+          <p class="text-xl md:text-2xl font-bold leading-snug">“Unforgettable flight over Arenal Volcano! Smooth, safe, and breathtaking views.”</p>
         </div>
         <div class="flex items-center gap-3">
           <div class="w-auto shrink-0">
@@ -357,27 +381,30 @@
         class="flex-1 aspect-[5/4] px-6 py-6 flex flex-col justify-end bg-cover bg-center rounded-2xl"
         style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80');"
       >
-        <button type="button" class="w-full bg-[#f6a623] text-[#0f2a4d] font-bold text-sm py-3 rounded-full">
+        <button type="button" class="w-fit self-center px-6 bg-white/25 backdrop-blur-md hover:bg-white/35 border border-white/30 text-white font-bold text-sm py-3 rounded-full transition">
           Real Guests, Real Views
         </button>
       </div>
 
       <!-- Card 3 -->
-      <div class="flex-1 aspect-[5/4] px-6 py-6 flex flex-col justify-between bg-white text-[#0f2a4d] rounded-2xl">
-        <div class="flex flex-col gap-1">
-          <h3 class="text-3xl font-bold">4.9 ★</h3>
+      <div class="flex-1 aspect-[5/4] px-6 py-6 flex flex-col justify-center items-start text-left gap-4 bg-white text-[#0f2a4d] rounded-2xl">
+        <div class="flex flex-col items-start gap-2">
+          <div class="flex items-center justify-start gap-3">
+            <h3 class="text-5xl md:text-6xl font-bold leading-none">4.9</h3>
+            <div class="flex items-center gap-0.5 text-[#f6a623]" aria-label="5 out of 5 stars">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+            </div>
+          </div>
           <span class="text-sm font-bold">Google Reviews</span>
         </div>
         <div>
           <p class="text-sm">Rated 5 stars by travelers from around the world flying over Arenal &amp; Manuel Antonio.</p>
         </div>
       </div>
-    </div>
-
-    <div class="w-full flex">
-      <a href="#reviews" class="w-full text-center bg-white text-[#0f2a4d] font-bold text-sm px-6 py-3 rounded-full">
-        Google Reviews
-      </a>
     </div>
   </section>
 
@@ -404,75 +431,109 @@
   <section id="about" class="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8">
     <div class="w-full h-px bg-[#0f2a4d]"></div>
 
-    <!-- First Div: Label on top, Heading bottom -->
+    <!-- First Div: Label on top, Heading, Since 2001 directly below -->
     <div class="w-full flex flex-col gap-2">
       <span class="text-sm font-bold uppercase">OUR STORY</span>
-      <h2 class="text-3xl md:text-5xl font-bold text-[#f6a623]">Flying Is in Our Nature.</h2>
+      <h2 class="text-3xl md:text-5xl font-bold text-[#f6a623] flex flex-col gap-1">
+        <span>Flying Is in Our Nature.</span>
+        <span>Since 2001</span>
+      </h2>
     </div>
 
-    <!-- Second Div: Two text columns -->
+    <!-- Second Div: Two text columns (~500 characters each) -->
     <div class="w-full flex flex-col md:flex-row gap-8">
-      <p class="flex-1 text-base">For over two decades, SkyRiders has been sharing the freedom of open-cockpit flight across Costa Rica's volcanoes, rainforests, and Pacific coastline.</p>
-      <p class="flex-1 text-base">Every flight is operated by DGAC-certified pilots with a passion for safety, precision, and unforgettable aerial views.</p>
-    </div>
-
-    <!-- Third Div: Heading on top, Label on bottom -->
-    <div class="w-full flex flex-col gap-1">
-      <div class="text-4xl md:text-6xl font-bold text-[#f6a623]">Since 2001</div>
-      <span class="text-sm">Sharing our passion for flight.</span>
+      <p class="flex-1 text-base">Founded in 2001 by Costa Rican airline pilot Rodolfo Chinchilla, SkyRiders Flight Tours began in La Fortuna with a simple belief: everyone deserves to experience the pure freedom of open-cockpit flight. What started as a single ultralight aircraft tracing the slopes of Arenal Volcano quickly grew into a trusted aviation experience built on calm preparation, local knowledge, and genuine hospitality. For more than two decades, we have welcomed travelers into the skies above rivers, rainforests, and coastlines.</p>
+      <p class="flex-1 text-base">Today, our licensed pilots and dedicated ground crew maintain every Quicksilver aircraft to strict aviation standards before each takeoff. We fly side by side in open air with no windows between you and the horizon, choosing each route carefully around real-time weather, wind conditions, and passenger comfort. Whether it is your very first ten-minute introductory flight or a sweeping sixty-minute journey from volcano to lake, our mission stays the same: safe skies, unhurried flying, and memories for life.</p>
     </div>
 
     <div class="w-full px-6 md:px-12"><div class="w-full h-px bg-[#0f2a4d]"></div></div>
   </section>
 
   <!-- Eighth Section: Meet The Team -->
-  <section class="w-full h-auto py-12 flex flex-col gap-8 bg-[#102538] text-white">
-    <div class="w-full px-6 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+  <section class="w-full h-auto py-12 flex flex-col gap-8 bg-[#1e3963] text-white">
+    <div class="w-full px-6 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 text-white">
       <div class="flex-1 flex flex-col gap-2">
-        <span class="text-sm font-bold uppercase text-[#f6a623]">MEET THE TEAM</span>
-        <h2 class="text-3xl md:text-5xl font-bold">The People Behind Sky Riders.</h2>
+        <span class="text-sm font-bold uppercase text-white">MEET THE TEAM</span>
+        <h2 class="text-3xl md:text-5xl font-bold text-white">The People Behind Sky Riders.</h2>
       </div>
       <div class="w-auto shrink-0 max-w-sm">
-        <p class="text-sm">Licensed pilots and dedicated ground crew committed to your safety and experience.</p>
+        <p class="text-sm text-white">Licensed pilots and dedicated ground crew committed to your safety and experience.</p>
       </div>
     </div>
 
     <div id="team-carousel-wrap" class="w-full px-6 md:px-12 overflow-hidden">
-      <div id="team-carousel-track" class="flex gap-6 will-change-transform">
-        <div class="w-full md:w-[calc((100%-4.5rem)/4)] shrink-0 aspect-[4/5] md:aspect-[2/3] px-5 py-6 flex flex-col items-center justify-center gap-6 bg-white text-[#0f2a4d] rounded-2xl">
-          <div class="p-1.5 border-2 border-[#f6a623] bg-white rounded-full">
-            <div class="w-36 h-36 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80');"></div>
+      <div id="team-carousel-track" class="flex gap-8 will-change-transform items-stretch">
+        <!-- Group 1: Flying Crew (4 cards) -->
+        <div class="flex flex-col gap-4 shrink-0 w-full md:w-auto md:flex-1 md:min-w-0">
+          <div class="w-full flex flex-col items-center gap-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-white whitespace-nowrap">Flying Crew</span>
+            <div class="w-full h-2 border-t-2 border-l-2 border-r-2 border-[#f6a623]/80 rounded-t-md"></div>
           </div>
-          <div class="flex flex-col items-center text-center gap-1">
-            <h3 class="text-xl font-bold">Carlos M.</h3>
-            <span class="text-sm">Fly Crew</span>
+          <div class="flex gap-6 md:grid md:grid-cols-3 md:gap-4 items-stretch">
+            <div class="w-full md:w-auto shrink-0 md:shrink h-full min-h-[240px] px-4 py-6 flex flex-col items-center justify-center gap-4 bg-white text-[#0f2a4d] rounded-2xl">
+              <div class="p-1.5 border-2 border-[#f6a623] bg-white rounded-full">
+                <div class="w-36 h-36 md:w-20 md:h-20 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80');"></div>
+              </div>
+              <div class="flex flex-col items-center text-center gap-1">
+                <h3 class="text-xl font-bold">Rodolfo Chinchilla</h3>
+                <span class="text-sm">Chief Pilot &amp; GM</span>
+              </div>
+            </div>
+            <div class="w-full md:w-auto shrink-0 md:shrink h-full min-h-[240px] px-4 py-6 flex flex-col items-center justify-center gap-4 bg-white text-[#0f2a4d] rounded-2xl">
+              <div class="p-1.5 border-2 border-[#f6a623] bg-white rounded-full">
+                <div class="w-36 h-36 md:w-20 md:h-20 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80');"></div>
+              </div>
+              <div class="flex flex-col items-center text-center gap-1">
+                <h3 class="text-xl font-bold">César Chinchilla</h3>
+                <span class="text-sm">Head of Training</span>
+              </div>
+            </div>
+            <div class="w-full md:w-auto shrink-0 md:shrink h-full min-h-[240px] px-4 py-6 flex flex-col items-center justify-center gap-4 bg-white text-[#0f2a4d] rounded-2xl">
+              <div class="p-1.5 border-2 border-[#f6a623] bg-white rounded-full">
+                <div class="w-36 h-36 md:w-20 md:h-20 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80');"></div>
+              </div>
+              <div class="flex flex-col items-center text-center gap-1">
+                <h3 class="text-xl font-bold">Maynor López</h3>
+                <span class="text-sm">Pilot · La Fortuna</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="w-full md:w-[calc((100%-4.5rem)/4)] shrink-0 aspect-[4/5] md:aspect-[2/3] px-5 py-6 flex flex-col items-center justify-center gap-6 bg-white text-[#0f2a4d] rounded-2xl">
-          <div class="p-1.5 border-2 border-[#f6a623] bg-white rounded-full">
-            <div class="w-36 h-36 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80');"></div>
+
+        <!-- Group 2: Ground Crew (4 cards) -->
+        <div class="flex flex-col gap-4 shrink-0 w-full md:w-auto md:flex-1 md:min-w-0">
+          <div class="w-full flex flex-col items-center gap-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-white whitespace-nowrap">Ground Crew</span>
+            <div class="w-full h-2 border-t-2 border-l-2 border-r-2 border-white/60 rounded-t-md"></div>
           </div>
-          <div class="flex flex-col items-center text-center gap-1">
-            <h3 class="text-xl font-bold">Daniel R.</h3>
-            <span class="text-sm">Fly Crew</span>
-          </div>
-        </div>
-        <div class="w-full md:w-[calc((100%-4.5rem)/4)] shrink-0 aspect-[4/5] md:aspect-[2/3] px-5 py-6 flex flex-col items-center justify-center gap-6 bg-white text-[#0f2a4d] rounded-2xl">
-          <div class="p-1.5 border-2 border-[#f6a623] bg-white rounded-full">
-            <div class="w-36 h-36 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80');"></div>
-          </div>
-          <div class="flex flex-col items-center text-center gap-1">
-            <h3 class="text-xl font-bold">Elena V.</h3>
-            <span class="text-sm">Ground Staff</span>
-          </div>
-        </div>
-        <div class="w-full md:w-[calc((100%-4.5rem)/4)] shrink-0 aspect-[4/5] md:aspect-[2/3] px-5 py-6 flex flex-col items-center justify-center gap-6 bg-white text-[#0f2a4d] rounded-2xl">
-          <div class="p-1.5 border-2 border-[#f6a623] bg-white rounded-full">
-            <div class="w-36 h-36 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80');"></div>
-          </div>
-          <div class="flex flex-col items-center text-center gap-1">
-            <h3 class="text-xl font-bold">Mateo G.</h3>
-            <span class="text-sm">Ground Staff</span>
+          <div class="flex gap-6 md:grid md:grid-cols-3 md:gap-4 items-stretch">
+            <div class="w-full md:w-auto shrink-0 md:shrink h-full min-h-[240px] px-4 py-6 flex flex-col items-center justify-center gap-4 bg-white text-[#0f2a4d] rounded-2xl">
+              <div class="p-1.5 border-2 border-[#f6a623] bg-white rounded-full">
+                <div class="w-36 h-36 md:w-20 md:h-20 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80');"></div>
+              </div>
+              <div class="flex flex-col items-center text-center gap-1">
+                <h3 class="text-xl font-bold">Justin Porras</h3>
+                <span class="text-sm">Aircraft Mechanic</span>
+              </div>
+            </div>
+            <div class="w-full md:w-auto shrink-0 md:shrink h-full min-h-[240px] px-4 py-6 flex flex-col items-center justify-center gap-4 bg-white text-[#0f2a4d] rounded-2xl">
+              <div class="p-1.5 border-2 border-[#f6a623] bg-white rounded-full">
+                <div class="w-36 h-36 md:w-20 md:h-20 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80');"></div>
+              </div>
+              <div class="flex flex-col items-center text-center gap-1">
+                <h3 class="text-xl font-bold">Elena V.</h3>
+                <span class="text-sm">Operations</span>
+              </div>
+            </div>
+            <div class="w-full md:w-auto shrink-0 md:shrink h-full min-h-[240px] px-4 py-6 flex flex-col items-center justify-center gap-4 bg-white text-[#0f2a4d] rounded-2xl">
+              <div class="p-1.5 border-2 border-[#f6a623] bg-white rounded-full">
+                <div class="w-36 h-36 md:w-20 md:h-20 rounded-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80');"></div>
+              </div>
+              <div class="flex flex-col items-center text-center gap-1">
+                <h3 class="text-xl font-bold">Mateo G.</h3>
+                <span class="text-sm">Ground Support</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -489,19 +550,19 @@
   <section id="fleet-section" class="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-12">
     <!-- Reusable Row 1 (Section Title Version) -->
     <div class="w-full flex flex-col md:flex-row items-stretch gap-8">
-      <!-- Left 50%: Full height, centered vertically -->
-      <div class="flex-1 flex flex-col justify-center gap-8">
+      <!-- Left 50%: Full height, heading at top and fleet info at bottom -->
+      <div class="flex-1 flex flex-col justify-between gap-8 py-6 md:py-10">
         <!-- Top Div: Label, Heading, Body (Section Title Version) -->
         <div class="flex flex-col gap-2">
-          <span class="text-sm font-bold uppercase text-[#f6a623]">ABOUT THE AIRCRAFT</span>
-          <h2 class="text-3xl md:text-5xl font-bold">Our Fleet.</h2>
+          <span class="text-sm font-bold uppercase text-[#0f2a4d]">ABOUT THE AIRCRAFT</span>
+          <h2 class="text-3xl md:text-5xl font-bold text-[#f6a623]">Our Fleet.</h2>
           <p class="text-base">Maintained to strict aviation standards for open-cockpit scenic flights.</p>
         </div>
 
         <!-- Bottom Div: Heading, Label, Body -->
         <div class="flex flex-col gap-2">
           <h3 class="text-2xl font-bold">Quicksilver MXL-II</h3>
-          <span class="text-sm font-bold text-[#f6a623]">2 aircraft · Land</span>
+          <span class="text-sm text-[#f6a623]">2 aircraft · Land</span>
           <p class="text-sm">Open-cockpit tandem ultralight built for smooth, panoramic volcano and rainforest flights.</p>
         </div>
       </div>
@@ -518,7 +579,7 @@
       <div class="flex-1 flex flex-col justify-center">
         <div class="flex flex-col gap-2">
           <h3 class="text-2xl font-bold">Quicksilver MXL-II Sport</h3>
-          <span class="text-sm font-bold text-[#f6a623]">1 aircraft · Seaplane (floats)</span>
+          <span class="text-sm text-[#f6a623]">1 aircraft · Seaplane (floats)</span>
           <p class="text-sm">Equipped with floats for scenic lake and coastal takeoffs.</p>
         </div>
       </div>
@@ -539,20 +600,24 @@
       <div class="w-full md:w-[35%] shrink-0 flex flex-col gap-6">
         <div class="flex flex-col gap-2">
           <span class="text-sm font-bold uppercase text-[#f6a623]">BEFORE YOU FLY</span>
-          <h2 class="text-3xl md:text-4xl font-bold">Frequently Asked Questions</h2>
+          <h2 class="text-4xl md:text-5xl font-bold">Frequently Asked Questions</h2>
           <p class="text-sm">Everything you need to know before your flight.</p>
         </div>
 
-        <div class="bg-[#102538] text-white p-6 rounded-2xl flex flex-col gap-4">
+        <div class="bg-[#1e3963] text-white p-6 rounded-2xl flex flex-col gap-4">
+          <svg class="w-8 h-8 text-[#25d366] shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zm-8.47 18.3h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
           <h3 class="text-xl font-bold">Still have questions?</h3>
           <p class="text-sm">Message our flight desk directly on WhatsApp.</p>
-          <a href="#whatsapp" class="w-fit bg-[#25d366] text-white font-bold text-sm px-5 py-3 rounded-full">WhatsApp Us</a>
+          <a href="#whatsapp" class="w-fit inline-flex items-center gap-2 bg-[#25d366] text-white font-bold text-sm px-5 py-3 rounded-full">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zm-8.47 18.3h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+            <span>WhatsApp Us</span>
+          </a>
         </div>
       </div>
 
       <!-- Right: FAQ Accordion Items -->
       <div id="faq-list" class="flex-1 flex flex-col">
-        <div class="bg-white rounded-2xl border border-[#ded8cc] p-5 flex flex-col gap-2">
+        <div class="bg-gray-100 rounded-2xl border border-[#ded8cc] p-5 flex flex-col gap-2">
           <button type="button" onclick="toggleFaq(this)" class="w-full flex justify-between items-center text-left font-bold text-base gap-4">
             <span>Do I need any previous flying experience?</span>
             <span class="faq-icon w-8 h-8 rounded-full border border-[#f6a623] bg-[#f6a623] text-[#0f2a4d] flex items-center justify-center shrink-0">−</span>
@@ -579,10 +644,10 @@
     </div>
   </section>
 
-  <!-- Eleventh Section: Final CTA Banner (100vh) -->
-  <section class="w-full h-screen px-6 md:px-12 py-12 flex">
+  <!-- Eleventh Section: Final CTA Banner (16:9) -->
+  <section class="w-full h-auto px-6 md:px-12 py-12 flex">
     <div
-      class="w-full h-full px-8 py-16 rounded-2xl bg-cover bg-center text-white flex flex-col items-center justify-center text-center gap-6"
+      class="w-full min-h-[320px] max-h-[50vh] px-8 py-12 rounded-2xl bg-cover bg-center text-white flex flex-col items-center justify-center text-center gap-6"
       style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80');"
     >
       <div id="final-cta-content" class="flex flex-col items-center text-center gap-6">
@@ -719,7 +784,7 @@
       const openIdx = items.indexOf(item);
 
       items.forEach((el) => {
-        el.classList.remove('bg-white', 'rounded-2xl', 'border', 'border-b-0');
+        el.classList.remove('bg-gray-100', 'rounded-2xl', 'border', 'border-b-0');
         if (!el.dataset.faqLast) el.classList.add('border-b', 'border-[#ded8cc]');
         el.querySelector('p').classList.add('hidden');
         const ic = el.querySelector('.faq-icon');
@@ -729,7 +794,7 @@
       });
       if (isClosed) {
         item.classList.remove('border-b');
-        item.classList.add('bg-white', 'rounded-2xl', 'border', 'border-[#ded8cc]');
+        item.classList.add('bg-gray-100', 'rounded-2xl', 'border', 'border-[#ded8cc]');
         if (item.previousElementSibling) item.previousElementSibling.classList.add('border-b-0');
         body.classList.remove('hidden');
         icon.textContent = '−';
@@ -746,6 +811,8 @@
         const active = 'bg-[#f6a623] border-[#f6a623] text-[#0f2a4d]';
         if (prev) prev.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${sw.isBeginning ? inactive : active}`;
         if (next) next.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${sw.isEnd ? inactive : active}`;
+        const controls = prev?.parentElement;
+        if (controls) controls.style.display = (sw.isBeginning && sw.isEnd) ? 'none' : '';
       };
       new Swiper(selector, {
         slidesPerView: 1,
@@ -755,8 +822,21 @@
         on: { init: updateBtns, slideChange: updateBtns, resize: updateBtns }
       });
     }
-    initSwiper('#loc-home-swiper', 'loc-home-prev', 'loc-home-next', 'auto', false);
+    initSwiper('#loc-home-swiper', 'loc-home-prev', 'loc-home-next', 2, false);
     initSwiper('#mtf-swiper', 'mtf-prev', 'mtf-next', 3, true);
+    (function hideMtfControlsIfLocked() {
+      const prev = document.getElementById('mtf-prev');
+      const next = document.getElementById('mtf-next');
+      const controls = prev?.parentElement;
+      const sync = () => {
+        if (!controls || !prev || !next) return;
+        const locked = prev.classList.contains('swiper-button-lock') && next.classList.contains('swiper-button-lock');
+        const bothDisabled = prev.hasAttribute('disabled') && next.hasAttribute('disabled');
+        controls.style.display = (locked || bothDisabled) ? 'none' : '';
+      };
+      setTimeout(sync, 50);
+      window.addEventListener('resize', () => setTimeout(sync, 50));
+    })();
     (function initTeamGsapCarousel() {
       const wrap = document.getElementById('team-carousel-wrap');
       const track = document.getElementById('team-carousel-track');
@@ -765,7 +845,7 @@
       if (!wrap || !track || !prev || !next) return;
       const slides = Array.from(track.children);
       let idx = 0;
-      const perView = () => (window.innerWidth >= 768 ? 4 : 1);
+      const perView = () => (window.innerWidth >= 768 ? 2 : 1);
       const maxIdx = () => Math.max(0, slides.length - perView());
       const active = 'border-[#f6a623] bg-[#f6a623] text-[#0f2a4d]';
       const inactive = 'border-white text-white';
@@ -775,6 +855,8 @@
         gsap.to(track, { x: -offset, duration: animate ? 0.45 : 0, ease: 'power3.out', overwrite: true });
         prev.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${idx === 0 ? inactive : active}`;
         next.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${idx >= maxIdx() ? inactive : active}`;
+        const controls = prev?.parentElement;
+        if (controls) controls.style.display = (maxIdx() <= 0) ? 'none' : '';
       };
       prev.addEventListener('click', () => { idx -= 1; update(true); });
       next.addEventListener('click', () => { idx += 1; update(true); });
@@ -802,10 +884,15 @@
         gsap.set([menu, card, cancel], { clearProps: 'all' });
       } });
     }
-    function toggleLocationsDropdown() {
+    function toggleLocationsDropdown(btn) {
       const dd = document.getElementById('locations-dropdown');
       gsap.killTweensOf(dd);
       if (dd.classList.contains('hidden')) {
+        if (btn && btn.getBoundingClientRect) {
+          const r = btn.getBoundingClientRect();
+          dd.style.top = (r.bottom + 10) + 'px';
+          dd.style.left = r.left + 'px';
+        }
         dd.classList.remove('hidden');
         gsap.fromTo(dd, { y: -10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: 'power3.out' });
       } else {
@@ -842,10 +929,6 @@
       toggleHeroSelect(menuId);
     }
     gsap.registerPlugin(ScrollTrigger);
-    gsap.fromTo('#final-cta-content',
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: '#final-cta-content', start: 'top 60%', toggleActions: 'play none none reverse' } }
-    );
     document.querySelectorAll('section[style*="background-image"], section div[style*="background-image"]').forEach((el) => {
       if (el.closest('#team-carousel')) return;
       const bg = el.style.backgroundImage;
@@ -871,6 +954,25 @@
     window.addEventListener('load', syncNavSpacer);
     window.addEventListener('resize', syncNavSpacer);
     syncNavSpacer();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <script>
+    (function () {
+      const attachHls = (el, src, fallback) => {
+        if (!el) return;
+        if (el.canPlayType('application/vnd.apple.mpegurl')) {
+          el.src = src;
+        } else if (window.Hls && Hls.isSupported()) {
+          const hls = new Hls();
+          hls.loadSource(src);
+          hls.attachMedia(el);
+        } else {
+          el.src = fallback;
+        }
+      };
+      attachHls(document.getElementById('hero-vid-desktop'), 'media-hls/desktop/index.m3u8', 'media-hero/hero-desktop.mp4');
+      attachHls(document.getElementById('hero-vid-mobile'), 'media-hls/mobile/index.m3u8', 'media-hero/hero-mobile.mp4');
+    })();
   </script>
 </body>
 </html>

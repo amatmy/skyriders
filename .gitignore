@@ -1,0 +1,7 @@
+.env
+media-raw/
+drive-raw/
+media-compressed/
+skyriders-html-design.zip
+__pycache__/
+*.pyc
