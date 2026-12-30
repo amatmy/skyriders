@@ -419,11 +419,21 @@
 
     <!-- Second Div: 1:1 Image Carousel (wraps on mobile, 5 on desktop) -->
     <div id="team-carousel" class="w-full px-6 md:px-12 flex flex-wrap justify-center md:flex-nowrap gap-6 md:overflow-x-auto md:scroll-smooth">
-      <div class="w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80');"></div>
-      <div class="w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=600&q=80');"></div>
-      <div class="w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');"></div>
-      <div class="w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80');"></div>
-      <div class="w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80');"></div>
+      <div onclick="openGalleryLb(0)" class="relative cursor-pointer w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80');">
+        <button type="button" onclick="event.stopPropagation();openGalleryLb(0)" aria-label="Fullscreen image" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/40 transition"><span class="material-symbols-outlined text-[18px]">fullscreen</span></button>
+      </div>
+      <div onclick="openGalleryLb(1)" class="relative cursor-pointer w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=600&q=80');">
+        <button type="button" onclick="event.stopPropagation();openGalleryLb(1)" aria-label="Fullscreen image" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/40 transition"><span class="material-symbols-outlined text-[18px]">fullscreen</span></button>
+      </div>
+      <div onclick="openGalleryLb(2)" class="relative cursor-pointer w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80');">
+        <button type="button" onclick="event.stopPropagation();openGalleryLb(2)" aria-label="Fullscreen image" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/40 transition"><span class="material-symbols-outlined text-[18px]">fullscreen</span></button>
+      </div>
+      <div onclick="openGalleryLb(3)" class="relative cursor-pointer w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80');">
+        <button type="button" onclick="event.stopPropagation();openGalleryLb(3)" aria-label="Fullscreen image" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/40 transition"><span class="material-symbols-outlined text-[18px]">fullscreen</span></button>
+      </div>
+      <div onclick="openGalleryLb(4)" class="relative cursor-pointer w-[calc(50%-0.75rem)] md:w-[calc((100%-6rem)/5)] shrink-0 aspect-square rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80');">
+        <button type="button" onclick="event.stopPropagation();openGalleryLb(4)" aria-label="Fullscreen image" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/40 transition"><span class="material-symbols-outlined text-[18px]">fullscreen</span></button>
+      </div>
     </div>
   </section>
 
@@ -1001,6 +1011,83 @@
       attachHls(document.getElementById('hero-vid-desktop'), 'media-hls/desktop/index.m3u8', 'media-hero/hero-desktop.mp4');
       attachHls(document.getElementById('hero-vid-mobile'), 'media-hls/mobile/index.m3u8', 'media-hero/hero-mobile.mp4');
     })();
+  </script>
+  <div id="gallery-lb" onclick="if(event.target===this)closeGalleryLb()" class="hidden fixed inset-0 z-50 bg-black flex items-center justify-center p-0 opacity-0 transition-opacity duration-300 ease-out">
+    <span id="gallery-lb-count" class="absolute top-6 left-6 text-white/80 text-sm font-medium z-10"></span>
+    <button type="button" onclick="closeGalleryLb()" aria-label="Close fullscreen" class="absolute top-5 right-5 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"><span class="material-symbols-outlined text-[24px]">close</span></button>
+    <button type="button" onclick="stepGalleryLb(-1)" aria-label="Previous image" class="absolute left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"><span class="material-symbols-outlined text-[24px]">chevron_left</span></button>
+    <img id="gallery-lb-img" src="" alt="Gallery photo" class="w-full h-full object-contain opacity-0 scale-95 transition-all duration-300 ease-out" />
+    <button type="button" onclick="stepGalleryLb(1)" aria-label="Next image" class="absolute right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"><span class="material-symbols-outlined text-[24px]">chevron_right</span></button>
+  </div>
+  <script>
+    const _galleryLbUrls = [
+      'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85',
+    ];
+    let _galleryLbIdx = 0;
+    let _galleryLbOpen = false;
+    function _renderGalleryLb() {
+      const img = document.getElementById('gallery-lb-img');
+      const count = document.getElementById('gallery-lb-count');
+      _galleryLbIdx = (_galleryLbIdx + _galleryLbUrls.length) % _galleryLbUrls.length;
+      if (img) img.src = _galleryLbUrls[_galleryLbIdx];
+      if (count) count.textContent = `${_galleryLbIdx + 1} / ${_galleryLbUrls.length}`;
+    }
+    function stepGalleryLb(delta) {
+      if (!_galleryLbOpen) return;
+      _galleryLbIdx += delta;
+      _renderGalleryLb();
+    }
+    function openGalleryLb(i) {
+      const lb = document.getElementById('gallery-lb');
+      const img = document.getElementById('gallery-lb-img');
+      if (!lb || !img || !_galleryLbUrls[i]) return;
+      _galleryLbIdx = i;
+      _galleryLbOpen = true;
+      _renderGalleryLb();
+      lb.classList.remove('hidden');
+      document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        lb.classList.remove('opacity-0');
+        img.classList.remove('opacity-0', 'scale-95');
+      });
+    }
+    function closeGalleryLb() {
+      const lb = document.getElementById('gallery-lb');
+      const img = document.getElementById('gallery-lb-img');
+      if (!lb || !img) return;
+      _galleryLbOpen = false;
+      lb.classList.add('opacity-0');
+      img.classList.add('opacity-0', 'scale-95');
+      document.documentElement.style.overflow = '';
+      setTimeout(() => lb.classList.add('hidden'), 300);
+    }
+    (function initGalleryLbSwipe() {
+      const lb = document.getElementById('gallery-lb');
+      if (!lb) return;
+      let startX = 0;
+      let startY = 0;
+      lb.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      lb.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          stepGalleryLb(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
+    document.addEventListener('keydown', (e) => {
+      if (!_galleryLbOpen) return;
+      if (e.key === 'Escape') closeGalleryLb();
+      if (e.key === 'ArrowLeft') stepGalleryLb(-1);
+      if (e.key === 'ArrowRight') stepGalleryLb(1);
+    });
   </script>
 </body>
 </html>

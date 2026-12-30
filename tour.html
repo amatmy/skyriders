@@ -130,18 +130,18 @@
       <!-- Left Div: auto height on mobile, stacked images on desktop -->
       <div class="flex-1 min-w-0 h-auto flex flex-col justify-between md:justify-start gap-4">
         <!-- Top: 3:4 full-bleed Swiper container with dot/pill indicators -->
-        <div id="tour-main-swiper" class="swiper md:hidden -mx-6 w-[calc(100%+3rem)] shrink-0 aspect-[3/4] rounded-none overflow-hidden transition-all duration-300 ease-out">
+        <div id="tour-main-swiper" class="swiper md:hidden -mx-3 w-[calc(100%+1.5rem)] shrink-0 aspect-[3/4] rounded-2xl overflow-hidden transition-all duration-300 ease-out">
           <div class="swiper-wrapper md:!flex-col md:gap-4">
-            <div class="swiper-slide rounded-none bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=1200&q=80');"></div>
-            <div class="swiper-slide rounded-none bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80');"></div>
-            <div class="swiper-slide rounded-none bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="swiper-slide rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="swiper-slide rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="swiper-slide rounded-2xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80');"></div>
           </div>
           <div id="tour-slider-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex md:hidden items-center gap-2">
             <span class="h-2 w-6 rounded-full bg-white transition-all"></span>
             <span class="h-2 w-2 rounded-full bg-white/50 transition-all"></span>
             <span class="h-2 w-2 rounded-full bg-white/50 transition-all"></span>
           </div>
-          <button id="tour-fs-btn" type="button" onclick="toggleTourFullscreen()" aria-label="Fullscreen image" class="absolute bottom-3 right-3 z-10 w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/70 transition">
+          <button id="tour-fs-btn" type="button" onclick="openMobileLb()" aria-label="Fullscreen image" class="absolute bottom-3 right-3 z-10 w-10 h-10 rounded-full bg-black/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/40 transition">
             <span id="tour-fs-icon" class="material-symbols-outlined text-[22px]">fullscreen</span>
           </button>
         </div>
@@ -149,9 +149,15 @@
 
         <!-- Desktop Bottom: Full-width stacked images -->
         <div class="hidden md:flex w-full flex-col gap-4">
-          <div class="w-full aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80');"></div>
-          <div class="w-full aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80');"></div>
-          <div class="w-full aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="relative w-full aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80');">
+            <button type="button" onclick="openDesktopLb(0)" aria-label="Fullscreen image" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-black/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/40 transition"><span class="material-symbols-outlined text-[22px]">fullscreen</span></button>
+          </div>
+          <div class="relative w-full aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80');">
+            <button type="button" onclick="openDesktopLb(1)" aria-label="Fullscreen image" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-black/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/40 transition"><span class="material-symbols-outlined text-[22px]">fullscreen</span></button>
+          </div>
+          <div class="relative w-full aspect-[4/3] rounded-xl bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80');">
+            <button type="button" onclick="openDesktopLb(2)" aria-label="Fullscreen image" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-black/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-black/40 transition"><span class="material-symbols-outlined text-[22px]">fullscreen</span></button>
+          </div>
         </div>
       </div>
 
@@ -181,10 +187,36 @@
 
           <div class="flex flex-col gap-2">
             <h3 class="text-base font-bold">Highlights</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-4 py-1.5 rounded-full bg-[#f0ece2] border border-[#ded8cc] text-[#0f2a4d] text-xs font-medium">Arenal Volcano</span>
-              <span class="px-4 py-1.5 rounded-full bg-[#f0ece2] border border-[#ded8cc] text-[#0f2a4d] text-xs font-medium">Cerro Chato</span>
-              <span class="px-4 py-1.5 rounded-full bg-[#f0ece2] border border-[#ded8cc] text-[#0f2a4d] text-xs font-medium">Rainforest</span>
+            <!-- Desktop: horizontal pills with arrows -->
+            <div class="hidden md:flex flex-wrap items-center gap-2">
+              <span class="px-4 py-1.5 rounded-full bg-gray-100 border border-[#ded8cc] text-[#0f2a4d] text-xs font-medium">Arenal Volcano</span>
+              <span class="material-symbols-outlined text-[16px] text-[#f6a623]" aria-hidden="true">arrow_forward</span>
+              <span class="px-4 py-1.5 rounded-full bg-gray-100 border border-[#ded8cc] text-[#0f2a4d] text-xs font-medium">Cerro Chato</span>
+              <span class="material-symbols-outlined text-[16px] text-[#f6a623]" aria-hidden="true">arrow_forward</span>
+              <span class="px-4 py-1.5 rounded-full bg-gray-100 border border-[#ded8cc] text-[#0f2a4d] text-xs font-medium">Rainforest</span>
+            </div>
+            <!-- Mobile: connected vertical timeline list -->
+            <div class="flex md:hidden flex-col">
+              <div class="flex items-stretch gap-3">
+                <div class="flex flex-col items-center shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f6a623] mt-1.5 shrink-0"></span>
+                  <span class="w-px flex-1 bg-[#ded8cc] my-1"></span>
+                </div>
+                <span class="text-sm font-medium text-[#0f2a4d] pb-3">Arenal Volcano</span>
+              </div>
+              <div class="flex items-stretch gap-3">
+                <div class="flex flex-col items-center shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f6a623] mt-1.5 shrink-0"></span>
+                  <span class="w-px flex-1 bg-[#ded8cc] my-1"></span>
+                </div>
+                <span class="text-sm font-medium text-[#0f2a4d] pb-3">Cerro Chato</span>
+              </div>
+              <div class="flex items-stretch gap-3">
+                <div class="flex flex-col items-center shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#f6a623] mt-1.5 shrink-0"></span>
+                </div>
+                <span class="text-sm font-medium text-[#0f2a4d]">Rainforest</span>
+              </div>
             </div>
           </div>
 
@@ -192,10 +224,10 @@
             Includes safety briefing, intercom headset, and flight gear.
           </div>
 
-          <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="flex-1 flex items-center gap-3 p-4 rounded-xl">
+          <div class="w-full flex flex-col border border-[#ded8cc] rounded-2xl md:border-0 md:rounded-none md:grid md:grid-cols-2 md:gap-4">
+            <div class="flex-1 flex items-center gap-3 p-4 md:rounded-xl">
               <div class="w-auto shrink-0 text-[#f6a623]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
               </div>
               <div class="flex flex-col">
                 <span class="text-xs text-[#4a5e79]">Duration</span>
@@ -203,9 +235,11 @@
               </div>
             </div>
 
-            <div class="flex-1 flex items-center gap-3 p-4 rounded-xl">
+            <div class="mx-4 h-px bg-[#ded8cc] md:hidden"></div>
+
+            <div class="flex-1 flex items-center gap-3 p-4 md:rounded-xl">
               <div class="w-auto shrink-0 text-[#f6a623]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
               </div>
               <div class="flex flex-col">
                 <span class="text-xs text-[#4a5e79]">Departure</span>
@@ -213,9 +247,11 @@
               </div>
             </div>
 
-            <div class="flex-1 flex items-center gap-3 p-4 rounded-xl">
+            <div class="mx-4 h-px bg-[#ded8cc] md:hidden"></div>
+
+            <div class="flex-1 flex items-center gap-3 p-4 md:rounded-xl">
               <div class="w-auto shrink-0 text-[#f6a623]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
               </div>
               <div class="flex flex-col">
                 <span class="text-xs text-[#4a5e79]">Aircraft</span>
@@ -327,7 +363,7 @@
 
     <!-- Right: What to Bring + Same-Day WhatsApp -->
     <div class="w-full md:w-[35%] shrink-0 flex flex-col gap-6">
-      <div class="bg-[#0f2a4d] text-white rounded-2xl p-6 flex flex-col gap-3">
+      <div class="bg-[#1e3963] text-white rounded-2xl p-6 flex flex-col gap-3">
         <h3 class="text-2xl md:text-3xl font-bold">What to Bring</h3>
         <div class="text-sm flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-[#f6a623] text-[#0f2a4d] inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[14px]">check</span></span><span>Closed-toe shoes</span></div>
         <div class="text-sm flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-[#f6a623] text-[#0f2a4d] inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[14px]">check</span></span><span>Light jacket or windbreaker</span></div>
@@ -670,16 +706,19 @@
       const icon = document.getElementById('tour-fs-icon');
       if (!el) return;
       _tourFsOpen = !_tourFsOpen;
+      const slides = el.querySelectorAll('.swiper-slide');
       if (_tourFsOpen) {
-        el.classList.remove('-mx-6', 'w-[calc(100%+3rem)]', 'aspect-[3/4]');
-        el.classList.add('fixed', 'inset-0', 'z-50', 'w-screen', 'h-[100dvh]', 'bg-black', 'm-0');
+        el.classList.remove('-mx-3', 'w-[calc(100%+1.5rem)]', 'aspect-[3/4]', 'rounded-2xl');
+        el.classList.add('fixed', 'inset-0', 'z-50', 'w-screen', 'h-[100dvh]', 'bg-black', 'm-0', 'rounded-none');
+        slides.forEach((s) => { s.classList.remove('rounded-2xl'); s.classList.add('rounded-none'); });
         document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
         document.body.style.touchAction = 'none';
         if (icon) icon.textContent = 'close';
       } else {
-        el.classList.remove('fixed', 'inset-0', 'z-50', 'w-screen', 'h-[100dvh]', 'bg-black', 'm-0');
-        el.classList.add('-mx-6', 'w-[calc(100%+3rem)]', 'aspect-[3/4]');
+        el.classList.remove('fixed', 'inset-0', 'z-50', 'w-screen', 'h-[100dvh]', 'bg-black', 'm-0', 'rounded-none');
+        el.classList.add('-mx-3', 'w-[calc(100%+1.5rem)]', 'aspect-[3/4]', 'rounded-2xl');
+        slides.forEach((s) => { s.classList.remove('rounded-none'); s.classList.add('rounded-2xl'); });
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
         document.body.style.touchAction = '';
@@ -689,6 +728,86 @@
         setTimeout(() => el.swiper.update(), 320);
       }
     }
+  </script>
+  <div id="tour-desktop-lb" onclick="if(event.target===this)closeDesktopLb()" class="hidden fixed inset-0 z-50 bg-black flex items-center justify-center p-0 opacity-0 transition-opacity duration-300 ease-out">
+    <span id="tour-desktop-lb-count" class="absolute top-6 left-6 text-white/80 text-sm font-medium"></span>
+    <button type="button" onclick="closeDesktopLb()" aria-label="Close fullscreen" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"><span class="material-symbols-outlined text-[24px]">close</span></button>
+    <button type="button" onclick="stepDesktopLb(-1)" aria-label="Previous image" class="absolute left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"><span class="material-symbols-outlined text-[24px]">chevron_left</span></button>
+    <img id="tour-desktop-lb-img" src="" alt="Tour photo" class="w-full h-full object-contain opacity-0 scale-95 transition-all duration-300 ease-out" />
+    <button type="button" onclick="stepDesktopLb(1)" aria-label="Next image" class="absolute right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"><span class="material-symbols-outlined text-[24px]">chevron_right</span></button>
+  </div>
+  <script>
+    const _desktopLbUrls = [
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+    ];
+    let _desktopLbIdx = 0;
+    let _desktopLbOpen = false;
+    function _renderDesktopLb() {
+      const img = document.getElementById('tour-desktop-lb-img');
+      const count = document.getElementById('tour-desktop-lb-count');
+      _desktopLbIdx = (_desktopLbIdx + _desktopLbUrls.length) % _desktopLbUrls.length;
+      if (img) img.src = _desktopLbUrls[_desktopLbIdx];
+      if (count) count.textContent = `${_desktopLbIdx + 1} / ${_desktopLbUrls.length}`;
+    }
+    function stepDesktopLb(delta) {
+      if (!_desktopLbOpen) return;
+      _desktopLbIdx += delta;
+      _renderDesktopLb();
+    }
+    function openDesktopLb(i) {
+      const lb = document.getElementById('tour-desktop-lb');
+      const img = document.getElementById('tour-desktop-lb-img');
+      if (!lb || !img || !_desktopLbUrls[i]) return;
+      _desktopLbIdx = i;
+      _desktopLbOpen = true;
+      _renderDesktopLb();
+      lb.classList.remove('hidden');
+      document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        lb.classList.remove('opacity-0');
+        img.classList.remove('opacity-0', 'scale-95');
+      });
+    }
+    function closeDesktopLb() {
+      const lb = document.getElementById('tour-desktop-lb');
+      const img = document.getElementById('tour-desktop-lb-img');
+      if (!lb || !img) return;
+      _desktopLbOpen = false;
+      lb.classList.add('opacity-0');
+      img.classList.add('opacity-0', 'scale-95');
+      document.documentElement.style.overflow = '';
+      setTimeout(() => lb.classList.add('hidden'), 300);
+    }
+    function openMobileLb() {
+      const swiperEl = document.getElementById('tour-main-swiper');
+      const idx = (swiperEl && swiperEl.swiper) ? swiperEl.swiper.realIndex : 0;
+      openDesktopLb(idx);
+    }
+    (function initLbTouchSwipe() {
+      const lb = document.getElementById('tour-desktop-lb');
+      if (!lb) return;
+      let startX = 0;
+      let startY = 0;
+      lb.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      lb.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          stepDesktopLb(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
+    document.addEventListener('keydown', (e) => {
+      if (!_desktopLbOpen) return;
+      if (e.key === 'Escape') closeDesktopLb();
+      if (e.key === 'ArrowLeft') stepDesktopLb(-1);
+      if (e.key === 'ArrowRight') stepDesktopLb(1);
+    });
   </script>
 </body>
 </html>

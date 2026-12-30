@@ -36,13 +36,13 @@
         <span class="opacity-60">|</span>
         <button type="button" class="hover:border-b-2 hover:border-[#f6a623] pb-0.5 transition">ES</button>
       </div>
-      <a id="nav-contact-btn" href="#contact" class="bg-white md:bg-[#0f2a4d] hover:bg-white/90 md:hover:bg-[#143a66] text-[#0f2a4d] md:text-white font-bold md:font-semibold text-sm px-4 md:px-5 py-2 md:py-2.5 rounded-full transition shrink-0">
+      <a id="nav-contact-btn" href="#contact" class="bg-[#0f2a4d] hover:bg-[#143a66] text-white font-bold md:font-semibold text-sm px-4 md:px-5 py-2 md:py-2.5 rounded-full transition shrink-0">
         Contact Us
       </a>
       <button type="button" aria-label="Menu" onclick="openMobileMenu()" class="md:hidden flex flex-col gap-1.5 p-1">
-        <span class="w-6 h-0.5 bg-white block"></span>
-        <span class="w-6 h-0.5 bg-white block"></span>
-        <span class="w-6 h-0.5 bg-white block"></span>
+        <span class="w-6 h-0.5 bg-[#0f2a4d] block"></span>
+        <span class="w-6 h-0.5 bg-[#0f2a4d] block"></span>
+        <span class="w-6 h-0.5 bg-[#0f2a4d] block"></span>
       </button>
     </div>
     </nav>
@@ -120,13 +120,13 @@
     })();
   </script>
 
-  <section id="first-section" class="w-full h-screen px-0 md:px-12 pt-0 md:pt-36 pb-0 md:pb-12 flex bg-[#fbf8f2]">
+  <section id="first-section" class="w-full h-screen px-4 md:px-12 pt-36 pb-4 md:pb-12 flex bg-[#fbf8f2]">
     <div
-      class="w-full h-full px-8 md:px-12 pt-24 md:pt-10 pb-10 rounded-none md:rounded-3xl bg-cover bg-center text-white flex flex-col justify-end md:justify-between"
+      class="w-full h-full px-5 md:px-12 pt-8 md:pt-10 pb-10 rounded-3xl bg-cover bg-center text-white flex flex-col justify-between"
       style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=1920&q=80');"
     >
-      <!-- Top Div: Breadcrumbs left aligned (hidden on mobile) -->
-      <div class="w-full hidden md:flex justify-start">
+      <!-- Top Div: Breadcrumbs left aligned -->
+      <div class="w-full flex justify-start">
         <span class="text-sm font-medium">Home / Locations / La Fortuna &amp; Arenal</span>
       </div>
 
@@ -137,7 +137,7 @@
           <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-1">
               <h1 class="text-4xl md:text-6xl font-bold leading-tight text-white">La Fortuna &amp; Arenal</h1>
-              <h2 class="text-4xl md:text-6xl font-bold leading-tight text-[#f6a623]">Flight Tours</h2>
+              <h2 class="text-5xl md:text-7xl font-bold leading-tight text-[#f6a623]">Flight Tours</h2>
             </div>
             <div class="flex flex-nowrap items-center gap-3 md:gap-4">
               <a href="#tours" class="bg-[#f6a623] hover:bg-[#ffac4c] text-[#0f2a4d] font-bold text-sm md:text-base px-4 md:px-7 py-3 md:py-4 rounded-full transition whitespace-nowrap">
@@ -155,36 +155,37 @@
           </div>
         </div>
 
-        <!-- Bottom Div: Left (Text/Text + Full-width line, hidden on mobile) | Right (2 icon buttons, w-auto shrink-0) -->
-        <div class="w-full flex flex-col md:flex-row items-center gap-6">
-          <div class="hidden md:flex flex-1 min-w-0 w-full items-center gap-6">
-            <div class="w-auto shrink-0 flex flex-col">
-              <span class="text-sm font-normal">10–60 min</span>
-              <span class="text-xs font-normal">La Fortuna Airport (MRAN)</span>
+        <!-- Bottom Div: Left (Text/Text + Full-width line on desktop, time pill inline on mobile) | Right (2 icon pills) -->
+        <div class="w-full flex flex-row flex-wrap md:flex-nowrap justify-center md:justify-between items-center gap-2 md:gap-6">
+          <div class="flex md:flex-1 md:min-w-0 items-center gap-2 md:gap-6">
+            <div class="w-auto shrink-0 flex flex-row md:flex-col items-center md:items-start gap-2 md:gap-0">
+              <span class="bg-white/25 backdrop-blur-md border border-white/40 text-white font-bold text-xs px-3 py-2 rounded-full md:bg-transparent md:backdrop-blur-none md:border-0 md:p-0 md:rounded-none md:font-normal md:text-sm whitespace-nowrap">10–60 min</span>
+              <span class="hidden md:inline md:font-normal md:text-xs whitespace-nowrap">La Fortuna Airport (MRAN)</span>
             </div>
-            <div class="flex-1 h-px bg-white"></div>
+            <div class="hidden md:block flex-1 h-px bg-white"></div>
           </div>
 
-          <div class="w-auto shrink-0 flex items-center gap-3">
-            <div class="flex items-center gap-2 bg-white/25 backdrop-blur-md border border-white/40 text-white font-bold text-sm px-5 py-3 rounded-full select-none">
-              <span class="material-symbols-outlined text-[18px] leading-none shrink-0" aria-hidden="true">flight_takeoff</span>
+          <div class="w-auto shrink-0 flex items-center gap-2 md:gap-3">
+            <div class="flex items-center gap-1.5 md:gap-2 bg-white/25 backdrop-blur-md border border-white/40 text-white font-bold text-xs md:text-sm px-3 md:px-5 py-2 md:py-3 rounded-full select-none whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px] md:text-[18px] leading-none shrink-0" aria-hidden="true">flight_takeoff</span>
               <span>All Flights</span>
             </div>
-            <div class="flex items-center gap-2 bg-white/25 backdrop-blur-md border border-white/40 text-white font-bold text-sm px-5 py-3 rounded-full select-none">
-              <span class="material-symbols-outlined text-[18px] leading-none shrink-0" aria-hidden="true">location_on</span>
+            <div class="flex items-center gap-1.5 md:gap-2 bg-white/25 backdrop-blur-md border border-white/40 text-white font-bold text-xs md:text-sm px-3 md:px-5 py-2 md:py-3 rounded-full select-none whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px] md:text-[18px] leading-none shrink-0" aria-hidden="true">location_on</span>
               <span>Location</span>
             </div>
           </div>
         </div>
       </div>
     </div>
+
   </section>
 
   <!-- Second Section: Tours Carousel -->
   <section id="tours" class="w-full h-auto py-12 flex flex-col gap-8 bg-[#efece3]">
     <!-- First Div: Left Heading | Right Text + Button -->
     <div class="w-full px-6 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-      <h2 class="text-3xl md:text-5xl font-bold text-[#f6a623]">Available Flights</h2>
+      <h2 class="text-4xl md:text-6xl font-bold text-[#f6a623]">Available Flights</h2>
       <div class="flex flex-col items-start md:items-end gap-3">
         <p class="text-sm">Choose your flight duration over La Fortuna &amp; Arenal.</p>
         <a href="#book" class="bg-[#0f2a4d] text-white font-bold text-sm px-6 py-3 rounded-full">Book a Flight</a>
@@ -192,13 +193,13 @@
     </div>
 
     <!-- Second Div: GSAP Carousel -->
-    <div id="loc-tours-wrap" class="w-full px-6 md:px-12 overflow-hidden">
-      <div id="loc-tours-track" class="flex gap-6 will-change-transform">
+    <div id="loc-tours-wrap" class="w-full px-6 md:px-12 overflow-hidden md:overflow-visible">
+      <div id="loc-tours-track" class="flex flex-nowrap md:flex-wrap gap-6 will-change-transform items-stretch">
         <div class="w-full md:w-[calc((100%-3rem)/3)] shrink-0 aspect-[9/16] md:aspect-[3/4] bg-[#fffdf9] border border-[#e6e0d4] rounded-2xl overflow-hidden flex flex-col">
-          <div class="flex-1 p-3 pb-0 flex"><div class="w-full flex-1 bg-cover bg-center rounded-xl" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=900&q=80');"></div></div>
+          <div class="flex-1 p-3 pb-0 flex"><div class="w-full flex-1 bg-cover bg-center rounded-xl p-3 flex justify-end items-start" style="background-image: url('https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=900&q=80');"><span class="w-7 h-7 rounded-full bg-white text-[#0f2a4d] flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-[16px]">north_east</span></span></div></div>
           <div class="px-6 py-5 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-2">
-              <span class="text-xs font-bold uppercase text-[#f6a623]">10 min · Intro</span>
+              <span class="text-xs font-medium text-[#4a5e79]">10 min</span>
               <h3 class="text-xl font-bold">La Fortuna Intro</h3>
               <p class="text-sm text-[#4a5e79]">Quick scenic loop over La Fortuna town and surrounding rainforest.</p>
               <div class="flex flex-wrap gap-2 mt-1">
@@ -217,10 +218,10 @@
         </div>
 
         <div class="w-full md:w-[calc((100%-3rem)/3)] shrink-0 aspect-[9/16] md:aspect-[3/4] bg-[#fffdf9] border border-[#e6e0d4] rounded-2xl overflow-hidden flex flex-col">
-          <div class="flex-1 p-3 pb-0 flex"><div class="w-full flex-1 bg-cover bg-center rounded-xl" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80');"></div></div>
+          <div class="flex-1 p-3 pb-0 flex"><div class="w-full flex-1 bg-cover bg-center rounded-xl p-3 flex justify-end items-start" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80');"><span class="w-7 h-7 rounded-full bg-white text-[#0f2a4d] flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-[16px]">north_east</span></span></div></div>
           <div class="px-6 py-5 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-2">
-              <span class="text-xs font-bold uppercase text-[#f6a623]">30 min · Popular</span>
+              <span class="text-xs font-medium text-[#4a5e79]">30 min</span>
               <h3 class="text-xl font-bold">Arenal &amp; Cerro Chato</h3>
               <p class="text-sm text-[#4a5e79]">Glide past Arenal Volcano and the emerald crater lake of Cerro Chato.</p>
               <div class="flex flex-wrap gap-2 mt-1">
@@ -239,10 +240,10 @@
         </div>
 
         <div class="w-full md:w-[calc((100%-3rem)/3)] shrink-0 aspect-[9/16] md:aspect-[3/4] bg-[#fffdf9] border border-[#e6e0d4] rounded-2xl overflow-hidden flex flex-col">
-          <div class="flex-1 p-3 pb-0 flex"><div class="w-full flex-1 bg-cover bg-center rounded-xl" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80');"></div></div>
+          <div class="flex-1 p-3 pb-0 flex"><div class="w-full flex-1 bg-cover bg-center rounded-xl p-3 flex justify-end items-start" style="background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80');"><span class="w-7 h-7 rounded-full bg-white text-[#0f2a4d] flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-[16px]">north_east</span></span></div></div>
           <div class="px-6 py-5 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-2">
-              <span class="text-xs font-bold uppercase text-[#f6a623]">45 min · Explorer</span>
+              <span class="text-xs font-medium text-[#4a5e79]">45 min</span>
               <h3 class="text-xl font-bold">Arenal Volcano Explorer</h3>
               <p class="text-sm text-[#4a5e79]">Extended flight covering Arenal Volcano, Lake Arenal, and waterfalls.</p>
               <div class="flex flex-wrap gap-2 mt-1">
@@ -259,20 +260,67 @@
             </div>
           </div>
         </div>
+
+        <div class="w-full md:w-[calc((100%-3rem)/3)] shrink-0 aspect-[9/16] md:aspect-[3/4] bg-[#fffdf9] border border-[#e6e0d4] rounded-2xl overflow-hidden flex flex-col">
+          <div class="flex-1 p-3 pb-0 flex"><div class="w-full flex-1 bg-cover bg-center rounded-xl p-3 flex justify-end items-start" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80');"><span class="w-7 h-7 rounded-full bg-white text-[#0f2a4d] flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-[16px]">north_east</span></span></div></div>
+          <div class="px-6 py-5 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-medium text-[#4a5e79]">20 min</span>
+              <h3 class="text-xl font-bold">La Fortuna &amp; Waterfall</h3>
+              <p class="text-sm text-[#4a5e79]">Soar past La Fortuna Waterfall and lush jungle canyons.</p>
+              <div class="flex flex-wrap gap-2 mt-1">
+                <span class="px-3 py-1 rounded-full bg-[#f0ece2] text-xs font-medium">Waterfall</span>
+                <span class="px-3 py-1 rounded-full bg-[#f0ece2] text-xs font-medium">Jungle</span>
+              </div>
+            </div>
+            <div class="w-full flex justify-between items-center gap-4">
+              <div class="flex items-center gap-2">
+                <a href="tour.html" class="bg-[#f6a623] text-[#0f2a4d] font-bold text-xs px-4 py-2.5 rounded-full">View</a>
+                <a href="#book" class="border border-[#0f2a4d] text-[#0f2a4d] bg-transparent font-bold text-xs px-4 py-2.5 rounded-full">Book</a>
+              </div>
+              <div class="flex items-baseline gap-1"><span class="text-xs text-[#4a5e79]">from</span><strong class="text-xl font-bold">$129</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full md:w-[calc((100%-3rem)/3)] shrink-0 aspect-[9/16] md:aspect-[3/4] bg-[#fffdf9] border border-[#e6e0d4] rounded-2xl overflow-hidden flex flex-col">
+          <div class="flex-1 p-3 pb-0 flex"><div class="w-full flex-1 bg-cover bg-center rounded-xl p-3 flex justify-end items-start" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80');"><span class="w-7 h-7 rounded-full bg-white text-[#0f2a4d] flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-[16px]">north_east</span></span></div></div>
+          <div class="px-6 py-5 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-2">
+              <span class="text-xs font-medium text-[#4a5e79]">60 min</span>
+              <h3 class="text-xl font-bold">Arenal Volcano &amp; Lake</h3>
+              <p class="text-sm text-[#4a5e79]">Complete panoramic flight over Arenal Volcano, Lake Arenal, and valleys.</p>
+              <div class="flex flex-wrap gap-2 mt-1">
+                <span class="px-3 py-1 rounded-full bg-[#f0ece2] text-xs font-medium">Volcano</span>
+                <span class="px-3 py-1 rounded-full bg-[#f0ece2] text-xs font-medium">Full Route</span>
+              </div>
+            </div>
+            <div class="w-full flex justify-between items-center gap-4">
+              <div class="flex items-center gap-2">
+                <a href="tour.html" class="bg-[#f6a623] text-[#0f2a4d] font-bold text-xs px-4 py-2.5 rounded-full">View</a>
+                <a href="#book" class="border border-[#0f2a4d] text-[#0f2a4d] bg-transparent font-bold text-xs px-4 py-2.5 rounded-full">Book</a>
+              </div>
+              <div class="flex items-baseline gap-1"><span class="text-xs text-[#4a5e79]">from</span><strong class="text-xl font-bold">$299</strong></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Carousel Controls -->
-    <div class="w-full px-6 md:px-12 flex justify-end items-center gap-3">
-      <button id="loc-prev" type="button" aria-label="Previous" class="w-10 h-10 rounded-full border border-[#0f2a4d] text-[#0f2a4d] flex items-center justify-center transition">←</button>
-      <button id="loc-next" type="button" aria-label="Next" class="w-10 h-10 rounded-full border border-[#f6a623] bg-[#f6a623] text-[#0f2a4d] flex items-center justify-center transition">→</button>
+    <!-- Mobile Carousel Controls -->
+    <div class="w-full px-6 md:hidden flex justify-between items-center gap-3">
+      <div id="loc-dots" class="flex items-center gap-2"></div>
+      <div class="flex items-center gap-3">
+        <button id="loc-prev" type="button" aria-label="Previous" class="w-10 h-10 rounded-full border border-[#0f2a4d] text-[#0f2a4d] flex items-center justify-center transition">←</button>
+        <button id="loc-next" type="button" aria-label="Next" class="w-10 h-10 rounded-full border border-[#f6a623] bg-[#f6a623] text-[#0f2a4d] flex items-center justify-center transition">→</button>
+      </div>
     </div>
   </section>
 
   <!-- Third Section: How It Works -->
   <section class="w-full h-auto px-6 md:px-12 py-12 flex flex-col gap-8 bg-[#fbf8f2]">
     <div class="w-full flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-      <h2 class="text-3xl md:text-5xl font-bold">What happens on the day</h2>
+      <h2 class="text-4xl md:text-6xl font-bold">What happens on the day</h2>
       <p class="text-sm max-w-sm">From booking to takeoff, here is what to expect on your flight day.</p>
     </div>
 
@@ -302,6 +350,7 @@
         </div>
       </div>
     </div>
+
   </section>
 
   <!-- Fourth Section: FAQ (Same as Home) -->
@@ -310,15 +359,18 @@
       <div class="w-full md:w-[35%] shrink-0 flex flex-col gap-6">
         <div class="flex flex-col gap-2">
           <span class="text-sm font-bold uppercase text-[#f6a623]">BEFORE YOU FLY</span>
-          <h2 class="text-3xl md:text-4xl font-bold">Frequently Asked Questions</h2>
+          <h2 class="text-4xl md:text-5xl font-bold">Frequently Asked Questions</h2>
           <p class="text-sm">Everything you need to know before your flight.</p>
         </div>
 
-        <div class="bg-[#102538] text-white p-6 rounded-2xl flex flex-col gap-4">
-          <svg class="w-8 h-8 text-[#f6a623] shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zm-8.47 18.3h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+        <div class="bg-[#1e3963] text-white p-6 rounded-2xl flex flex-col gap-4">
+          <svg class="w-8 h-8 text-[#25d366] shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zm-8.47 18.3h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
           <h3 class="text-2xl md:text-3xl font-bold text-white">Still have questions?</h3>
           <p class="text-base text-gray-300">Message our flight desk directly on WhatsApp.</p>
-          <a href="#whatsapp" class="w-fit bg-[#f6a623] hover:bg-[#ffac4c] text-white font-bold text-sm px-5 py-3 rounded-full transition">WhatsApp Us</a>
+          <a href="#whatsapp" class="w-fit inline-flex items-center gap-2 bg-[#25d366] hover:bg-[#1fb858] text-white font-bold text-sm px-5 py-3 rounded-full transition">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.72 1.46h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.43-8.43zm-8.47 18.3h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+            <span>WhatsApp Us</span>
+          </a>
         </div>
       </div>
 
@@ -348,6 +400,7 @@
         </div>
       </div>
     </div>
+
   </section>
 
   <!-- Final CTA Banner (Same as Home) -->
@@ -357,7 +410,10 @@
       style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80');"
     >
       <div id="final-cta-content" class="flex flex-col items-center text-center gap-6">
-      <h2 class="text-3xl md:text-5xl font-bold">Ready to Take Flight?</h2>
+      <div class="flex flex-col items-center gap-1">
+        <h2 class="text-4xl md:text-6xl font-bold">Ready to Take Flight?</h2>
+        <h3 class="text-4xl md:text-6xl font-bold text-[#f6a623]">Fly Over Arenal.</h3>
+      </div>
       <p class="text-base max-w-xl">Your next Costa Rican adventure starts in the sky.</p>
       <div class="flex flex-wrap justify-center items-center gap-4">
         <a href="#book" class="bg-[#f6a623] text-[#0f2a4d] font-bold text-base px-7 py-4 rounded-full">Book a Flight</a>
@@ -368,6 +424,7 @@
       </div>
       </div>
     </div>
+
   </section>
 
   <!-- Footer (Same as Home) -->
@@ -513,15 +570,34 @@
       const track = document.getElementById('loc-tours-track');
       const prev = document.getElementById('loc-prev');
       const next = document.getElementById('loc-next');
+      const dotsWrap = document.getElementById('loc-dots');
       if (!wrap || !track || !prev || !next) return;
       const slides = Array.from(track.children);
       let idx = 0;
+      const dots = dotsWrap ? slides.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        b.addEventListener('click', () => { idx = i; update(true); });
+        dotsWrap.appendChild(b);
+        return b;
+      }) : [];
       const perView = () => (window.innerWidth >= 768 ? 3 : 1);
       const maxIdx = () => Math.max(0, slides.length - perView());
       const inactive = 'bg-transparent border-[#0f2a4d] text-[#0f2a4d]';
       const active = 'bg-[#f6a623] border-[#f6a623] text-[#0f2a4d]';
       const update = (animate = true) => {
+        if (window.innerWidth >= 768) {
+          idx = 0;
+          gsap.set(track, { x: 0 });
+          return;
+        }
         idx = Math.max(0, Math.min(idx, maxIdx()));
+        dots.forEach((d, i) => {
+          d.className = i === idx
+            ? 'h-2 w-6 rounded-full bg-[#f6a623] transition-all'
+            : 'h-2 w-2 rounded-full bg-[#0f2a4d]/25 transition-all';
+        });
         const offset = slides[idx] ? slides[idx].offsetLeft : 0;
         gsap.to(track, { x: -offset, duration: animate ? 0.45 : 0, ease: 'power3.out', overwrite: true });
         prev.className = `w-10 h-10 rounded-full border flex items-center justify-center transition ${idx === 0 ? inactive : active}`;
