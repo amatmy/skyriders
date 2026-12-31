@@ -1,0 +1,155 @@
+{
+  "count": 10,
+  "items": [
+    {
+      "source": "Avion3.jpeg",
+      "page": "home",
+      "slot": "hero_background",
+      "desktop": {
+        "file": "desktop/home-hero_background-avion3-desktop.webp",
+        "dimensions": "1920x1080",
+        "bytes": 98144
+      },
+      "mobile": {
+        "file": "mobile/home-hero_background-avion3-mobile.webp",
+        "dimensions": "1080x2280",
+        "bytes": 197638
+      }
+    },
+    {
+      "source": "Skyriders_Screenshot(1).jpg",
+      "page": "home",
+      "slot": "hero_background",
+      "desktop": {
+        "file": "desktop/home-hero_background-skyriders-screenshot-1-desktop.webp",
+        "dimensions": "1920x1080",
+        "bytes": 216196
+      },
+      "mobile": {
+        "file": "mobile/home-hero_background-skyriders-screenshot-1-mobile.webp",
+        "dimensions": "1080x2280",
+        "bytes": 189544
+      }
+    },
+    {
+      "source": "Snapshot_202611323_121139.jpg",
+      "page": "home",
+      "slot": "hero_background",
+      "desktop": {
+        "file": "desktop/home-hero_background-snapshot-202611323-121139-desktop.webp",
+        "dimensions": "1920x1080",
+        "bytes": 219408
+      },
+      "mobile": {
+        "file": "mobile/home-hero_background-snapshot-202611323-121139-mobile.webp",
+        "dimensions": "1080x2280",
+        "bytes": 215866
+      }
+    },
+    {
+      "source": "WhatsApp Image 2026-11-15 at 7.30.09 PM (1).jpeg",
+      "page": "home",
+      "slot": "hero_background",
+      "desktop": {
+        "file": "desktop/home-hero_background-whatsapp-image-2026-11-15-at-7-30-09-pm-1-desktop.webp",
+        "dimensions": "1920x1080",
+        "bytes": 154432
+      },
+      "mobile": {
+        "file": "mobile/home-hero_background-whatsapp-image-2026-11-15-at-7-30-09-pm-1-mobile.webp",
+        "dimensions": "1080x2280",
+        "bytes": 175572
+      }
+    },
+    {
+      "source": "WhatsApp Image 2026-11-15 at 7.30.09 PM (2).jpeg",
+      "page": "home",
+      "slot": "hero_background",
+      "desktop": {
+        "file": "desktop/home-hero_background-whatsapp-image-2026-11-15-at-7-30-09-pm-2-desktop.webp",
+        "dimensions": "1920x1080",
+        "bytes": 221194
+      },
+      "mobile": {
+        "file": "mobile/home-hero_background-whatsapp-image-2026-11-15-at-7-30-09-pm-2-mobile.webp",
+        "dimensions": "1080x2280",
+        "bytes": 207318
+      }
+    },
+    {
+      "source": "WhatsApp Image 2026-11-15 at 7.30.09 PM (3).jpeg",
+      "page": "home",
+      "slot": "hero_background",
+      "desktop": {
+        "file": "desktop/home-hero_background-whatsapp-image-2026-11-15-at-7-30-09-pm-3-desktop.webp",
+        "dimensions": "1920x1080",
+        "bytes": 170666
+      },
+      "mobile": {
+        "file": "mobile/home-hero_background-whatsapp-image-2026-11-15-at-7-30-09-pm-3-mobile.webp",
+        "dimensions": "1080x2280",
+        "bytes": 177690
+      }
+    },
+    {
+      "source": "WhatsApp Image 2026-11-15 at 7.30.09 PM.jpeg",
+      "page": "home",
+      "slot": "hero_background",
+      "desktop": {
+        "file": "desktop/home-hero_background-whatsapp-image-2026-11-15-at-7-30-09-pm-desktop.webp",
+        "dimensions": "1920x1080",
+        "bytes": 117078
+      },
+      "mobile": {
+        "file": "mobile/home-hero_background-whatsapp-image-2026-11-15-at-7-30-09-pm-mobile.webp",
+        "dimensions": "1080x2280",
+        "bytes": 91176
+      }
+    },
+    {
+      "source": "WhatsApp Image 2026-11-15 at 7.30.10 PM (1).jpeg",
+      "page": "home",
+      "slot": "hero_background",
+      "desktop": {
+        "file": "desktop/home-hero_background-whatsapp-image-2026-11-15-at-7-30-10-pm-1-desktop.webp",
+        "dimensions": "1920x1080",
+        "bytes": 231218
+      },
+      "mobile": {
+        "file": "mobile/home-hero_background-whatsapp-image-2026-11-15-at-7-30-10-pm-1-mobile.webp",
+        "dimensions": "1080x2280",
+        "bytes": 279238
+      }
+    },
+    {
+      "source": "WhatsApp Image 2026-11-15 at 7.30.10 PM (2).jpeg",
+      "page": "home",
+      "slot": "hero_background",
+      "desktop": {
+        "file": "desktop/home-hero_background-whatsapp-image-2026-11-15-at-7-30-10-pm-2-desktop.webp",
+        "dimensions": "1920x1080",
+        "bytes": 171316
+      },
+      "mobile": {
+        "file": "mobile/home-hero_background-whatsapp-image-2026-11-15-at-7-30-10-pm-2-mobile.webp",
+        "dimensions": "1080x2280",
+        "bytes": 210740
+      }
+    },
+    {
+      "source": "WhatsApp Image 2026-11-15 at 7.30.10 PM.jpeg",
+      "page": "home",
+      "slot": "hero_background",
+      "desktop": {
+        "file": "desktop/home-hero_background-whatsapp-image-2026-11-15-at-7-30-10-pm-desktop.webp",
+        "dimensions": "1920x1080",
+        "bytes": 228102
+      },
+      "mobile": {
+        "file": "mobile/home-hero_background-whatsapp-image-2026-11-15-at-7-30-10-pm-mobile.webp",
+        "dimensions": "1080x2280",
+        "bytes": 189380
+      }
+    }
+  ]
+}

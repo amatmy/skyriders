@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyRiders — Image Resizer &amp; WebP Compressor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body class="bg-[#fbf8f1] text-[#0f2a4d] min-h-screen p-6 md:p-10">
+  <div class="max-w-5xl mx-auto flex flex-col gap-6">
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#ded8cc] pb-5">
+      <div>
+        <span class="text-xs font-bold uppercase text-[#f6a623]">SkyRiders Tool</span>
+        <h1 class="text-2xl md:text-3xl font-bold">Image Resizer &amp; WebP Compressor</h1>
+        <p class="text-sm text-[#4a5e79] mt-1">Upload single or multiple photos, pick a slot from <code>image-dimensions.json</code>, and download a ZIP with compressed Desktop &amp; Mobile WebP files.</p>
+      </div>
+      <div class="flex items-center gap-3 text-sm shrink-0">
+        <label class="font-medium" for="quality">Quality:</label>
+        <input id="quality" type="range" min="40" max="95" value="82" class="w-28 accent-[#f6a623]" />
+        <span id="quality-val" class="font-bold w-9 text-right">82%</span>
+      </div>
+    </header>
+
+    <section class="bg-white rounded-2xl border border-[#ded8cc] p-5 flex flex-col md:flex-row gap-4 items-stretch md:items-end">
+      <div class="flex-1 flex flex-col gap-1">
+        <label for="default-slot" class="text-xs font-bold text-[#4a5e79]">Default Target Slot (applies to new uploads)</label>
+        <select id="default-slot" class="w-full rounded-xl border border-[#ded8cc] px-3 py-2.5 text-sm bg-white"></select>
+      </div>
+      <label for="file-input" class="cursor-pointer bg-[#f6a623] hover:bg-[#e59514] text-[#0f2a4d] font-bold text-sm px-6 py-2.5 rounded-full text-center transition shrink-0">
+        + Choose Images
+      </label>
+      <input id="file-input" type="file" accept="image/*" multiple class="hidden" />
+      <button id="process-btn" type="button" disabled class="bg-[#0f2a4d] hover:bg-[#143a66] disabled:opacity-40 text-white font-bold text-sm px-6 py-2.5 rounded-full transition shrink-0">
+        Process &amp; Download ZIP
+      </button>
+    </section>
+
+    <div id="dropzone" class="border-2 border-dashed border-[#c7d0da] hover:border-[#f6a623] rounded-2xl p-8 text-center text-sm text-[#4a5e79] bg-white/60 transition cursor-pointer">
+      Drag &amp; drop photos here, or click <strong>+ Choose Images</strong> above.
+    </div>
+
+    <div id="status" class="hidden text-sm font-medium bg-[#0f2a4d] text-white px-4 py-3 rounded-xl"></div>
+
+    <div id="file-list" class="grid grid-cols-1 gap-3"></div>
+  </div>
+
+  <script>
+    const FALLBACK_CONFIG = {
+      pages: {
+        home: {
+          images: [
+            { slot: "hero_background", desktop_dimensions: "1920x1080", mobile_dimensions: "1080x2280" },
+            { slot: "locations_carousel_card", desktop_dimensions: "1200x800", mobile_dimensions: "900x1600" },
+            { slot: "experience_background", desktop_dimensions: "1920x1080", mobile_dimensions: "1080x2280" },
+            { slot: "review_avatar", desktop_dimensions: "200x200", mobile_dimensions: "200x200" },
+            { slot: "review_photo_card", desktop_dimensions: "1000x800", mobile_dimensions: "1000x800" },
+            { slot: "gallery_thumbnail", desktop_dimensions: "800x800", mobile_dimensions: "800x800" },
+            { slot: "team_avatar", desktop_dimensions: "600x600", mobile_dimensions: "600x600" },
+            { slot: "fleet_aircraft_photo", desktop_dimensions: "1280x720", mobile_dimensions: "960x1200" },
+            { slot: "final_cta_background", desktop_dimensions: "1920x1080", mobile_dimensions: "1080x2280" }
+          ]
+        },
+        location: {
+          images: [
+            { slot: "hero_background", desktop_dimensions: "1920x1080", mobile_dimensions: "1080x2280" },
+            { slot: "tour_carousel_card", desktop_dimensions: "900x1200", mobile_dimensions: "900x1600" },
+            { slot: "final_cta_background", desktop_dimensions: "1920x1080", mobile_dimensions: "1080x2280" }
+          ]
+        },
+        tour: {
+          images: [
+            { slot: "main_gallery_slide", desktop_dimensions: "1600x1200", mobile_dimensions: "1200x900" },
+            { slot: "gallery_thumbnail", desktop_dimensions: "800x600", mobile_dimensions: "800x600" },
+            { slot: "you_might_also_like_card", desktop_dimensions: "800x800", mobile_dimensions: "800x800" }
+          ]
+        }
+      }
+    };
+
+    let slots = [];
+    let items = [];
+
+    const qualityEl = document.getElementById('quality');
+    const qualityVal = document.getElementById('quality-val');
+    const defaultSlotEl = document.getElementById('default-slot');
+    const fileInput = document.getElementById('file-input');
+    const dropzone = document.getElementById('dropzone');
+    const fileList = document.getElementById('file-list');
+    const processBtn = document.getElementById('process-btn');
+    const statusEl = document.getElementById('status');
+
+    qualityEl.addEventListener('input', () => qualityVal.textContent = qualityEl.value + '%');
+
+    function parseDims(str) {
+      const [w, h] = str.toLowerCase().split('x').map(Number);
+      return { w, h };
+    }
+
+    function buildSlotOptions(config) {
+      slots = [];
+      for (const [page, info] of Object.entries(config.pages || {})) {
+        for (const img of info.images || []) {
+          slots.push({
+            id: `${page}:${img.slot}`,
+            page,
+            slot: img.slot,
+            desktop: img.desktop_dimensions,
+            mobile: img.mobile_dimensions,
+            label: `${page} / ${img.slot} (D: ${img.desktop_dimensions} · M: ${img.mobile_dimensions})`
+          });
+        }
+      }
+      defaultSlotEl.innerHTML = `<option value="">— Apply to all (optional) —</option>` + slots.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
+      defaultSlotEl.onchange = () => {
+        if (!defaultSlotEl.value) return;
+        items.forEach(item => item.slotId = defaultSlotEl.value);
+        renderList();
+      };
+    }
+
+    function addFiles(files) {
+      const defaultId = defaultSlotEl.value;
+      for (const file of files) {
+        if (!file.type.startsWith('image/')) continue;
+        items.push({ file, url: URL.createObjectURL(file), slotId: defaultId });
+      }
+      renderList();
+    }
+
+    function renderList() {
+      processBtn.disabled = items.length === 0 || items.some(it => !it.slotId);
+      fileList.innerHTML = items.map((item, i) => `
+        <div class="bg-white border border-[#ded8cc] rounded-2xl p-3 flex flex-col md:flex-row items-start md:items-center gap-4">
+          <img src="${item.url}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-[#f0ece2]" alt="" />
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-sm truncate">${item.file.name}</div>
+            <div class="text-xs text-[#4a5e79]">${(item.file.size / 1024).toFixed(0)} KB</div>
+          </div>
+          <select data-idx="${i}" class="slot-select w-full md:w-auto rounded-xl border ${item.slotId ? 'border-[#ded8cc]' : 'border-[#f6a623]'} px-3 py-2 text-xs bg-white">
+            <option value="">— Select slot —</option>
+            ${slots.map(s => `<option value="${s.id}" ${s.id === item.slotId ? 'selected' : ''}>${s.label}</option>`).join('')}
+          </select>
+          <button data-remove="${i}" type="button" class="text-xs font-bold text-red-600 hover:underline px-2">Remove</button>
+        </div>
+      `).join('');
+
+      fileList.querySelectorAll('.slot-select').forEach(sel => {
+        sel.addEventListener('change', e => {
+          items[Number(e.target.dataset.idx)].slotId = e.target.value;
+          e.target.classList.toggle('border-[#f6a623]', !e.target.value);
+          e.target.classList.toggle('border-[#ded8cc]', Boolean(e.target.value));
+          processBtn.disabled = items.length === 0 || items.some(it => !it.slotId);
+        });
+      });
+      fileList.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const idx = Number(e.target.dataset.remove);
+          URL.revokeObjectURL(items[idx].url);
+          items.splice(idx, 1);
+          renderList();
+        });
+      });
+    }
+
+    function cropToWebp(img, targetW, targetH, quality) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        const srcRatio = img.naturalWidth / img.naturalHeight;
+        const dstRatio = targetW / targetH;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+        if (srcRatio > dstRatio) {
+          sw = img.naturalHeight * dstRatio;
+          sx = (img.naturalWidth - sw) / 2;
+        } else {
+          sh = img.naturalWidth / dstRatio;
+          sy = (img.naturalHeight - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+        canvas.toBlob(blob => resolve(blob), 'image/webp', quality);
+      });
+    }
+
+    function loadImage(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    processBtn.addEventListener('click', async () => {
+      if (!items.length) return;
+      const quality = Number(qualityEl.value) / 100;
+      const zip = new JSZip();
+      statusEl.classList.remove('hidden');
+      processBtn.disabled = true;
+
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        const spec = slots.find(s => s.id === item.slotId) || slots[0];
+        statusEl.textContent = `Processing ${i + 1} / ${items.length}: ${item.file.name} (${spec.page}/${spec.slot})...`;
+        const img = await loadImage(item.url);
+        const base = item.file.name.replace(/\.[^.]+$/, '');
+        const d = parseDims(spec.desktop);
+        const m = parseDims(spec.mobile);
+        const dBlob = await cropToWebp(img, d.w, d.h, quality);
+        const mBlob = await cropToWebp(img, m.w, m.h, quality);
+        zip.file(`${spec.page}-${spec.slot}-${base}-desktop.webp`, dBlob);
+        zip.file(`${spec.page}-${spec.slot}-${base}-mobile.webp`, mBlob);
+      }
+
+      statusEl.textContent = 'Generating ZIP file...';
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = 'skyriders-resized-webp.zip';
+      a.click();
+      statusEl.textContent = `Done! Downloaded ${items.length * 2} WebP images in skyriders-resized-webp.zip.`;
+      processBtn.disabled = false;
+    });
+
+    fileInput.addEventListener('change', e => addFiles(e.target.files));
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('border-[#f6a623]'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-[#f6a623]'));
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropzone.classList.remove('border-[#f6a623]');
+      addFiles(e.dataTransfer.files);
+    });
+
+    fetch('image-dimensions.json')
+      .then(r => r.ok ? r.json() : FALLBACK_CONFIG)
+      .then(buildSlotOptions)
+      .catch(() => buildSlotOptions(FALLBACK_CONFIG));
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "pages": {
+    "home": {
+      "file": "home.html",
+      "images": [
+        { "slot": "hero_background", "desktop_ratio": "16:9", "mobile_ratio": "9:19", "desktop_dimensions": "1920x1080", "mobile_dimensions": "1080x2280" },
+        { "slot": "locations_carousel_card", "desktop_ratio": "3:2", "mobile_ratio": "9:16", "desktop_dimensions": "1200x800", "mobile_dimensions": "900x1600" },
+        { "slot": "experience_background", "desktop_ratio": "16:9", "mobile_ratio": "9:19", "desktop_dimensions": "1920x1080", "mobile_dimensions": "1080x2280" },
+        { "slot": "review_avatar", "desktop_ratio": "1:1", "mobile_ratio": "1:1", "desktop_dimensions": "200x200", "mobile_dimensions": "200x200" },
+        { "slot": "review_photo_card", "desktop_ratio": "5:4", "mobile_ratio": "5:4", "desktop_dimensions": "1000x800", "mobile_dimensions": "1000x800" },
+        { "slot": "gallery_thumbnail", "desktop_ratio": "1:1", "mobile_ratio": "1:1", "desktop_dimensions": "800x800", "mobile_dimensions": "800x800" },
+        { "slot": "team_avatar", "desktop_ratio": "1:1", "mobile_ratio": "1:1", "desktop_dimensions": "600x600", "mobile_dimensions": "600x600" },
+        { "slot": "fleet_aircraft_photo", "desktop_ratio": "16:9", "mobile_ratio": "4:5", "desktop_dimensions": "1280x720", "mobile_dimensions": "960x1200" },
+        { "slot": "final_cta_background", "desktop_ratio": "16:9", "mobile_ratio": "9:19", "desktop_dimensions": "1920x1080", "mobile_dimensions": "1080x2280" },
+        { "slot": "logo_navbar_footer", "desktop_ratio": "auto", "mobile_ratio": "auto", "desktop_dimensions": "512x512", "mobile_dimensions": "512x512", "recommended_format": "svg_or_png" }
+      ]
+    },
+    "location": {
+      "file": "location.html",
+      "images": [
+        { "slot": "hero_background", "desktop_ratio": "16:9", "mobile_ratio": "9:19", "desktop_dimensions": "1920x1080", "mobile_dimensions": "1080x2280" },
+        { "slot": "tour_carousel_card", "desktop_ratio": "3:4", "mobile_ratio": "9:16", "desktop_dimensions": "900x1200", "mobile_dimensions": "900x1600" },
+        { "slot": "final_cta_background", "desktop_ratio": "16:9", "mobile_ratio": "9:19", "desktop_dimensions": "1920x1080", "mobile_dimensions": "1080x2280" },
+        { "slot": "logo_navbar_footer", "desktop_ratio": "auto", "mobile_ratio": "auto", "desktop_dimensions": "512x512", "mobile_dimensions": "512x512", "recommended_format": "svg_or_png" }
+      ]
+    },
+    "tour": {
+      "file": "tour.html",
+      "images": [
+        { "slot": "main_gallery_slide", "desktop_ratio": "4:3", "mobile_ratio": "4:3", "desktop_dimensions": "1600x1200", "mobile_dimensions": "1200x900" },
+        { "slot": "gallery_thumbnail", "desktop_ratio": "4:3", "mobile_ratio": "4:3", "desktop_dimensions": "800x600", "mobile_dimensions": "800x600" },
+        { "slot": "you_might_also_like_card", "desktop_ratio": "1:1", "mobile_ratio": "1:1", "desktop_dimensions": "800x800", "mobile_dimensions": "800x800" },
+        { "slot": "logo_navbar_footer", "desktop_ratio": "auto", "mobile_ratio": "auto", "desktop_dimensions": "512x512", "mobile_dimensions": "512x512", "recommended_format": "svg_or_png" }
+      ]
+    }
+  }
+}
