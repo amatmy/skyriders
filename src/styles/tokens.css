@@ -1,0 +1,23 @@
+/* Semantic CSS design tokens. Zero Tailwind. Zero !important. */
+:root {
+  --brand-blue: #1e3963;
+  --brand-navy: #0f2a4d;
+  --brand-navy-deep: #0f1f36;
+  --brand-navy-footer: #102538;
+  --brand-yellow: #f6a623;
+  --brand-yellow-hover: #e59514;
+  --brand-green: #25d366;
+  --surface-white: #ffffff;
+  --surface-cream: #fbf8f2;
+  --surface-sand: #efece3;
+  --surface-card: #fffdf9;
+  --surface-input: #f3f4f6;
+  --border-warm: #ded8cc;
+  --border-soft: #e6e0d4;
+  --text-primary: #0f2a4d;
+  --text-muted: #4a5e79;
+  --text-on-dark: #ffffff;
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --container-max: 1680px;
+}
