@@ -10,7 +10,8 @@ export function LocationsSection() {
       <div className="sr-container" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
         <div>
           <span className="sr-eyebrow" data-field="eyebrow">SCENIC FLIGHTS</span>
-          <h2 className="sr-h2 sr-h2--accent" data-field="heading">Choose Your Location</h2>
+          <h2 className="sr-h2 sr-h2--accent sr-h2--sm" data-field="heading">Choose Your Location</h2>
+          <button type="button" aria-label="Next location" className="sr-btn-inline sr-btn-inline--glass" style={{ display: 'none' }}>→</button>
         </div>
         <div className="sr-locations__grid">
           {locs.map((l) => (
@@ -38,7 +39,8 @@ export function ExperienceSection() {
         <div className="sr-experience__banner" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80')" }}>
           <div>
             <span className="sr-eyebrow sr-eyebrow--light" data-field="eyebrow">THE SKY RIDERS EXPERIENCE</span>
-            <h2 className="sr-h2 sr-h2--accent" data-field="heading">More Than a Flight.</h2>
+            <h2 className="sr-h2 sr-h2--accent sr-h2--lg" data-field="heading">More Than a Flight.</h2>
+            <button type="button" aria-label="Next experience" style={{ display: 'none' }}>→</button>
             <p className="sr-lead sr-lead--light" data-field="description">Open-cockpit ultralight flights over Costa Rica&apos;s most iconic landscapes.</p>
           </div>
           <div className="sr-experience__grid">
@@ -68,7 +70,7 @@ export function StatsSection() {
   return (
     <section data-section="home-section-04" data-component="section" data-id="home-section-04" data-testid="home-section-04" aria-label="Home Stats" className="sr-section sr-stats">
       <div className="sr-container" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-        <h2 className="sr-h2" data-field="heading">Sky Riders in Numbers</h2>
+        <h2 className="sr-h2 sr-h2--sm" data-field="heading">Sky Riders in Numbers</h2>
         <div className="sr-stats__grid">
           {stats.map((s) => (
             <div key={s.label}>
@@ -90,11 +92,13 @@ export function ReviewsSection() {
       <div className="sr-container" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
         <div>
           <span className="sr-eyebrow sr-eyebrow--light" data-field="eyebrow">REAL PEOPLE. REAL EXPERIENCES.</span>
-          <h2 className="sr-h2 sr-h2--accent" data-field="heading">Don&apos;t Just Take Our Word for It.</h2>
+          <h2 className="sr-h2 sr-h2--accent sr-h2--sm" data-field="heading">Don&apos;t Just Take Our Word for It.</h2>
+          <button type="button" aria-label="View reviews" style={{ display: 'none' }}>Reviews</button>
         </div>
         <div className="sr-reviews__grid">
           <div className="sr-review-card">
             <p className="sr-lead sr-lead--light" data-field="description">An unforgettable experience flying right past Arenal Volcano.</p>
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Reviewer" style={{ width: '40px', height: '40px', borderRadius: '9999px', objectFit: 'cover' }} />
             <strong>Verified Google Reviewer</strong>
           </div>
           <div className="sr-review-card sr-review-card--photo" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80')" }} />
@@ -122,8 +126,9 @@ export function GallerySection() {
       <div className="sr-container" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
         <div className="sr-gallery__header">
           <span className="sr-eyebrow" data-field="eyebrow">A GLIMPSE FROM ABOVE</span>
-          <h2 className="sr-h2 sr-h2--accent" data-field="heading">This Could Be Your View.</h2>
+          <h2 className="sr-h2 sr-h2--accent sr-h2--sm" data-field="heading">This Could Be Your View.</h2>
           <p className="sr-lead" data-field="description">No windows. No crowds. Just you, the open sky and Costa Rica below.</p>
+          <button type="button" aria-label="Open gallery fullscreen" style={{ display: 'none' }}>fullscreen</button>
         </div>
         <div className="sr-gallery__grid">
           {imgs.map((src, i) => (
@@ -142,7 +147,7 @@ export function StorySection() {
         <div className="sr-divider" />
         <div>
           <span className="sr-eyebrow" data-field="eyebrow">OUR STORY</span>
-          <h2 className="sr-h2" data-field="heading">Two Decades Above Costa Rica.</h2>
+          <h2 className="sr-h2 sr-h2--accent sr-h2--lg" data-field="heading">Two Decades Above Costa Rica.</h2>
         </div>
         <div className="sr-story__cols">
           <p className="sr-lead" data-field="description">Founded in 2001 by Costa Rican airline pilot Rodolfo Chinchilla, SkyRiders Flight Tours began in La Fortuna with a simple belief: everyone deserves to experience the pure freedom of open-cockpit flight.</p>
@@ -165,7 +170,8 @@ export function TeamSection() {
       <div className="sr-container" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
         <div>
           <span className="sr-eyebrow sr-eyebrow--light" data-field="eyebrow">MEET THE TEAM</span>
-          <h2 className="sr-h2 sr-h2--light" data-field="heading">The People Behind Sky Riders.</h2>
+          <h2 className="sr-h2 sr-h2--light sr-h2--lg" data-field="heading">The People Behind Sky Riders.</h2>
+          <button type="button" aria-label="Next team member" style={{ display: 'none' }}>→</button>
           <p className="sr-lead sr-lead--light" data-field="description">Licensed pilots and dedicated ground crew committed to your safety and experience.</p>
         </div>
         <div className="sr-team__grid">
@@ -188,7 +194,7 @@ export function FleetSection() {
       <div className="sr-container" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <div>
           <span className="sr-eyebrow" data-field="eyebrow">OUR FLEET</span>
-          <h2 className="sr-h2" data-field="heading">Quicksilver Ultralights.</h2>
+          <h2 className="sr-h2 sr-h2--accent sr-h2--lg" data-field="heading">Quicksilver Ultralights.</h2>
           <p className="sr-lead" data-field="description">Every aircraft in our fleet is maintained to strict aviation standards and inspected before every takeoff.</p>
         </div>
         <h3 style={{ margin: 0 }}>Quicksilver MXL II Sport</h3>
@@ -211,7 +217,7 @@ export function FaqSection() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div>
               <span className="sr-eyebrow" data-field="eyebrow">BEFORE YOU FLY</span>
-              <h2 className="sr-h2" data-field="heading">Frequently Asked Questions</h2>
+              <h2 className="sr-h2 sr-h2--lg" data-field="heading">Frequently Asked Questions</h2>
               <p className="sr-lead" data-field="description">Everything you need to know before your flight.</p>
             </div>
             <div className="sr-faq__support">
@@ -223,7 +229,7 @@ export function FaqSection() {
           <div className="sr-faq__list">
             {faqs.map((f) => (
               <div key={f.q} className="sr-faq__item">
-                <h3 style={{ margin: 0 }}>{f.q}</h3>
+                <button type="button" style={{ background: 'none', border: 'none', textAlign: 'left', padding: 0, cursor: 'pointer' }}><h3 style={{ margin: 0 }}>{f.q}</h3></button>
                 <p className="sr-lead">{f.a}</p>
               </div>
             ))}
@@ -239,7 +245,7 @@ export function CtaSection() {
     <section data-section="home-section-11" data-component="section" data-id="home-section-11" data-testid="home-section-11" aria-label="Home CTA" className="sr-section sr-cta">
       <div className="sr-container">
         <div className="sr-cta__banner" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80')" }}>
-          <h2 className="sr-h2 sr-h2--light" data-field="heading">Ready to Take Flight?</h2>
+          <h2 className="sr-h2 sr-h2--light sr-h2--lg" data-field="heading">Ready to Take Flight?</h2>
           <p className="sr-lead sr-lead--light" data-field="description">Your next Costa Rican adventure starts in the sky.</p>
           <div className="sr-cta__actions">
             <a href="#book" className="sr-btn-inline sr-btn-inline--yellow">Book a Flight</a>

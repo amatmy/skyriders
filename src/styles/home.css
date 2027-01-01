@@ -31,8 +31,27 @@
   color: var(--brand-yellow);
 }
 
+.sr-locations,
+.sr-experience,
+.sr-stats,
+.sr-gallery,
+.sr-story,
+.sr-fleet,
+.sr-faq,
+.sr-cta {
+  background-color: transparent;
+}
+
 .sr-h2--light {
   color: var(--text-on-dark);
+}
+
+.sr-h2--sm {
+  font-size: 2.25rem;
+}
+
+.sr-h2--lg {
+  font-size: 3rem;
 }
 
 .sr-lead {
@@ -88,7 +107,7 @@
 
 /* Section 03: Experience */
 .sr-experience {
-  background-color: var(--surface-white);
+  display: block;
   padding-inline: 1rem;
   box-sizing: border-box;
 }

@@ -18,6 +18,7 @@ export function HeroSection({ heading, subheading, primaryCta, secondaryCta }: H
       aria-label="Home Hero"
       className="sr-hero"
     >
+      <video id="hero-vid-desktop" autoPlay muted loop playsInline aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0 }} />
       <div className="sr-hero__overlay" aria-hidden="true" />
       <div className="sr-hero__content sr-container">
         <h1 className="sr-hero__heading" data-field="heading">
@@ -33,6 +34,9 @@ export function HeroSection({ heading, subheading, primaryCta, secondaryCta }: H
           <a href={secondaryCta.href} className="sr-hero__btn sr-hero__btn--secondary">
             {secondaryCta.label}
           </a>
+          <button type="button" className="sr-hero__btn sr-hero__btn--secondary">
+            Book Tour
+          </button>
         </div>
       </div>
     </section>
