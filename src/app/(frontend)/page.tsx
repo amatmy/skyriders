@@ -1,5 +1,17 @@
 import React from 'react'
 import { HeroSection } from '../../components/home/HeroSection'
+import {
+  LocationsSection,
+  ExperienceSection,
+  StatsSection,
+  ReviewsSection,
+  GallerySection,
+  StorySection,
+  TeamSection,
+  FleetSection,
+  FaqSection,
+  CtaSection,
+} from '../../components/home/HomeSections'
 
 export default function HomePage() {
   return (
@@ -10,6 +22,16 @@ export default function HomePage() {
         primaryCta={{ label: 'View Flights', href: '#locations' }}
         secondaryCta={{ label: 'WhatsApp Us', href: '#whatsapp' }}
       />
+      <LocationsSection />
+      <ExperienceSection />
+      <StatsSection />
+      <ReviewsSection />
+      <GallerySection />
+      <StorySection />
+      <TeamSection />
+      <FleetSection />
+      <FaqSection />
+      <CtaSection />
     </main>
   )
 }

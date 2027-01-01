@@ -2,6 +2,7 @@ import React from 'react'
 import '../../styles/tokens.css'
 import '../../styles/components.css'
 import '../../styles/hero.css'
+import '../../styles/home.css'
 
 export const metadata = {
   title: 'SkyRiders — Home',

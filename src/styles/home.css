@@ -1,0 +1,401 @@
+/* Home Sections 02-11 (pure semantic CSS, zero Tailwind, zero !important) */
+
+.sr-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-yellow);
+}
+
+.sr-eyebrow--light {
+  color: var(--text-on-dark);
+}
+
+.sr-h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .sr-h2 {
+    font-size: 2.5rem;
+  }
+}
+
+.sr-h2--accent {
+  color: var(--brand-yellow);
+}
+
+.sr-h2--light {
+  color: var(--text-on-dark);
+}
+
+.sr-lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.sr-lead--light {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.sr-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--brand-navy);
+}
+
+/* Section 02: Locations */
+.sr-locations {
+  background-color: var(--surface-white);
+  gap: 2rem;
+}
+
+.sr-locations__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sr-locations__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.sr-loc-card {
+  aspect-ratio: 3 / 2;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  color: var(--text-on-dark);
+  background-color: var(--brand-navy);
+  background-size: cover;
+  background-position: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+/* Section 03: Experience */
+.sr-experience {
+  background-color: var(--surface-white);
+  padding-inline: 1rem;
+  box-sizing: border-box;
+}
+
+.sr-experience__banner {
+  border-radius: 1rem;
+  padding: 3rem 1.5rem;
+  background-color: var(--brand-navy-footer);
+  background-size: cover;
+  background-position: center;
+  color: var(--text-on-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sr-experience__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sr-experience__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sr-exp-card {
+  background-color: var(--surface-white);
+  color: var(--text-primary);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Section 04: Stats */
+.sr-stats {
+  background-color: var(--surface-white);
+  text-align: center;
+  gap: 2rem;
+}
+
+.sr-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sr-stats__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.sr-stat__value {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+}
+
+.sr-stat__label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Section 05: Reviews */
+.sr-reviews {
+  background-color: var(--brand-blue);
+  color: var(--text-on-dark);
+  gap: 2rem;
+}
+
+.sr-reviews__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sr-reviews__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sr-review-card {
+  background-color: var(--brand-navy-deep);
+  color: var(--text-on-dark);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sr-review-card--light {
+  background-color: var(--surface-white);
+  color: var(--text-primary);
+}
+
+.sr-review-card--photo {
+  background-size: cover;
+  background-position: center;
+  min-height: 220px;
+}
+
+/* Section 06: Gallery */
+.sr-gallery {
+  background-color: var(--surface-white);
+  gap: 2rem;
+}
+
+.sr-gallery__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sr-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sr-gallery__grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.sr-gallery__item {
+  aspect-ratio: 1 / 1;
+  border-radius: 1rem;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--surface-sand);
+}
+
+/* Section 07: Story */
+.sr-story {
+  background-color: var(--surface-white);
+  gap: 2rem;
+}
+
+.sr-story__cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .sr-story__cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Section 08: Team */
+.sr-team {
+  background-color: var(--brand-blue);
+  color: var(--text-on-dark);
+  gap: 2rem;
+}
+
+.sr-team__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sr-team__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sr-team-card {
+  background-color: var(--surface-white);
+  color: var(--text-primary);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.sr-team-card__avatar {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 9999px;
+  border: 2px solid var(--brand-yellow);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Section 09: Fleet */
+.sr-fleet {
+  background-color: var(--surface-white);
+  gap: 2rem;
+}
+
+/* Section 10: FAQ */
+.sr-faq {
+  background-color: var(--surface-white);
+  gap: 2rem;
+}
+
+.sr-faq__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .sr-faq__layout {
+    grid-template-columns: 35% 1fr;
+  }
+}
+
+.sr-faq__support {
+  background-color: var(--brand-blue);
+  color: var(--text-on-dark);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sr-faq__item {
+  background-color: var(--surface-input);
+  border: 1px solid var(--border-warm);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sr-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Section 11: Final CTA */
+.sr-cta {
+  background-color: var(--surface-white);
+}
+
+.sr-cta__banner {
+  min-height: 320px;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+  background-color: var(--brand-navy-footer);
+  background-size: cover;
+  background-position: center;
+  color: var(--text-on-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.sr-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.sr-btn-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.sr-btn-inline--yellow {
+  background-color: var(--brand-yellow);
+  color: var(--text-on-dark);
+}
+
+.sr-btn-inline--green {
+  background-color: var(--brand-green);
+  color: var(--text-on-dark);
+}
+
+.sr-btn-inline--glass {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: var(--text-on-dark);
+  backdrop-filter: blur(12px);
+}
