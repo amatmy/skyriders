@@ -1,0 +1,15 @@
+/* Minimal clean SkyRiders accents for Payload Admin */
+:root {
+  --theme-success-500: #f6a623;
+}
+
+.btn--style-primary {
+  background-color: #f6a623;
+  color: #0f2a4d;
+  font-weight: 600;
+  border-radius: 9999px;
+}
+
+.btn--style-primary:hover {
+  background-color: #e59514;
+}

@@ -1,37 +1,45 @@
 import React from 'react'
-import { HeroSection } from '../../components/home/HeroSection'
-import {
-  LocationsSection,
-  ExperienceSection,
-  StatsSection,
-  ReviewsSection,
-  GallerySection,
-  StorySection,
-  TeamSection,
-  FleetSection,
-  FaqSection,
-  CtaSection,
-} from '../../components/home/HomeSections'
+import fs from 'node:fs'
+import path from 'node:path'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { HomeFromDesign } from '../../components/home/HomeFromDesign'
 
-export default function HomePage() {
-  return (
-    <main>
-      <HeroSection
-        heading="Fly Above Costa Rica."
-        subheading="Soar above volcanoes, rainforest, and coastline in an open-cockpit ultralight with DGAC-certified pilots."
-        primaryCta={{ label: 'View Flights', href: '#locations' }}
-        secondaryCta={{ label: 'WhatsApp Us', href: '#whatsapp' }}
-      />
-      <LocationsSection />
-      <ExperienceSection />
-      <StatsSection />
-      <ReviewsSection />
-      <GallerySection />
-      <StorySection />
-      <TeamSection />
-      <FleetSection />
-      <FaqSection />
-      <CtaSection />
-    </main>
-  )
+export const dynamic = 'force-dynamic'
+
+export default async function HomePage() {
+  const payload = await getPayload({ config })
+  let homeGlobal = (await payload.findGlobal({ slug: 'home', depth: 2 })) as Record<string, unknown>
+
+  const firstSection = homeGlobal?.['first-section'] as Record<string, unknown> | undefined
+  if (!firstSection || !firstSection.h1_023) {
+    const seedPath = path.resolve(process.cwd(), 'public/data/content/home.json')
+    const seedData = JSON.parse(fs.readFileSync(seedPath, 'utf8'))
+    homeGlobal = (await payload.updateGlobal({
+      slug: 'home',
+      data: seedData,
+    })) as Record<string, unknown>
+  }
+
+  let siteSettings = (await payload.findGlobal({ slug: 'site-settings' })) as Record<string, unknown>
+  if (!siteSettings?.phone) {
+    siteSettings = (await payload.updateGlobal({
+      slug: 'site-settings',
+      data: { phone: '+506 8888 0000' },
+    })) as Record<string, unknown>
+  }
+
+  const [locationsRes, toursRes] = await Promise.all([
+    payload.find({ collection: 'locations', limit: 100, depth: 2 }),
+    payload.find({ collection: 'tours', limit: 200, depth: 2 }),
+  ])
+
+  const initialData: Record<string, unknown> = {
+    ...(homeGlobal || {}),
+    cmsLocations: locationsRes.docs,
+    cmsTours: toursRes.docs,
+    siteSettings,
+  }
+
+  return <HomeFromDesign initialData={initialData} />
 }
