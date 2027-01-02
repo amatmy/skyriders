@@ -22,12 +22,12 @@ export default async function LocationTourPage({
   const locDoc = locRes.docs[0]
   if (!locDoc) notFound()
 
-  let siteSettings = (await payload.findGlobal({ slug: 'site-settings' })) as Record<string, unknown>
+  let siteSettings = (await payload.findGlobal({ slug: 'site-settings' })) as unknown as Record<string, unknown>
   if (!siteSettings?.phone) {
     siteSettings = (await payload.updateGlobal({
       slug: 'site-settings',
       data: { phone: '+506 8888 0000' },
-    })) as Record<string, unknown>
+    })) as unknown as Record<string, unknown>
   }
 
   const [tourRes, baseGlobal, allLocsRes, allToursRes] = await Promise.all([
@@ -50,7 +50,7 @@ export default async function LocationTourPage({
   if (!tourDoc) notFound()
 
   const merged: Record<string, unknown> = {
-    ...(baseGlobal as Record<string, unknown>),
+    ...(baseGlobal as unknown as Record<string, unknown>),
     tourDoc: {
       ...tourDoc,
       location: locDoc,

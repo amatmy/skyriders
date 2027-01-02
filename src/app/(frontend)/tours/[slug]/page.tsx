@@ -21,7 +21,7 @@ export default async function DynamicTourPage({
   const doc = res.docs[0]
   if (!doc) notFound()
 
-  const baseGlobal = (await payload.findGlobal({ slug: 'tour' })) as Record<string, unknown>
+  const baseGlobal = (await payload.findGlobal({ slug: 'tour' })) as unknown as Record<string, unknown>
   const merged: Record<string, unknown> = {
     ...baseGlobal,
     tourDoc: doc,

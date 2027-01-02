@@ -19,7 +19,7 @@ export async function GET() {
   const globals: Record<string, unknown> = {}
   for (const slug of GLOBAL_SLUGS) {
     try {
-      const doc = (await payload.findGlobal({ slug, depth: 0 })) as Record<string, unknown>
+      const doc = (await payload.findGlobal({ slug, depth: 0 })) as unknown as Record<string, unknown>
       globals[slug] = stripSystemFields(doc)
     } catch (err) {
       globals[slug] = { _error: String(err) }
@@ -122,7 +122,7 @@ export async function POST(req: Request) {
       const clean = stripSystemFields(tour)
       if (typeof clean.location === 'string' && locIdBySlug.has(clean.location)) {
         clean.location = locIdBySlug.get(clean.location)
-      } else if (clean.location && typeof clean.location === 'object' && 'slug' in (clean.location as Record<string, unknown>)) {
+      } else if (clean.location && typeof clean.location === 'object' && 'slug' in (clean.location as unknown as Record<string, unknown>)) {
         const lSlug = String((clean.location as { slug?: unknown }).slug || '')
         if (locIdBySlug.has(lSlug)) clean.location = locIdBySlug.get(lSlug)
       }

@@ -21,7 +21,7 @@ export default async function DynamicLocationPage({
   const doc = res.docs[0]
   if (!doc) notFound()
 
-  const baseGlobal = (await payload.findGlobal({ slug: 'location' })) as Record<string, unknown>
+  const baseGlobal = (await payload.findGlobal({ slug: 'location' })) as unknown as Record<string, unknown>
   const merged: Record<string, unknown> = {
     ...baseGlobal,
     locationDoc: doc,
