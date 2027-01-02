@@ -14,6 +14,11 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || 'skyriders-local-dev-secret-change-me',
   editor: lexicalEditor(),
+  admin: {
+    components: {
+      afterNavLinks: ['/src/components/admin/BackupNavLink#BackupNavLink'],
+    },
+  },
   db: sqliteAdapter({
     push: false,
     client: {
